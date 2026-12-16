@@ -1,145 +1,30 @@
-# Multiple Randomization Designs: Paper Plot Reproduction
+# Multiple Randomization Designs: code for the paper
 
-This repository contains code to reproduce all figures from the research paper:
-**"Multiple Randomization Designs: Estimation and Inference with Interference"**
+Code for *Multiple Randomization Designs: Estimation and Inference with Interference* (Masoero, Vijaykumar, Richardson, McQueen, Rosen, Burdick, Bajari, Imbens), [arXiv:2112.13495](https://arxiv.org/abs/2112.13495).
 
-## Overview
+This release (`v5.0`) accompanies arXiv version 5. The code for earlier versions, including the version published in JRSS-B, is at tag [`v4`](../../tree/v4).
 
-Multiple Randomization Designs (MRDs) provide a novel framework for causal inference in the presence of interference effects. This implementation reproduces the main empirical results and extends the analysis with corrected statistical inference methods.
+## Contents
 
-## Key Features
+| Path | What it is |
+| --- | --- |
+| `mrd/` | The design (simple multiple randomization design), the estimators of Section 4 (type means, contrasts, variance estimators, the conservative bound of Eq. (15)), exact moments by enumeration, and the creator–advertiser model of Example 2.5 |
+| `figures/section5.py` | Figures 1–4, the numbers quoted in Section 5 (written to `paper/generated/section5.tex`), and the figure of Appendix D |
+| `figures/appendix_c.py` | The figures of Appendix C |
+| `tests/test_exact.py` | Checks every formula of Section 4 against exact enumeration of all assignments of small designs |
+| `paper/figures/`, `paper/generated/` | The committed outputs, as they appear in the paper |
 
-✅ **Complete Figure Reproduction**: All main paper and appendix figures  
-✅ **Clean Modular Architecture**: Organized utils modules for maintainability  
-✅ **Corrected Statistical Inference**: Fixed p-value calculation using proper covariance matrix  
-✅ **Additional Experiments**: Extended marketplace models demonstrating methodology  
-✅ **Null Hypothesis Testing**: Comprehensive validation of statistical properties  
+## Reproduce
 
-## Installation
-
-1. **Clone or download** this repository
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. **Run the notebook:**
-   ```bash
-   jupyter notebook reproduce_paper_plots.ipynb
-   ```
-
-## File Structure
-
-```
-MRD_FINAL_SUBMISSION/
-├── reproduce_paper_plots.ipynb    # Main notebook - run this!
-├── requirements.txt               # Python dependencies
-├── README.md                     # This file
-├── utils/                        # Clean modular code
-│   ├── data_generation.py        # Data generation classes
-│   ├── inference.py              # Experiment and inference methods
-│   └── plotting.py               # All plotting functions
-└── plots/                        # Generated figures (created when run)
+```bash
+pip install -r requirements.txt
+python3 tests/test_exact.py
+python3 figures/section5.py
+python3 figures/appendix_c.py
 ```
 
-## Generated Figures
+Each script is seeded. With the package versions in `requirements.txt`, a rerun reproduces the committed files in `paper/figures/` and `paper/generated/` byte for byte (`git status` shows no change). Each figure script takes a few minutes on a laptop.
 
-### Main Paper Figures
-- **Figure 1**: `plots/main_cc.pdf` - Average effects and variance for control-control type
-- **Figure 2**: `plots/main_spill.pdf` - Mean and variance of buyer spillover effects
+## License
 
-### Appendix Figures  
-- **Figures 1-4**: `plots/cc.pdf`, `plots/ib.pdf`, `plots/is.pdf`, `plots/tr.pdf` - Individual treatment type effects
-- **Figures 5-8**: `plots/spill_*.pdf` - Individual spillover type effects (direct, buyer, seller, pairs)
-
-### Additional Experiments
-- **Creator-Advertiser Market**: `plots/creator_advertiser_*.pdf` - Two-sided market with complementarity
-- **CES Marketplace**: `plots/ces_*.pdf` - Constant Elasticity of Substitution market
-
-### Null Hypothesis Testing (New Contribution)
-- **Causal Effects**: `plots/null_hypothesis_causal_effects.pdf` - Distribution of pairwise causal effects under null
-- **P-Value Distributions**: `plots/null_hypothesis_pvalue_distributions.pdf` - Corrected p-value distributions
-
-## Methodology
-
-### Core MRD Framework
-The Multiple Randomization Design simultaneously randomizes two populations (e.g., movies and viewers) creating four treatment types:
-- **cc**: Control-control (neither population treated)
-- **ib**: Inactive buyers (movies treated, viewers control)  
-- **is**: Inactive sellers (viewers treated, movies control)
-- **tr**: Treated (both populations treated)
-
-### Key Innovation: Corrected P-Value Calculation
-Previous implementations suffered from p-value inflation due to incorrect variance calculations. This implementation:
-
-1. **Uses Population Covariance Matrix**: For pairwise comparisons under null hypothesis
-2. **Proper Standard Errors**: Accounts for covariance between treatment types
-3. **Validated Statistical Properties**: Mean p-value ≈ 0.5, Type I error ≈ 0.05
-
-### Statistical Formula
-For pairwise comparison of treatment types i and j:
-```
-Var(Ŷⱼ - Ŷᵢ) = Var(Ŷⱼ) + Var(Ŷᵢ) - 2×Cov(Ŷⱼ, Ŷᵢ)
-```
-
-## Experimental Parameters
-
-### Main Paper Experiment
-- **Sample Size**: 200 movies × 150 viewers
-- **Active Units**: 90 movies × 85 viewers
-- **Monte Carlo**: 10,000 experiments
-- **Distribution**: Normal with heterogeneous parameters
-
-### Null Hypothesis Testing
-- **Parameters**: All treatment means = 0, equal small variances (0.05)
-- **Sample Size**: Same as main experiment
-- **Validation**: 6 pairwise comparisons, 60,000 total p-values
-
-## Usage
-
-### Quick Start
-```python
-# Run the complete analysis
-jupyter notebook reproduce_paper_plots.ipynb
-```
-
-### Key Results Validation
-The notebook includes comprehensive diagnostics:
-- **Population vs Sample Quantities**: Verify estimator accuracy
-- **Confidence Interval Coverage**: Check theoretical vs empirical coverage  
-- **P-Value Calibration**: Validate uniform distribution under null
-- **Type I Error Rates**: Confirm 5% rejection rate at α=0.05
-
-## Technical Notes
-
-### Dependencies
-- **NumPy/SciPy**: Core numerical computing
-- **Matplotlib/Seaborn**: Publication-quality plots
-- **Numba**: Performance optimization for Monte Carlo simulations
-- **Statsmodels**: QQ plots and additional statistical functions
-
-### Performance
-- **Main Experiment**: ~30-60 seconds on modern hardware
-- **Additional Experiments**: ~10-20 seconds each  
-- **Null Hypothesis Testing**: ~60-90 seconds
-- **Total Runtime**: ~2-3 minutes for complete reproduction
-
-### Output Format
-- All plots saved as **PDF files** for publication quality
-- Comprehensive **console output** with progress tracking
-- **Statistical validation** printed for verification
-
-## Citation
-
-If you use this code, please cite the original paper:
-```
-[Paper citation to be added]
-```
-
-## Contact
-
-For questions about this implementation or the methodology, please refer to the original paper or contact the authors.
-
----
-
-**Last Updated**: November 2024  
-**Status**: Ready for publication/sharing
+MIT, see `LICENSE`.
