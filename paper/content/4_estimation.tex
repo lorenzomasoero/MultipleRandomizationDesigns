@@ -1,0 +1,395 @@
+% !TEX root = ../JRSSBMain.tex
+
+\section{Estimation and Inference for SMRDs} \label{sec:estimation}
+
+We now describe methods that make the experimental designs introduced in the previous section practically useful by enabling statistical inference. Specifically, we provide five results.
+First, we introduce estimands and estimators for causal effects in the presence of local interference for the SMRD (\cref{sec:estimands}). 
+Second, we show the proposed estimators are unbiased (\cref{sec:estimators}). 
+Third, we characterize the exact finite sample variance of these estimators (\cref{sec:variance_characterization}). 
+Fourth, we derive, in the tradition of the causal inference literature, conservative estimators for their variances (\cref{sec:variance_estimators}). 
+Finally, we provide central limit theorems that allow for the construction of confidence intervals (\cref{sec:CLTs}). 
+Proofs are deferred to the appendix.
+While seemingly standard, our results require a non-trivial amount of technical complexity due to the fact that randomization acts jointly on the multiple dimensions through which potential outcomes are indexed.
+
+In what follows, for a given type $\type$, we let $I_\type$ ($J_\type$) denote the number of \buyers\ $i$ (\sellers\ $j$) for which there is at least one pair $(i,j)$ such that $\type_{ij} = \type$.
+For example, in the assignment of \cref{eq:smrd}, $I_\type=2$  and $J_\type=4$ for all $\type \in \types$.
+This is because the first two \buyers\ have pairs exposed to $\ccc, \ics$ (so that $I_\ccc = I_\ics = 2$) and the last two have pairs exposed to $\icb, \ctt$ (so that $I_\icb = I_\ctt = 2$). A symmetric argument holds for sellers.
+Moreover, whenever we consider an SMRD for which local interference holds,
+we leverage \cref{lemma:local_interference} and --- with some abuse of notation --- write $y_{ij}(\type)$ instead of $y_{ij}(\bww)$.
+
+\subsection{Causal Estimands and Spillover Effects}  \label{sec:estimands}
+Under the local interference \cref{sutva_local}, \cref{lemma:local_interference} proves that the potential outcomes $y_{ij}$ are indexed by type $\type_{ij}\in\types$.
+Define the population averages by type:
+\begin{equation}
+    \meanpopulation{\type} :=\frac{1}{IJ}\sum_{i=1}^I\sum_{j=1}^J y_{ij}(\type),\; \text{for}\;  \type \in \types. \label{eq:meantypepopulation}
+\end{equation}
+
+For $\coefvec = [\beta_{\ccc},\beta_{\icb}, \beta_{\ics},\beta_{\ctt}]^\top$, we consider causal estimands that can be written as linear combinations of the $ \meanpopulation{\type} $  defined in \cref{eq:meantypepopulation}:
+\begin{equation}
+    \tau(\coefvec) :=
+    \beta_{\ccc}\meanpopulation{\ccc} +
+    \beta_{\icb}\meanpopulation{\icb} +
+    \beta_{\ics}\meanpopulation{\ics} +
+    \beta_{\ctt}\meanpopulation{\ctt}. \label{eq:causal_estimands}
+\end{equation}
+This class of estimands includes many interesting quantities that shed light on the direct effect of the treatment, the spillover effects on untreated units stemming from applying treatment to other pairs, and the total effect. For example,  $\betaate := [-1,0,0,1]^\top$ corresponds to $\tau_{\ATE}:= \tau(\betaate) = \meanpopulation{\ctt} - \meanpopulation{\ccc}$, which is the average treatment effect of assigning both buyer $i$ and seller $j$ to treatment versus both being assigned to control under an SMRD design. 
+Like all other estimands in our setting, $\tau_{\ATE}$ is implicitly parametrized by the fractions $p^\rb \in (0,1)$ of treated {\buyers}, $p^\rs \in (0,1)$ of treated {\sellers}. 
+For $\betaspillb:=[-1,1,0,0]^\top$, $\tauspillb:=\tau(\betaspillb)=\meanpopulation{\icb} - \meanpopulation{\ccc}$ measures a ``{\buyer}''-spillover effect.
+If there is no interference for sellers (\cref{assp:no_seller_interference}), this average causal effect is equal to zero. Thus, the estimated counterpart of this estimand sheds light on the presence of {\buyer} spillovers.
+Similarly, for $\betaspills := [-1,0,1,0]^\top$, $\tauspills := \meanpopulation{\ics} - \meanpopulation{\ccc}$ measures a ``{\seller}''-spillover effect. $\betadirect:=[1,-1,-1,1]^\top$, which induces the effect 
+$\taudirect$, is a measure of something closer to the direct effect of the treatment, removing the spillover effects.
+
+To elaborate and be more precise about the value of these estimands for decision making, note that within the class of SMRD's indexed by the probabilities $p^\rb$ and $p^\rs$, the population averages $\meanpopulation{\type}$ depend on the values of these probabilities, other than 
+$\meanpopulation{\ccc}$.  A natural object of interest for a decision maker is the average effect of switching from no exposure to all buyer/seller pairs exposed. This can be written as
+\[
+    \meanpopulation{\ctt}(p^\rb = 1, p^\rs = 1) - \meanpopulation{\ccc}(p^\rb = 0, p^\rs = 0). 
+\]
+This cannot be estimated directly from an SMRD experiment with a single pair of values $(p^\rb,p^\rs),$ as it requires extrapolation to $p^\rs=1$ and $p^\rb=1$. Either doing an experiment with $p^\rb$ and $p^\rs$ close enough to one or carrying out a more complex experiment with variation in $p^\rs$ and $p^\rb$ would facilitate this.
+A second goal for the decision maker may be to assess the magnitude of the spillovers relative to direct effects. SMRD experimentation lowers precision relative to completely randomized experiments, and if one finds that the spillovers are modest, one may not need to be concerned about the spillovers in future experimentation. 
+
+Note that our analysis is richer than that presented in \citet{johari2022experimental}, where the focus is only on the estimand defined as the difference between the average outcome for the treated, $\meanpopulation{\ctt}$, and the average outcome for all pairs exposed to the control group, not adjusting for any spillovers.
+
+\subsection{Unbiased Estimators for the Causal Effects}  \label{sec:estimators}
+In what follows, we use capital letters to denote stochastic counterparts of the corresponding population quantities. 
+In particular, we use $\Type_{ij}$ to denote the random ``type'' assigned to pair $(i,j)$ in the context of an SMRD. 
+Define the realized counterpart of the population average of the  {\buyer}-{\seller} pairs by type introduced in \cref{eq:meantypepopulation}:
+\begin{equation}
+     \meanestimate{\type} := \frac{1}{I_{\type}J_{\type}}\sum_{i=1}^I\sum_{j=1}^J  y_{ij}(\type)\been({\Type_{ij}=\type}), \label{eq:meantypeestimate}
+\end{equation}
+\cref{lemma:unbiasedness} shows that in an SMRD under \cref{sutva_local}, \cref{eq:meantypeestimate} provides an unbiased estimator of the corresponding population average $ \meanpopulation{\type} $ defined in  \cref{eq:meantypepopulation}.
+
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+\begin{lemma} \label{lemma:unbiasedness}
+Consider an SMRD in which local interference (\cref{sutva_local}) holds. 
+The plug-in estimators in  \cref{eq:meantypeestimate} satisfy
+\[ 
+    \mme\left[\meanestimate{\type}\right] =\meanpopulation{\type},\;\forall\; \type\in\types.
+\]
+\end{lemma}
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+
+In light of \cref{lemma:unbiasedness}, a direct application of the linearity of the expectation implies that simple plug-in estimators of causal effects $\tau(\coefvec)$ of the form of \cref{eq:causal_estimands} are unbiased.
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+\begin{theorem} \label{thm:spillover_unbiasedness}
+Consider an SMRD where \cref{sutva_local} holds. 
+The plug-in estimators 
+\(
+	\hat{\tau}(\coefvec) =     
+	\beta_{\ccc}\meanestimate{\ccc} +
+    	\beta_{\icb}\meanestimate{\icb} +
+    	\beta_{\ics}\meanestimate{\ics} +
+   	 \beta_{\ctt}\meanestimate{\ctt}
+\)
+ for  $\tau(\coefvec)$ defined in \cref{eq:causal_estimands} satisfy
+\begin{equation}
+    \mme\left[ \hat{\tau}(\coefvec) \right] = {\tau}(\coefvec). \label{eq:linear_estimator}
+\end{equation}
+
+\end{theorem}
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+
+\subsection{Variances of Linear Estimators}  \label{sec:variance_characterization}
+
+We now characterize the variances of linear estimators $\hat{\tau}(\coefvec)$  (\cref{thm:covariance_characterization}) and provide conservative estimates for their variances (\cref{thm:variance_bounds}). Our results generalize classic results for SRDs, but their derivation is more complex because of the double summation over {\buyer}s and {\seller}s, and requires additional notation.
+Define the (population) average outcome for each {\buyer} and each {\seller}, for a given type $\type$:
+\begin{equation}
+    \axismeanpopulation{i}{\rb}(\type) 
+    :=\frac{1}{J}\sum_{j=1}^J y_{ij}(\type), 
+    \qquad\text{and}\qquad
+    \axismeanpopulation{j}{\rs}(\type) 
+    :=\frac{1}{I}\sum_{i=1}^I y_{ij}(\type). \label{eq:axismeanpopulation}
+\end{equation}
+Define the deviations from population averages  for {\buyer} $i$, {\seller} $j$, and interactions $(i,j)$:
+\begin{align*}
+    \axisvariationmeanpopulation{i}{\rb}(\type) 
+    := 
+        \axismeanpopulation{i}{\rb}(\type)-\meanpopulation{\type}
+        ,
+    \qquad  
+    \axisvariationmeanpopulation{j}{\rs}(\type) 
+    :=
+        \axismeanpopulation{j}{\rs}(\type)-\meanpopulation{\type},
+     \intertext{and}
+	\axisvariationmeanpopulation{ij}{\rb\rs}(\type) 
+	:= 
+        y_{ij}(\type)
+        -\axismeanpopulation{i}{\rb}(\type)
+        -\axismeanpopulation{j}{\rs}(\type)
+        +\meanpopulation{\type}.
+\end{align*}
+Next define the population variances for each type at the \buyer, \seller, and interaction level:
+\[ 
+    \axisvariancepopulation{\type}{\rb}
+    := \frac{\sum_{i=1}^I\left[\axisvariationmeanpopulation{i}{\rb}(\type)\right]^2}{I}, 
+    \;
+    \axisvariancepopulation{\type}{\rs}
+    := \frac{\sum_{j=1}^J\left[\axisvariationmeanpopulation{j}{\rs}(\type)\right]^2}{J},
+    \;
+    \axisvariancepopulation{\type}{\rb\rs}
+    ~:=~
+    \frac{\sum_{i=1}^I 
+    \sum_{j=1}^J \left[
+    \axisvariationmeanpopulation{ij}{\rb\rs}(\type)
+    \right]^2}{IJ}.\]
+We additionally define for all $\type,\type'\in\types$ the following quantities, the average squared differences between the deviations under $\type$ and under $\type'$ at the \buyer, \seller, and interaction level (they are zero when $\type = \type'$):
+\begin{align}
+\begin{split}
+    \axisvariancecrosspopulation{\type,\type'}{\rb}
+    := 
+    &\sum_{i=1}^I\frac{\left[
+        \axisvariationmeanpopulation{i}{\rb}(\type) 
+        - \axisvariationmeanpopulation{i}{\rb}(\type')
+    \right]^2}{I},
+    \qquad
+    \axisvariancecrosspopulation{\type,\type'}{\rs}
+    :=
+    \sum_{j=1}^J 
+    \frac{\left[
+        \axisvariationmeanpopulation{j}{\rs}(\type)
+        - \axisvariationmeanpopulation{j}{\rs}(\type')
+    \right]^2}{J},\\
+ \quad \axisvariancecrosspopulation{\type,\type'}{\rb\rs}
+    &:=    
+    \frac{1}{IJ}\sum_{i=1}^I \sum_{j=1}^J
+    \left[
+        \axisvariationmeanpopulation{ij}{\rb\rs}(\type)
+        -\axisvariationmeanpopulation{ij}{\rb\rs}(\type')
+    \right]^2.
+    \label{eq:xis}
+% \]
+\end{split}
+\end{align}
+Last, define for $\type \in \types$ the weights
+% \begin{equation}
+%     \alpha^\rb_{\type} := \frac{1}{2}\frac{1}{I}\frac{I-I_{\type}}{I_{\type}}
+%     \qquad\text{and}\qquad 
+%     \alpha^\rs_{\type} := \frac{1}{2}\frac{1}{J}\frac{J-J_{\type}}{J_{\type}}.
+%     \label{eq:alpha_weights}
+% \end{equation}
+\begin{equation}
+    \alpha^\rb_{\type} := \frac{1}{I-1}\frac{I-I_{\type}}{I_{\type}}
+    \qquad\text{and}\qquad 
+    \alpha^\rs_{\type} := \frac{1}{J-1}\frac{J-J_{\type}}{J_{\type}}.
+    \label{eq:alpha_weights}
+\end{equation}
+Let
+% \[
+%         \nu^{\rb}_{\type,\type'} := 
+%         \begin{cases}
+%             \alpha^\rb_{\type}/2\mbox{ if } \type=\type',\text{ or } (\type,\type') \in \{(\ccc,\ics),(\icb,\ctt)\} \\
+%             - 1/(2(I-1)) \mbox{ otherwise,}
+%             \end{cases}
+% \]
+% and
+% \[
+%         \nu^{\rs}_{\type,\type'}:=
+%         \begin{cases}
+%              \alpha^\rs_{\type}/2 \mbox{ if } \type = \type' \text{ or } (\type,\type') \in \{(\ccc,\icb),(\ics,\ctt)\} \\
+%             - 1/(2(J-1)) \mbox{ otherwise.}
+%         \end{cases}
+% \]
+\[
+        \nu^{\rb}_{\type,\type'} := 
+        \begin{cases}
+            \alpha^\rb_{\type}/2\mbox{ if } \type=\type',\text{ or } (\type,\type') \in \{(\ccc,\ics), (\ics,\ccc), (\icb,\ctt), (\ctt,\icb)\} \\
+            - 1/(2(I-1)) \mbox{ otherwise,}
+            \end{cases}
+\]
+and
+\[
+        \nu^{\rs}_{\type,\type'}:=
+        \begin{cases}
+             \alpha^\rs_{\type}/2 \mbox{ if } \type = \type' \text{ or } (\type,\type') \in \{(\ccc,\icb),(\icb,\ccc), (\ics,\ctt), (\ctt,\ics)\} \\
+            - 1/(2(J-1)) \mbox{ otherwise.}
+        \end{cases}
+\]
+We now characterize variances and covariances of all the estimators of the sample average defined in \cref{eq:meantypeestimate}. 
+\begin{theorem} \label{thm:covariance_characterization}
+For an SMRD where \cref{sutva_local} holds, and for all $\type,\type'$,
+\begin{equation*}
+    \mmc\left[ \meanestimate{\type}, \meanestimate{\type'} \right]
+    = \nu^{\rb}_{\type,\type'} \zeta^{\rb}_{\type,\type'} + \nu^{\rs}_{\type,\type'} \zeta^{\rs}_{\type,\type'} + 2\nu^{\rb}_{\type,\type'}\nu^{\rs}_{\type,\type'} \zeta^{\rb\rs}_{\type,\type'},
+%    \label{eq:covariance_characterization}
+\end{equation*}
+where for $x \in \{\rb,\rs,\rb\rs\}$,
+\(
+    \zeta^{x}_{\type,\type'} :=  \axisvariancepopulation{\type}{x}+ \axisvariancepopulation{\type'}{x}- \axisvariancecrosspopulation{\type,\type'}{x}.
+\)
+\end{theorem}
+Variances for the type estimator $\meanestimate{\type}$ are obtained using the formula above whenever $\type'=\type$.
+Exact variances of estimators $\hat{\tau}(\coefvec)$ can be directly obtained by noting that $\hat{\tau}(\coefvec)$ is a linear estimator, for which the following decomposition holds:
+\[
+    \mmv(aX+bY) = a^2\mmc(X,X)+b^2\mmc(Y, Y)+2ab\mmc(X,Y).
+\]
+
+\subsection{Variance Estimation} \label{sec:variance_estimators}
+We now present unbiased estimators for the variance of the sample average of potential outcomes defined in \cref{eq:meantypeestimate}; these are given in \cref{thm:sample_variance_avg_effs}. We then give conservative upper bounds on the variance of the linear estimators $\hat{\tau}(\coefvec)$ in \cref{thm:variance_bounds}. 
+
+Towards this goal, we proceed to define the sample counterparts of the population quantities introduced in \cref{sec:variance_characterization}. 
+Given a randomly drawn SMRD assignment matrix $\bw \in \mmw$, inducing corresponding types $\bm{\Gamma}$, let $\II_{\type}:=\{ i \in \mmi \;\text{s.t.}\; \Type_{ij}=\type\text{ for some }j\}$ with size $|\II_{\type}|=I_{\type}$ and $\JJ_{\type}:=\{ j \in \mmj \;\text{s.t.}\; \Type_{ij}=\type\text{ for some }i\}$ with size $|\JJ_{\type}|=J_{\type}$. From \cref{eq:types},  each $i\in\mmi$ belongs to exactly two sets $\II_{\type}$: if $W_i^{\rb}=0$, $i \in \II_\ccc$ and $i \in \II_{\ics}$. 
+If $W_i^{\rb}=1$, $i \in \II_{\icb}$ and $i \in \II_{\ctt}$. 
+Symmetrically, each $j \in \mmj$ belongs in exactly two sets $\JJ_{\type}$: if $W_j^{\rs}=0$, $j \in \JJ_\ccc$ and $j \in \JJ_{\icb}$, and if $W_j^{\rs}=1$, $j \in \JJ_{\ics}$ and $j \in \JJ_{\ctt}$. For $i\in\II_{\type}, j \in \JJ_{\type}$ the sample counterparts $\axismeanestimate{i}{\rb}(\type)$ of $\axismeanpopulation{i}{\rb}(\type)$ and $\axismeanestimate{j}{\rs}(\type)$ of $\axismeanpopulation{j}{\rs}(\type)$ are: 
+\[
+    \axismeanestimate{i}{\rb}(\type):=\frac{1}{J_{\type}}\sum_{j \in \JJ_{\type}} y_{ij}(\type),\qquad
+    \axismeanestimate{j}{\rs}(\type):=\frac{1}{I_{\type}}\sum_{i \in \II_{\type}} y_{ij}(\type).
+\]
+We define estimator counterparts $\axisvarianceestimate{\type}{\rb}$ for $\axisvariancepopulation{\type}{\rb}$ ({\buyers}) and $\axisvarianceestimate{\type}{\rs}$ for $\axisvariancepopulation{\type}{\rs}$ ({\sellers}):
+\[
+    \axisvarianceestimate{\type}{\rb}
+    :=
+        \frac{1}{I_{\type}} \sum_{{i\in\II_{\type}}}
+        \left[
+            \axismeanestimate{i}{\rb}(\type) 
+            - \meanestimate{\type}
+        \right]^2
+        ,
+        \quad
+    \axisvarianceestimate{\type}{\rs} 
+    :=
+        \sum_{{j \in \JJ_{\type}}}
+            \frac{1}{J_{\type}}\left[\axismeanestimate{j}{\rs}(\type) 
+            - \meanestimate{\type}\right]^2.
+\]
+For the interactions, we define the estimator counterpart $\axisvarianceestimate{\type}{\rb\rs}$ for $\axisvariancepopulation{\type}{\rb\rs}$:
+\[
+    \axisvarianceestimate{\type}{\rb\rs}
+        ~:=~ \sum_{i\in\II_{\type}, j\in\JJ_{\type}} 
+        \frac{\left(
+            y_{ij}(\type) 
+            - \axismeanestimate{i}{\rb}(\type) 
+            - \axismeanestimate{j}{\rs}(\type) 
+            + \meanestimate{\type}
+        \right)^2}{I_{\type}J_{\type}}.
+\]    
+
+\begin{theorem} \label{thm:sample_variance_avg_effs} 
+For an SMRD where \cref{sutva_local} holds, for all $\type\in \types$, 
+    \[
+        \mme\left[\widehat{\Sigma}_{\type}\right]= \mmv\left(\meanestimate{\type}\right), \quad\text{where}
+    \]
+\begin{align*}
+    \hat{\Sigma}_{\type}
+    &:= \frac{
+        \alpha^{\rb}_{\type}\axisvarianceestimate{\type}{\rb}
+        + \alpha^{\rs}_{\type}\axisvarianceestimate{\type}{\rs}
+        +\alpha^{\rb}_{\type}\alpha^{\rs}_{\type}\axisvarianceestimate{\type}{\rb\rs}
+        }{
+        1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}
+        } 
+        \\
+        &- \frac{\frac{\alpha^\rb_{\type}}{(1-\alpha^\rb_{\type})}}{I_\type J_\type}  
+       \sum_{i \in \II_{\type}, j \in \JJ_{\type}}
+        \frac{
+            \left(y_{ij}(\type) 
+            - \axismeanestimate{i}{\rb}(\type)\right)^2
+        }{
+        \frac{J(J_{\type}-1)}{(J-J_{\type})}
+        } 
+        - \frac{\frac{\alpha^\rs_{\type}}{(1-\alpha^\rs_{\type})}}{I_\type J_\type} 
+        \sum_{i \in \II_{\type}, j \in \JJ_{\type}}
+        \frac{
+            \left(y_{ij}(\type) 
+            - \axismeanestimate{j}{\rs}(\type)\right)^2
+        }{
+        \frac{I(I_{\type}-1)}{(I-I_{\type})}
+        }. 
+\end{align*}
+\end{theorem}
+Young's inequality yields a conservative estimator for the variance of $\hat{\tau}(\coefvec)$:
+\begin{equation}
+    \widehat{\mmv}^{\rm hi}\left(\hat{\tau}(\coefvec)\right) = 
+    \sum_{\type \in \types} \beta_\type^2 \hat{\Sigma}_\type + \sum_{\type < \type'} |\beta_\type \beta_{\type'}| \left(\hat{\Sigma}_\type + \hat{\Sigma}_{\type'}\right)
+    \label{eq:young_cov}
+\end{equation}
+This result mirrors the case of SRDs \citep{neyman1923}. 
+We provide the result for $\hattauspillb$ in \cref{thm:sample_variance_spillover}. See  \cref{thm:general_variance_sample_causal} in the Appendix for the case of a generic $\hat{\tau}(\coefvec)$.
+\begin{theorem} \label{thm:variance_bounds}
+Under the assumptions of \cref{thm:sample_variance_avg_effs} a conservative estimator of $ \mmv({{\hattauspillb}})$ is:
+  \[
+        \widehat{\mmv}^{\rm hi}(\hattauspillb) := 
+        2 \left( \widehat{\Sigma}({\icb}) + 
+        \widehat{\Sigma}({\ccc}) \right).
+    \] %end{align*}
+    $\widehat{\mmv}^{\rm hi}(\hattauspillb) $ is conservative in the usual sense that $\mathbb{E}\left[\widehat{\mmv}^{\rm hi}(\hattauspillb)\right] \ge {\mmv}(\hattauspillb)$.
+    \label{thm:sample_variance_spillover}
+\end{theorem}
+We emphasize that, while it is possible to provide an unbiased estimator for the variance of $\meanestimate{\type}$ (\cref{thm:sample_variance_avg_effs}), one \emph{cannot} provide an unbiased estimator for the covariance of $\meanestimate{\type}$ and $\meanestimate{\type'}$ for $\type\neq\type'$ without stronger assumptions on the potential outcomes. The same phenomenon occurs for conventional randomized experiments. This is because the terms $ \axisvariancecrosspopulation{\type,\type'}{x}$ introduced in \cref{eq:xis} depend on covariances between the potential outcomes of the same {\buyer}-{\seller} pair under two different types, which are never observed together and so cannot be identified from the observed data. 
+
+It is however possible to show that the variance estimator $\hat{\Sigma}_{\type}$ converges to the true underlying variance $\Sigma_\type$, i.e.\ $\mmv\big(\meanestimate{\type}\big)$, under relatively weak assumptions. Since $\widehat{\mmv}^{\rm hi}[ \hat{\tau}(\coefvec)]$ in \cref{eq:young_cov} is a combination of the $\hat{\Sigma}_{\type}$ with nonnegative weights, it then converges to its (conservative) limit in the sense of \cref{thm:var-consistent}.
+% \footnote{See  \cref{thm:general_variance_sample_causal} for a formal definition of $\widehat{\mmv}^{\rm hi}[\hat{\tau}(\coefvec)]$.} 
+A stronger version of this result appears in \citet{sudijono2025private}; a proof is given in \cref{app_sec:proof_plim} for completeness.
+
+We now state the result. To do so, we introduce two additional assumptions which will also be used in \cref{sec:CLTs} to derive a central limit theorem.
+\revision{\begin{assumption} \label{ass:regularity}
+Consider an SMRD with $I$ \buyers{} and $J$ \sellers{}, and assume that local interference (\cref{sutva_local}) holds. We impose the following regularity conditions. 
+\begin{enumerate}[label=(\roman*)]
+    \item[(a)] \label{eq:assumption_a} Balance: for all $\type \in \types$, a valid assignment is characterized by fixed $I_\type$ and $J_{\type}$, with $I/I_{\type}, J/J_{\type} \le C_1$.
+    \item[(b)] \label{eq:assumption_b} Boundedness: for all buyers and seller interactions $(i,j)$ and all types $\type$, $|y_{ij}(\type)| \le C_2$.
+\end{enumerate}
+\end{assumption}
+\begin{theorem}\label{thm:var-consistent}
+    Let $\hat{\tau}(\coefvec)$ be the linear estimator of \cref{thm:spillover_unbiasedness}, and let $\widehat{\mmv}^{\rm hi}[ \hat{\tau}(\coefvec)]$ be its conservative variance estimator given in \cref{eq:young_cov}.
+    Then, in any sequence of SMRDs satisfying \cref{ass:regularity} and in which $(I^{-2} + J^{-2})/\mme\{ \widehat{\mmv}^{\rm hi}[ \hat{\tau}(\coefvec)]\} \to 0$, we have
+    \[
+        \frac{\widehat{\mmv}^{\rm hi}[ \hat{\tau}(\coefvec)]}{\mme\left\{\widehat{\mmv}^{\rm hi}[ \hat{\tau}(\coefvec)]\right\}} 
+        = 
+        1 + o_p(1).
+    \]
+\end{theorem}
+}
+
+% \begin{remark}
+%     A proof of this result was first provided, using a slightly different technique, by \citet{sudijono2025private}. See \cref{app_sec:proof_plim} for details.
+% \end{remark}
+
+% !TEX root = ../JRSSBMain.tex
+
+\subsection{Finite Population Central Limit Theorem} \label{sec:CLTs}
+
+We conclude this section by providing a quantitative central limit theorem for the estimators introduced in \cref{sec:estimation}. 
+Notably, we do not assume that the observed units are drawn from an underlying ``super-population,'' nor do we consider repeated experiments on the same units; asymptotic statements refer to a sequence of finite populations of growing size.
+Instead, our approach quantifies the distribution of our estimates using only the randomness of the design, in terms of well-defined properties of the finite population. 
+This approach allows us to limit assumptions imposed on the potential outcomes. Our contribution can be seen as an extension to the multi-population setting of recent advances in the causal inference literature, and in particular of the works of \citet{li2017general} and \citet{shi2022berry} for single-sided experiments. 
+Our setting presents additional technical challenges, as the outcomes exhibit a complex dependence structure. 
+\Cref{thm:clt} serves as the basis for statistical inference in the context of multiple randomization designs.
+\begin{theorem} \label{thm:clt}
+Consider an SMRD where \cref{sutva_local} and \cref{ass:regularity} hold.
+Then we have
+\begin{equation}
+    \sup_{t \in \mathbb{R}} \left| \mathbb{P}\left\{ \frac{\hat{\tau}(\coefvec) - \tau(\coefvec)}{\sqrt{ \mmv\left[\hat{\tau}(\coefvec)\right]}} \le t \right\} - \Phi(t) \right| \le C\Delta^{\frac{1}{3}} \log\left(C + \frac{1}{\Delta}\right), \label{eq:berry-esseen}
+\end{equation}
+with $\Delta \coloneqq \frac{ C_1^2C_2(I^{-1} + J^{-1})}{\mmv\{\hattau(\coefvec)\}^{\frac{1}{2}}/\|\coefvec\|_2}$ and 
+where $\Phi$ denotes the standard normal cumulative distribution function (CDF), and $C > 0$ is a universal constant.\footnote{We are very grateful to \citet{sudijono2025private}, who communicated an important idea that led to the correction of an error in the proof of \Cref{thm:clt}.}
+\end{theorem}
+
+\begin{remark}[Boundedness and sparsity]
+In addition to ruling out heavy-tailed potential outcome distributions, an important limitation of \cref{thm:clt} is \textit{sparsity}, when a large fraction of unit potential outcomes $y_{ij}(\type)$, or their differences $y_{ij}(\type)-y_{ij}(\type')$, are zero. 
+Sparsity can also cause problems in CLTs for conventional randomized experiments such as the ones cited above. 
+It may be especially relevant in our setting, however, where units correspond to pairwise interactions between large populations.
+
+Since $\hattau(\coefvec)$ is linear in observed outcomes $Y_{ij}$, the quantity
+\(
+C_{\coefvec} = {C_2}/ \{\mmv\{\hattau(\coefvec)\}^{\frac{1}{2}}/\|\coefvec\|_2\}
+\)
+appearing in our bound \eqref{eq:berry-esseen} is invariant to re-scaling observations (\eg, to ensure non-degeneracy of $\tau(\coefvec)$).  
+\Cref{thm:clt} requires that $C_{\coefvec}$ be small in comparison to $\{I^{-1}+J^{-1}\}^{-1}$ for $I$ and $J$ large, allowing a limited degree of sparsity. For example, if potential outcomes are binary, if $I$ and $J$ are of the same order, and if half of the rows and columns have a fraction $2\mu$ of non-zero entries (while the rest are all zero), then our result requires $\mu$ to be much larger than $I^{-1/2}$.
+Generalizing \cref{thm:clt} to better accommodate heavy-tailed and sparse potential outcomes is an important direction for future work. 
+
+\end{remark}
+We articulate our proof in three main steps, described in detail in \cref{proof:clt}. 
+First, we prove that if we fix the assignment of one of the two populations (\eg, sellers), an analogous version of the results proved by \citet{li2017general} and \citet{shi2022berry} holds for the multi-population setting, where the parameters of the CLT are indexed by the  seller assignment (\cref{sec:proof_clt_conditional}). 
+Second, we show that with high probability, these fixed parameters are either themselves normally distributed, or else are close to their expected value (\cref{sec:concentration}). 
+Last, we combine these results to prove a CLT for simple multiple randomization designs (\cref{sec:tying}).
+
+
+The main challenge in proving our result is that separate randomization of the two populations creates two-way dependence in the realized outcomes, complicating the application of standard techniques. Similar settings have been studied using Stein's method of exchangeable pairs, although the proofs are quite complex \citep{zhao1997error}. 
+Interestingly, the proof of \cref{thm:clt} treats the two populations asymmetrically, although the final bound is symmetric in $I$ and $J$.
+% Although we focus on the two-population setting, the proof technique could possibly be extended to $K$ populations by applying analogous concentration inequalities for random permutations to the latter $K-1$ random assignments.
+
+Finally, we comment on the application of \cref{thm:clt} in practice. It is natural to replace the variance $\mmv[\hat{\tau}(\coefvec)]$ by its estimated upper bound $\widehat{\mmv}^{\rm hi}[\hat{\tau}(\coefvec)]$. Roughly speaking, the Studentized statistic $\hat z_\tau = \{\hat{\tau}(\coefvec)-\tau\}/\widehat{\mmv}^{\rm hi}[\hat{\tau}(\coefvec)]^{1/2}$ will be approximately normally distributed with variance at most $1$ provided the denominator converges, which follows by \cref{thm:var-consistent}.
+% whenever $\widehat{\mmv}^{\rm hi}[\hat{\tau}(\coefvec)]$ is concentrated:  random fluctuations of $\widehat{\mmv}^{\rm hi}[\hat{\tau}(\coefvec)]$ should be much smaller than its expectation. 
+One can then test one- and two-sided hypotheses on $\tau(\coefvec)$ by comparing $\hat z_\tau$ to standard normal critical values. We empirically verify normality of the Studentized statistic and illustrate the resulting tests with synthetic data in \cref{sec:experiment}.

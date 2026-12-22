@@ -1,0 +1,151 @@
+%!TEX root = ../../JRSSBAppendix.tex
+
+\section{Additional simulations} \label{sec:additional_experiments}
+
+We show simulations for results of \cref{sec:estimation} for SMRDs under  local interference. 
+Fix $2\leq I_\ct \le I-2$ and $2\leq J_\ct \le J-2$ (so that every type has at least two \buyers{} and two \sellers{}, as \cref{thm:sample_variance_avg_effs} requires), and let $P_{\bm{\Type}}$ be the distribution over the matrix of types $\bm{\Type}$ induced by sampling $\bw$ from an SMRD as per \Cref{eq:types}. 
+We draw a fixed population of potential outcomes once, as
+\begin{align} \label{eq:parametric_ALI}
+    Y_{ij}(\ccc) = H^0_{ij}, \quad
+    Y_{ij}(\icb) = H^0_{ij} + H^\rb_{ij}, \quad
+    Y_{ij}(\ics) = H^0_{ij} + H^\rs_{ij}, \quad
+    Y_{ij}(\ctt) = H^1_{ij} + H^\rb_{ij} + H^\rs_{ij},
+\end{align}
+where the $H^\ell_{ij}$, $\ell \in \{0 , \rb, \rs, 1\}$, $i \in [I]$, $j \in [J]$, are independent with distribution $F_\ell$, and then draw types $\bm{\Type} \sim P_{\bm{\Type}}$ and observe $Y_{ij} = Y_{ij}(\Type_{ij})$. 
+Since each $Y_{ij}(\type)$ depends on the assignment only through the type of $(i,j)$, these potential outcomes satisfy the local interference assumption (\cref{sutva_local}).
+In our illustration the $F_\ell$ are Gaussian, although this is not required: the theory of \cref{sec:estimators} holds for any fixed population. 
+We set $p_0 := 1, p_1 := 1$, and let the proportions of treated {\buyer}s and {\seller}s in the MRD be $p_\rb:=I_{\ct}/I$ and $p_\rs:=J_{\ct}/J$, and $F_\ell(\cdot) = \NN(p_{\ell} \mu_\ell,\sigma_\ell^2)$, $\ell \in \{0 , \rb, \rs, 1\}$. 
+We set $I = 200, J = 150$, $I_{\ct} = 90$, $J_{\ct} = 82$ and $\mu_{0} = 3, \mu_{B} = -1, \mu_{S} = -1, \mu_{1}= 6$ and $\sigma_{x} = 1 \;\forall\;x \in \{0,B,S,1\}$. 
+
+
+To assess validity of the results presented in \Cref{sec:estimation}, we draw matrices $\bm{Y}(\type) = [Y_{ij}(\type)]$ of $I\times J$ fixed potential outcomes  $\forall \type \in \types$ via \Cref{eq:parametric_ALI}. We  sample 10,000 assignment matrices $\bw$ i.i.d.\ at random from the SMRD $\mmw$ (equivalently, we sample types $\bm{\Gamma}$ from $P_{\bm{\Gamma}}$). Each assignment corresponds to a matrix of types and hence which potential outcomes are observed. To each assignment corresponds an observed matrix of $I \times J$ realized potential outcomes. We use the collection of outcomes from the 10,000 re-randomizations to empirically verify the properties of the proposed estimators. 
+
+For the type estimator defined in \Cref{eq:meantypeestimate} we check that  $\meanestimate{\type}$ is an unbiased estimate of $\meanpopulation{\type}$ (\Cref{lemma:unbiasedness}) and that $
+\widehat{\Sigma}_{\type}$ is an unbiased estimator of the variance of the type estimator (\Cref{thm:sample_variance_avg_effs}). 
+\Cref{fig:type_effs_ALI} reports the histogram of the values attained by $\meanestimate{\ccc}$ across the 10,000 Monte Carlo replicates. By the CLT (\cref{thm:clt}), the type estimator is approximately normally distributed, and from \Cref{lemma:unbiasedness}, it is centered at the true population value $\meanpopulation{\ccc}$. 
+Moreover, the distance between the 2.5\% and 97.5\% quantiles of the distribution of the type estimator is close to the length of our 95\% confidence interval.
+In the right panel, we show that $\widehat{\Sigma}_{\ccc}$ is an unbiased estimator for the variance of the type estimator, as proved in \Cref{thm:sample_variance_avg_effs}. Analogous results hold for $\icb, \ics, \ctt$.
+
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=.75\textwidth]{figures/ali_cc.pdf}
+    \caption{
+   Distribution of $\meanestimate{\ccc}$ (left) and of the variance estimator $\widehat{\Sigma}_{\ccc}$ (right). Solid black lines are the population quantities: $\meanpopulation{\ccc}$ and $\meanpopulation{\ccc} \pm 1.96\,\mmv\left(\meanestimate{\ccc}\right)^{1/2}$ (left), $\mmv\left(\meanestimate{\ccc}\right)$ (right). Dashed lines are the empirical 2.5\% and 97.5\% quantiles of $\meanestimate{\ccc}$ (left) and the mean of $\widehat{\Sigma}_{\ccc}$ (right).
+    }
+    \label{fig:type_effs_ALI}
+\end{figure}
+
+\Cref{fig:spill_ALI} focuses on the spillover effect $\tauspillb$: the left panel shows the distribution of the unbiased estimator $\hattauspillb$ (\Cref{thm:spillover_unbiasedness}). $\hattauspillb$ is approximately Gaussian (\cref{thm:clt}), and conservative confidence intervals can be derived. The right panel contains the distribution of the upper bound $\widehat{\mmv}^{\rm hi}(\hattauspillb)$ for the variance ${\mmv}(\hattauspillb)$ (\Cref{thm:sample_variance_spillover}). 
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=.75\textwidth]{figures/spill_buyer.pdf}
+    \caption{
+   Distribution of the estimator for the spillover effect $\hat{\tau}_{\rm{spill}}^B$ (left) and corresponding variance estimator $\widehat{\mmv}^{\rm{hi}}(\hat{\tau}_{\rm{spill}}^B)$ (right). Lines as in \Cref{fig:type_effs_ALI}; the solid line on the right is the true variance $\mmv(\hat{\tau}_{\rm{spill}}^B)$.
+    }
+    \label{fig:spill_ALI}
+\end{figure}
+
+
+
+\subsection{Figures for the average-type and spillover effects}
+
+For each $\type \in \types$, we report properties of $\meanestimate{\type}$ similar to \cref{fig:type_effs_ALI} in \cref{fig:type_effs_icb,fig:type_effs_ics,fig:type_effs_tr}. In \cref{fig:spill_direct_ALI,fig:spill_seller_ALI,fig:spill_ate_ALI} we provide plots for estimators of spillover effects.
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=.85\textwidth]{figures/ib.pdf}
+    \caption{
+    Same as \Cref{fig:type_effs_ALI}, now for $\icb$.
+   % Distribution of the type effect estimator $\meanestimate{\icb}$ (left) and of the corresponding variance estimator $\widehat{\Sigma}_{\icb}$ (right). 
+   %  Black lines are plotted in correspondence of the population quantities $\meanpopulation{\icb}$, $\sigma_{\icb}$.
+    }
+    \label{fig:type_effs_icb}
+\end{figure}
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=.85\textwidth]{figures/is.pdf}
+    \caption{
+    Same as \Cref{fig:type_effs_ALI}, now for $\ics$
+   % Distribution of the type effect estimator $\meanestimate{\ics}$ (left) and of the corresponding variance estimator $\widehat{\Sigma}_{\ics}$ (right). 
+   %  Black lines are plotted in correspondence of the population quantities $\meanpopulation{\ics}$, $\sigma_{\ics}$.
+    }
+    \label{fig:type_effs_ics}
+\end{figure}
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=.85\textwidth]{figures/tr.pdf}
+    \caption{
+    Same as \Cref{fig:type_effs_ALI}, now for $\ctt$
+   % Distribution of the type effect estimator $\meanestimate{\ctt}$ (left) and of the corresponding variance estimator $\widehat{\Sigma}_{\ctt}$ (right). 
+   %  Black lines are plotted in correspondence of the population quantities $\meanpopulation{\ctt}$, $\sigma_{\ctt}$.
+    }
+    \label{fig:type_effs_tr}
+\end{figure}
+
+% \subsection{Figures for the spillover effects}
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   \includegraphics[width=.85\textwidth]{figures/spill_direct.pdf}
+    \caption{
+    Same as \Cref{fig:spill_ALI}, now for $\hat{\tau}_{\rm{direct}}$.
+   % Distribution of the estimator for the spillover effect $\hat{\tau}_{\rm{direct}}$ (left) and corresponding variance estimator $\widehat{\mmv}^{\rm{hi}}(\hat{\tau}_{\rm{direct}})$ (right). Black lines correspond to the population quantities.
+    }
+    \label{fig:spill_direct_ALI}
+\end{figure}
+
+\begin{figure}
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   \includegraphics[width=.85\textwidth]{figures/spill_seller.pdf}
+    \caption{
+   Same as \Cref{fig:spill_ALI}, now for $\hat{\tau}_{\rm{spill}}^S$.
+    }
+    \label{fig:spill_seller_ALI}
+\end{figure}
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   \includegraphics[width=.85\textwidth]{figures/spill_pairs.pdf}
+    \caption{
+    Same as \Cref{fig:spill_ALI}, now for $\hat{\tau}_{\rm{ATE}}$.
+   % Distribution of the estimator for the spillover effect $\hat{\tau}_{\rm{ATE}}$ (left) and corresponding variance estimator $\widehat{\mmv}^{\rm{hi}}(\hat{\tau}_{\rm{ATE}})$ (right). Black lines correspond to the population quantities.
+    }
+    \label{fig:spill_ate_ALI}
+\end{figure}
+
+\subsection{Testing under the null hypothesis}
+
+Similar to \cref{sec:experiment}, we here provide additional results where we show that, under the null hypothesis of no effect, we can use our derived variance formulae to construct valid test statistics. We consider again the case of $I=200$ and $J=150$, and let $\mu_0 = \mu_1 = 3$, $\sigma_0 = \sigma_1 = 1$. 
+We let $\mu_{\rs} = \mu_{\rb} = 0$ and $\sigma_{\rs} = \sigma_{\rb} = 0$, and we use the same draw for $Y_{ij}(\ccc)$ and $Y_{ij}(\ctt)$, leading to potential outcomes $Y_{ij}(\gamma) = Y_{ij}(\gamma')$ for all $\gamma, \gamma' \in \types$. We run 10,000 Monte Carlo draws, keeping the underlying potential outcomes fixed and randomizing over the assignments $\bw$ using $I_\ct = 90$ and $J_\ct = 85$. We report results from this simulation in \cref{fig:ate_null}.
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=.85\textwidth]{figures/delta_means_null_10000.pdf}
+    \caption{Empirical distribution of the six contrasts $\hat{\tau}(\type,\type') = \meanestimate{\type'} - \meanestimate{\type}$ over 10{,}000 re-randomizations under the null design. The solid line marks zero, the value of every contrast in this population.}
+    \label{fig:ate_null}
+\end{figure}
+For each pair of types $\type \neq \type'$, let $\tau(\type,\type') := \meanpopulation{\type'} - \meanpopulation{\type}$ and $\hat{\tau}(\type,\type') := \meanestimate{\type'} - \meanestimate{\type}$, a linear contrast as in \cref{thm:spillover_unbiasedness}. We compute the test statistics $\hat{t}(\type,\type') = \hat{\tau}(\type,\type') / \mmv\{\hat{\tau}(\type,\type')\}^{1/2}$, where in the denominator we use the true (in practice unknown) variance of the estimator, given in \cref{eq:general_variance}. Under this enforced null, we test the null hypothesis that the pair of types $\type, \type'$ has the same mean outcome, 
+% \[
+$
+    H_0^{(\type, \type')} = \left\{ \tau(\type,\type') = 0 \right\}
+$
+% \]
+using the test statistic $\hat{t}(\type,\type')$ defined above and the normal approximation of \cref{thm:clt}. The corresponding two-sided p-values, computed from the standard normal distribution, are approximately uniformly distributed, as expected (\cref{fig:pvals}).
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/appendix_c.py
+    \centering   
+    \includegraphics[width=\textwidth]{figures/t_test_pop_null_10000.pdf}
+    \caption{Empirical distribution of the p-values for the test of the null hypothesis $H_0^{(\type, \type')}$ that the means are identical in two different types $\type, \type'$.}
+    \label{fig:pvals}
+\end{figure}

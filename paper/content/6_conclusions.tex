@@ -1,0 +1,130 @@
+% !TEX root = ../JRSSBMain.tex
+
+\section{Extensions and future work} \label{sec:extensions}
+
+The designs discussed in \cref{sec:mrds} are a few of many possible designs that fit into the MRD framework. 
+While we have focused in detail on the ``Simple'' MRD case, many other designs fit the MRD paradigm\textemdash including clustered experiments, experiments involving three or more populations, etc. These generalizations also include time-randomized experiments: e.g., recently \citet{masoero2023efficient} used the MRD framework to show that under certain assumptions on the potential outcomes, switchback designs based upon the MRD framework can lead to more efficient estimates of causal effects.
+MRDs have also been used in practice in the context of  online marketplaces, to quantify the direct and indirect effects of certain interventions; see, e.g., \citet{masoero2024measuring,zhu2024seller,bright2024reducing}.
+
+Additionally, as highlighted in the discussion following \cref{sutva_local}, we emphasize that the local interference assumption is only a starting point from which to rigorously study causal inference with MRDs. 
+We envision that future work will study how MRDs can be used in conjunction with more complicated interference structures. 
+Characterizing minimal restrictions on interference under which similar, design-based inference results  can be derived is an open question beyond the scope of this paper.
+
+To illustrate the richness of our framework, we conclude by describing four additional designs which fit within the MRD setting. First, instead of partitioning {\buyers{}} and {\sellers{}} into two groups each, we can assign them to a finite number of groups, with the assignment a function of this finer partition. This allows us to generate more variation in $ \owwi$ and $ \owwj$ and in turn to build models for the dependence of the potential outcomes on the share of treated {\buyer}s and {\seller}s that will permit more credible extrapolation to full exposure to treatment or control. 
+As a simple example, we could endow each \buyer{} $i$ and \seller{} $j$ with scalar scores $w_i^\rb$ and $w_j^\rs$ (as opposed to binary values), and let the treatment assignment be defined by a modified version of  \cref{eq:conjunctive}, \eg, $w_{ij} = f(w_i^\rb, w_j^\rs)$ with $f(w_i^\rb, w_j^\rs) = \been(w_i^\rb + w_j^\rs > \kappa)$ for a given threshold $\kappa$ (\eg, $\kappa = 0.5$ in \cref{eq:extension_score}).
+
+\begin{equation} \label{eq:extension_score}
+\bww = 
+    \begin{NiceArray}{c@{\hspace{0.5em}}cccccc@{\hspace{0.5em}}cccc@{\hspace{0.15em}}>{\color{gray}}cc}[margin,baseline=5]
+    \RowStyle[color=gray]{}
+        & 1 & 2 & 3 & 4 & 5 && 6 & 7 & 8 &&& \\
+        \RowStyle[color=black]{}
+        ~& 0 & 0 & 0.2 & 0.2 & 0.4 && 0.4 & 0.6 & 0.6 &&& \\
+        & \redc & \redc & \bluec & \bluec  & \magc && \magc & \ct &\ct && 1 & 0\\
+        & \redc & \redc & \bluec & \bluec  & \magc && \magc & \ct &\ct && 2 & 0\\
+        & \orangec  &\orangec  & \brownc & \brownc   &\ct && \ct & \ct &\ct && 3 & 0.2\\
+        & \orangec & \orangec & \brownc & \brownc  & \ct&&  \ct & \ct &\ct && 4 & 0.2 \\
+        & \greenc  &\greenc  & \ct & \ct   & \ct && \ct & \ct &\ct && 5& 0.4\\
+        & \greenc  &\greenc  & \ct & \ct   & \ct && \ct & \ct &\ct && 6 & 0.4 \\
+        \CodeAfter
+        \SubMatrix({3-2}{8-10})
+        \begin{tikzpicture}
+            \draw[decorate,thick,color=gray] (1-2) node[left,xshift=-1.5em] (S) {\text{{\Seller}}};
+            \draw[-latex,thick,color=gray] (S.east) |- (1-2.west);
+            \draw[decorate,thick,color=black] (2-2) node[left,xshift=-1.5em] (E) {Score};
+            % \draw[-latex,thick,color=gray] (E.east) |- (2-2.west);
+            \draw[decorate,thick,color=black] (3-12) node[above,xshift=2em,yshift=1em] (B) {\text{{Score}}};
+            \draw[decorate,thick,color=gray] (3-12) node[above,xshift=2em,yshift=2em] (B) {\text{{\Buyer}}};
+            \draw[-latex,thick,color=gray] (B.west) -| (3-12.north);
+        \end{tikzpicture}
+        \end{NiceArray}
+\end{equation}
+
+
+Second, one can first partition one of the groups ({\it e.g.}, {\sellers{}}) into two random groups (A, B), and run a {\buyer{}} experiment for one group and a {\seller{}} experiment for the other.
+
+\begin{equation*}
+\bww = 
+    \begin{NiceArray}{c@{\hspace{0.5em}}cccccc@{\hspace{0.5em}}cccc@{\hspace{0.15em}}>{\color{gray}}c}[margin,baseline=5]
+\RowStyle[color=gray]{}
+& 1 & 2 & 3 & 4 & 5 && 6 & 7 & 8 && \\
+\RowStyle[color=gray]{}
+~& A & A & A & A & A && B & B & B && \\
+&\greenc & \greenc  & \greenc & \greenc  & \greenc&& \ct& \redc &\ct && 1 \\
+& \greenc &\greenc & \greenc & \greenc  & \greenc&& \ct& \redc &\ct && 2 \\
+& \ct   &\ct  & \ct & \ct   &\ct && \ct & \textcolor{blue}{\cc} &\ct && 3 \\
+& \greenc&\greenc & \greenc & \greenc  & \greenc&&  \ct&\redc &\ct && 4 \\
+& \ct  &\ct  & \ct & \ct   & \ct && \ct & \textcolor{blue}{\cc} &\ct && 5 \\
+    \CodeAfter
+    \SubMatrix({3-2}{7-10})
+    \begin{tikzpicture}
+        \draw[decorate,thick,color=gray] (1-2) node[left,xshift=-1.5em] (S) {\text{{\Seller}}};
+        \draw[-latex,thick,color=gray] (S.east) |- (1-2.west);
+        \draw[decorate,thick,color=gray] (2-2) node[left,xshift=-1.5em] (E) {\text{{Exp}}};
+        \draw[-latex,thick,color=gray] (E.east) |- (2-2.west);
+        \draw[decorate,thick,color=gray] (3-12) node[above,xshift=2em,yshift=1em] (B) {\text{{\Buyer}}};
+        \draw[-latex,thick,color=gray] (B.west) -| (3-12.north);
+    \end{tikzpicture}
+    \end{NiceArray}
+\end{equation*}
+
+Third, when one wants to do a {\seller}-clustered experiment, one may partition the {\buyer} population into two groups, $A$ and $B$, and then run a {\seller} clustered experiment in one group and a regular seller experiment in the second group. This would allow the researchers to infer within the context of a single experiment the within-cluster spillovers, as well as get estimates of the overall average effect.
+
+\begin{equation*} \arraycolsep=14pt\def\arraystretch{0.65}
+\bww = 
+    \begin{NiceArray}{c@{\hspace{0.5em}}ccccccc@{\hspace{0.5em}}>{\color{gray}}c>{\color{gray}}c}[margin,baseline=7]
+\RowStyle[color=gray]{}
+    & 1                           & 2                           & 3                           & 4                           & 5                           & 6                           && \text{~}      & \text{~}        \\
+    \RowStyle[color=gray]{}
+    ~& \text{\RomanNumeralCaps{1}} & \text{\RomanNumeralCaps{1}} & \text{\RomanNumeralCaps{2}} & \text{\RomanNumeralCaps{2}} & \text{\RomanNumeralCaps{3}} & \text{\RomanNumeralCaps{3}} && ~      & ~        \\
+    & \redc                       & \bluec                      & \blackt                     & \blackt                     &  \redc                      & \bluec                      &&      1 & \text{A} \\
+    & \redc                       & \bluec                      & \blackt                     & \blackt                     &  \redc                      & \bluec                      &&      2 & \text{A} \\
+    & \redc                       & \bluec                      & \blackt                     & \blackt                     & \redc                       & \bluec                      &&      3 & \text{A} \\
+    & \redc                       & \bluec                      & \blackt                     & \blackt                     & \redc                       & \bluec                      &&      4 & \text{A} \\
+    \\[-0.75em]
+    & \blackt                     & \brownc                     & \blackt                     & \blackt                     & \blackt                     & \brownc                     &&      5 & \text{B} \\
+    & \blackt                     & \brownc                     &  \blackt                    & \blackt                     & \blackt                     & \brownc                     &&      6 & \text{B} \\
+    & \blackt                     & \brownc                     & \blackt                     & \blackt                     & \blackt                     & \brownc                     &&      7 & \text{B} \\
+    & \blackt                     & \brownc                     & \blackt                     & \blackt                     & \blackt                     & \brownc                     &&      8 & \text{B} \\
+    \CodeAfter
+    \SubMatrix({3-2}{11-7})
+    \begin{tikzpicture}
+        \draw[decorate,thick,color=gray] (1-2) node[left,xshift=-1.5em] (S) {\text{{\Seller}}};
+        \draw[-latex,thick,color=gray] (S.east) |- (1-2.west);
+        \draw[decorate,thick,color=gray] (2-2) node[left,xshift=-1.5em] (C) {\text{Cluster}};
+        \draw[-latex,thick,color=gray] (C.east) |- (2-2.west);
+        \draw[decorate,thick,color=gray] (3-9) node[above,xshift=2.2em,yshift=2em] (B) {\text{{\Buyer}}};
+        \draw[-latex,thick,color=gray] (B.west) -| (3-9.north);
+        \draw[decorate,thick,color=gray] (3-10) node[above,xshift=2em,yshift=1em] (E) {\text{Exp.}};
+        \draw[-latex,thick,color=gray] (E.west) -| (3-10.north);
+    \end{tikzpicture}
+    \end{NiceArray}
+\end{equation*}
+
+Fourth, we can consider designs where the local interference assumption is testable.
+\begin{equation*}
+\bww = 
+    \begin{NiceArray}{c@{\hspace{0.5em}}cccccc@{\hspace{0.5em}}cccc@{\hspace{0.15em}}>{\color{gray}}c}[margin,baseline=5]
+\RowStyle[color=gray]{}
+    & 1 & 2 & 3 & 4 & 5 && 6 & 7 & 8 && \\
+    & \redc & \redc & \bluec & \bluec  & \bluec && \bluec & \bluec &\bluec && 1 \\
+    & \redc & \redc & \bluec & \bluec  & \bluec && \bluec & \bluec &\bluec && 2 \\
+    & \ct   &\ct  & \brownc & \brownc   &\brownc && \brownc & \brownc &\brownc && 3 \\
+    & \ct & \ct & \brownc & \brownc  & \brownc&&  \brownc &\brownc &\brownc && 4 \\
+    & \greenc  & \greenc & \ct & \ct & \ct && \ct & \ct &\ct && 5 \\
+    & \greenc  & \greenc & \ct & \ct & \ct && \ct & \ct &\ct && 6 \\
+    \CodeAfter
+    \SubMatrix({2-2}{7-10})
+    \begin{tikzpicture}
+        \draw[decorate,thick,color=gray] (1-2) node[left,xshift=-1.5em] (S) {\text{{\Seller}}};
+        \draw[-latex,thick,color=gray] (S.east) |- (1-2.west);
+        \draw[decorate,thick,color=gray] (3-12) node[above,xshift=2em,yshift=2em] (B) {\text{{\Buyer}}};
+        \draw[-latex,thick,color=gray] (B.west) -| (2-12.north);
+    \end{tikzpicture}
+    \end{NiceArray}
+\end{equation*}
+
+Consider the red $\redc $ and the blue $\bluec$. 
+In both cases they correspond to buyers who are in the control group for all sellers, and in both cases they correspond to sellers who are in  the treatment group for 1/3 of the buyers. 
+However, sellers in the red $\redc $  pairs are in the treatment group for buyers who are very rarely in the treatment group, whereas the sellers in the blue $\bluec$ pairs are in the treatment group for buyers who are often in the treatment group. 
+When local interference holds, that should not matter, but if local interference is violated, it may matter.

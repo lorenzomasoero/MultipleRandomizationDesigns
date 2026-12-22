@@ -1,0 +1,332 @@
+\ifresponse
+    \begin{customthm}{4.7}{A.18}
+    Consider any sequence of SMRDs in which $I,J \uparrow \infty$, where the local interference assumption holds, and which satisfy \cref{ass:regularity}.
+    Let $\hat{\tau}(\coefvec)$ be the linear estimator of \cref{thm:spillover_unbiasedness}, and let $\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)$ be its conservative variance estimator given in \cref{thm:general_variance_sample_causal}.
+    Then, if $I^{-2} + J^{-2} = o\left(\mme\left\{ \widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)\right\}\right)$, we have
+    \[
+    	\frac{\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)}{\mme\left\{\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)\right\}} = 1 + o_p(1).
+    \]
+
+\end{customthm}
+
+\else
+\begin{theorem} \label{eq:main_theorem}
+Consider any sequence of SMRDs in which $I,J \uparrow \infty$, where the local interference assumption holds, and which satisfy \cref{ass:regularity}.
+Let $\hat{\tau}(\coefvec)$ be the linear estimator of \cref{thm:spillover_unbiasedness}, and let $\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)$ be its conservative variance estimator given in \cref{thm:general_variance_sample_causal}.
+Then, if $I^{-2} + J^{-2} = o\left(\mme\left\{ \widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)\right\}\right)$, we have
+\[
+	\frac{\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)}{\mme\left\{\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right)\right\}} = 1 + o_p(1).
+\]
+
+\end{theorem}
+\fi
+
+\begin{proof}
+    Let $r := [I^{-2}+J^{-2}]^{1/2}$. By \cref{thm:general_variance_sample_causal}, $\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right) = \sum_{\type} c_\type \hat\Sigma_\type$ with weights $c_\type := |\beta_\type| \sum_{\type'} |\beta_{\type'}| \ge 0$, and by \cref{thm:sample_variance_avg_effs} $V := \mme\{\widehat{\mmv}^{\rm hi}( \hat{\tau}(\coefvec))\} = \sum_\type c_\type \Sigma_\type$.
+    We show below that, for each $\type$,
+    \begin{equation}\label{eq:per-type-rate}
+    \hat\Sigma_\type - \Sigma_\type = O_p\left(r\,\Sigma_\type^{1/2} + r^2\right).
+    \end{equation}
+    Since $\sum_\type c_\type \Sigma_\type^{1/2} \le (\sum_\type c_\type)^{1/2} V^{1/2}$ by the Cauchy--Schwarz inequality, \cref{eq:per-type-rate} gives $\widehat{\mmv}^{\rm hi}( \hat{\tau}(\coefvec)) - V = O_p(r V^{1/2} + r^2)$, so the ratio in the statement is $1 + O_p( (r^2/V)^{1/2} + r^2/V ) = 1 + o_p(1)$ because $r^2 = I^{-2}+J^{-2} = o(V)$.
+    It remains to prove \cref{eq:per-type-rate} for a fixed $\type$.
+
+\ifresponse  
+    We first recall important definitions and notation.
+The (population) averages outcome for each {\buyer} and each {\seller} for a given type $\type$ are
+\begin{equation*}
+    \axismeanpopulation{i}{\rb}(\type) 
+    :=\frac{1}{J}\sum_{j=1}^J y_{ij}(\type) 
+    \qquad\text{and}\qquad
+    \axismeanpopulation{j}{\rs}(\type) 
+    :=\frac{1}{I}\sum_{i=1}^I y_{ij}(\type). 
+\end{equation*}
+The deviations from population averages  for {\buyer} $i$, {\seller} $j$, and interactions $(i,j)$ are:
+\begin{equation*} 
+    \axisvariationmeanpopulation{i}{\rb}(\type) 
+    := 
+        \axismeanpopulation{i}{\rb}(\type)-\meanpopulation{\type}
+        ;
+    \quad  
+    \axisvariationmeanpopulation{j}{\rs}(\type) 
+    :=
+        \axismeanpopulation{j}{\rs}(\type)-\meanpopulation{\type};
+    \quad 
+	\axisvariationmeanpopulation{ij}{\rb\rs}(\type) 
+	:= 
+        y_{ij}(\type)
+        -\axismeanpopulation{i}{\rb}(\type)
+        -\axismeanpopulation{j}{\rs}(\type)
+        +\meanpopulation{\type}.
+\end{equation*}
+The population variances for each type $\type$ at the \buyer, \seller, and interaction level are:
+\[ 
+    \axisvariancepopulation{\type}{\rb}
+    := \frac{\sum_{i=1}^I\left[\axisvariationmeanpopulation{i}{\rb}(\type)\right]^2}{I}; 
+    \;
+    \axisvariancepopulation{\type}{\rs}
+    := \frac{\sum_{j=1}^J\left[\axisvariationmeanpopulation{j}{\rs}(\type)\right]^2}{J};
+    \;
+    \axisvariancepopulation{\type}{\rb\rs}
+    ~:=~
+    \frac{\sum_{i=1}^I 
+    \sum_{j=1}^J \left[
+    \axisvariationmeanpopulation{ij}{\rb\rs}(\type)
+    \right]^2}{IJ}.
+\]
+\else
+\fi
+Given weights $\alpha_\type^{\rb}$ and $\alpha_\type^{\rs}$ defined in \cref{eq:alpha_weights}, by \cref{thm:covariance_characterization} (see also \cref{thm:covariance_characterization_app}), 
+\begin{align}\label{eq:pop-var}
+    \Sigma_\type \coloneqq \mmv\left(\meanestimate{\type}\right)
+    =\alpha^{\rb}_{\type}\axisvariancepopulation{\type}{\rb} 
+    + \alpha^{\rs}_{\type} 
+    \axisvariancepopulation{\type}{\rs}
+    + \alpha^{\rb}_{\type}\alpha^{\rs}_{\type}\axisvariancepopulation{\type}{\rb\rs} .
+\end{align}
+Write $D_\type := 1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type} = (1-\alpha^\rb_{\type})(1-\alpha^\rs_{\type})$. Since $\alpha_\type^{\rb} = O(I^{-1})$ and $\alpha_\type^{\rs} = O(J^{-1})$ by \cref{eq:assumption_a}, $D_\type^{-1} = 1 + O(r)$ and $(1-\alpha^\rb_\type)^{-1}, (1-\alpha^\rs_\type)^{-1} = 1 + O(r)$. The estimator of \cref{thm:sample_variance_avg_effs} is then
+\begin{align}
+    \hat{\Sigma}_{\type}
+    &=
+    D_\type^{-1}\Big[
+    \underbrace{\alpha^{\rb}_{\type}\axisvarianceestimate{\type}{\rb}}_{(\mathsf{a.1})} 
+    +
+    \underbrace{
+    \alpha^{\rs}_{\type}\axisvarianceestimate{\type}{\rs}}_{(\mathsf{a.2})}
+    +
+    \underbrace{\alpha^{\rb}_{\type}\alpha^{\rs}_{\type}\axisvarianceestimate{\type}{\rb\rs}}_{(\mathsf{b})}
+    \Big]
+    -
+    \underbrace{
+    \left\{
+    \frac{\alpha^\rb_\type}{1-\alpha^\rb_\type}\frac{J-J_\type}{J(J_\type-1)}
+    \left[
+    \frac{1}{I_\type}
+    \sum_{i \in \II_{\type}}
+    \hat{v}_{\type, i}^{\rb}
+    \right]
+    +\frac{\alpha^\rs_\type}{1-\alpha^\rs_\type}\frac{I-I_\type}{I(I_\type-1)}
+    \left[
+    \frac{1}{J_\type}
+    \sum_{j \in \JJ_{\type}}
+    \hat{v}_{\type, j}^{\rs}
+    \right]
+    \right\}
+    }_{(\mathsf{c})}.
+    \label{eq:main_var_decomp}
+\end{align}
+Here, we have adopted the notation 
+\begin{equation}
+    \hat{v}_{\type, i}^{\rb}:=
+    \frac{1}{J_\type}
+    \sum_{j \in \JJ_{\type}}
+    {
+        \left(y_{ij}(\type) 
+        - \axismeanestimate{i}{\rb}(\type)\right)^2
+    },
+    \quad
+    \text{and}
+    \quad 
+    \hat{v}_{\type, j}^{\rs}:=
+    \frac{1}{I_\type}
+    \sum_{i \in \II_{\type}}
+    {
+        \left(y_{ij}(\type) 
+        - \axismeanestimate{j}{\rs}(\type)\right)^2
+    }. \label{eq:plim_var_axis}
+\end{equation}
+By boundedness \cref{eq:assumption_b} (b),  $0 \le \hat{v}_{\type, i}^{\rb} \le 4C_2^2$ and $0 \le \hat{v}_{\type, j}^{\rs} \le 4C_2^2$; by balance \cref{eq:assumption_a} (a) and $J_\type \ge 2$, $(J-J_\type)/\{J(J_\type-1)\} \le 2/J_\type \le 2C_1/J$, and symmetrically $(I-I_\type)/\{I(I_\type-1)\} \le 2C_1/I$. 
+We conclude that $(\mathsf{c}) = O((IJ)^{-1}) = O(r^2)$ almost surely. 
+Let $E_\type := \alpha^{\rb}_{\type}(\axisvarianceestimate{\type}{\rb}-\sigma^\rb_\type) + \alpha^{\rs}_{\type}(\axisvarianceestimate{\type}{\rs}-\sigma^\rs_\type) + \alpha^{\rb}_{\type}\alpha^{\rs}_{\type}(\axisvarianceestimate{\type}{\rb\rs}-\sigma_\type^{\rb\rs})$, so that $(\mathsf{a.1}) + (\mathsf{a.2}) + (\mathsf{b}) = \Sigma_\type + E_\type$ by \cref{eq:pop-var}. Then
+\[
+    \hat{\Sigma}_{\type} - \Sigma_\type = E_\type + (D_\type^{-1} - 1)(\Sigma_\type + E_\type) - (\mathsf{c})
+    = E_\type\{1 + O(r)\} + O(r\,\Sigma_\type) + O(r^2),
+\]
+and $r\,\Sigma_\type = O(r\,\Sigma_\type^{1/2})$ because $\Sigma_\type \le 4C_2^2(\alpha^\rb_\type + \alpha^\rs_\type + \alpha^\rb_\type\alpha^\rs_\type)$ is bounded. 
+Then, to show \cref{eq:per-type-rate} it suffices for us to bound the three terms of $E_\type$, that is, $(\mathsf{a.1})$, $(\mathsf{a.2})$ and $(\mathsf{b})$ in \cref{eq:main_var_decomp} minus their population counterparts. 
+
+By \Cref{lem:variance_estimator_consistency_buyer} along with the facts that $\alpha_\type^\rb\sigma_\type^\rb \le \Sigma_\type$ and $\alpha_\type^\rb = O(1/I)$, so that $\alpha_\type^\rb (\sigma_\type^\rb)^{1/2} \le (\alpha_\type^\rb \Sigma_\type)^{1/2}$,
+\[
+    \alpha^{\rb}_{\type}\left(\axisvarianceestimate{\type}{\rb}-\sigma^\rb_\type\right) = O_p\left(\sqrt{\Sigma_\type I^{-1}[I^{-1}+ J^{-1}]} + (IJ)^{-1}\right) = O_p\left(r\,\Sigma_\type^{1/2} + r^2\right).
+\]
+Analogously, \Cref{lem:variance_estimator_consistency_seller} together with $\alpha_\type^\rs\sigma_\type^\rs \le \Sigma_\type$ and $\alpha_\type^\rs = O(1/J)$ gives
+\[
+    \alpha^{\rs}_{\type}\left(\axisvarianceestimate{\type}{\rs}-\sigma^\rs_\type\right) = O_p\left(\sqrt{\Sigma_\type J^{-1}[I^{-1}+ J^{-1}]} + (IJ)^{-1}\right) = O_p\left(r\,\Sigma_\type^{1/2} + r^2\right).
+\]
+Lastly, the interaction sum of squares is at most the total sum of squares about the mean, so by boundedness \cref{eq:assumption_b} (b), $0 \le \axisvarianceestimate{\type}{\rb\rs} \le 4C_2^2$ and $0 \le \axisvariancepopulation{\type}{\rb\rs} \le 4C_2^2$. Since $\alpha^{\rb}_{\type}\alpha^{\rs}_{\type} = O(I^{-1}J^{-1})$,
+\[
+	\alpha^{\rb}_{\type}\alpha^{\rs}_{\type}\left(\axisvarianceestimate{\type}{\rb\rs}-\sigma_\type^{\rb\rs}\right) = O\left((IJ)^{-1}\right) = O(r^2)
+\]
+almost surely.
+Combining the three bounds with the display for $\hat{\Sigma}_{\type} - \Sigma_\type$ above proves \cref{eq:per-type-rate}; here we used $I^{-1}+J^{-1} \le 2^{1/2} r$ and, by the AM-GM inequality, $(IJ)^{-1} \le \frac{1}{2}r^2$.
+\end{proof}
+
+\revision{Given a parameter space $U$ along with random variables $\{X_u:u \in U\}$ and real numbers $\{t_u:u \in U\}$, in this section we write $X_u = \Opfin(t_u)$ if $\{X_u/t_u: u \in U\}$ is tight: $\sup_{u \in U} \mathbb{P}(|X_u/t_u| > r) \downarrow 0$ as $r \uparrow \infty$  \citep{billingsley2008probability}. This immediately implies the usual, sequential definition: given a sequence of elements $u_n \in U$ such that $X_{u_n} = \Opfin(t_{u_n})$, it follows immediately that $X_{u_n} = O_p(t_{u_n})$ in the usual sense, meaning that the sequence ${X_{u_n}/t_{u_n}}$ is tight: $\sup_n \mathbb{P}(|X_{u_n}/t_{u_n}| > r) \downarrow 0$ as $r \uparrow \infty$.
+We typically omit reference to the parameter space $U$ as it will be clear from context.
+}
+
+\begin{lemma}[Single randomized convergence]\label{lem:single-randomized-redux}
+    Let $a_1, a_2, \ldots, a_I$ be bounded real numbers, $|a_i| \le M$ for all $1 \le i \le I$.
+    Write $\bar a = I^{-1}\sum_{i=1}^I a_i$ and $\sigma^2_a = I^{-1}\sum_{i=1}^I (a_i - \bar a)^2$. 
+    Then, 
+    \begin{align}
+        \frac{1}{I_\type}\sum_{i \in \II_\type} \left(a_i - \bar a\right)^2 - \sigma^2_a = \Opfin\left(\sqrt{M^2\sigma^2_a/I_\type}\right) 
+        \quad\text{and}\quad
+        \frac{1}{I_\type}\sum_{i \in \II_\type} a_i- \bar a =  \Opfin\left(\sqrt{\sigma^2_a/I_\type}\right). \label{eq:single-variance-bias2}
+    \end{align}
+\end{lemma}
+\begin{proof}
+ \Cref{eq:single-variance-bias2} is taken from the proof of \citet[Proposition 1]{li2017general}.
+ \ifarxiv 
+ In particular, the variances of both sums are bounded there, and \Cref{eq:single-variance-bias2} then follows by Chebyshev's inequality.
+ \fi
+\end{proof}
+In what follows, we consider a bounded array of real numbers $A=(a_{ij})_{i \in [I], j \in [J]}$ such that for all $(i,j)$, $|a_{ij}| \le M$. For this array, we write:
+\[
+    \bar{\bar{a}} = (IJ)^{-1}\sum_{i=1}^I\sum_{j=1}^J a_{ij},
+    \quad
+    \bar a_i = J^{-1}\sum_{j=1}^J a_{ij},
+    \quad
+    \tilde a_j = I^{-1}\sum_{i=1}^I a_{ij},
+\]
+\[
+    \sigma^2_{\bar a} = I^{-1}\sum_{i=1}^I (\bar a_i - \bar{\bar a})^2,
+    \quad\text{and}\quad
+    \sigma^2_{\tilde a} = J^{-1}\sum_{j=1}^J (\tilde a_j - \bar{\bar a})^2.
+\]
+
+\begin{lemma}\label{lem:double-error-terms}
+Let $\II_\type$ be a uniformly random selection of $I_\type \in \{2,\dots, I-2\}$ of the $I$ row indices and, independently, let $\JJ_\type$ be a uniformly random selection of $J_\type \in \{2,\dots, J-2\}$ of the $J$ column indices. Then
+\begin{align}
+    \frac{1}{I_\type J_\type} \sum_{i \in \II_\type} \sum_{j \in \JJ_\type} (a_{ij} - \bar{\bar{a}}) = \Opfin\left(\sqrt{\frac{\sigma_{\bar a}^2}{I_\type}} + \sqrt{\frac{\sigma_{\tilde a}^2}{J_\type}} + \frac{M}{\sqrt{I_\type J_\type}}
+    \right). \label{eq:double-bias-bound}
+\end{align}
+\end{lemma}
+\begin{proof}
+The left-hand side of \cref{eq:double-bias-bound} is the type estimator of \cref{eq:meantypeestimate}, computed on the array $A$ in place of $\bm{Y}(\type)$, minus its population counterpart. By \cref{lemma:unbiasedness} it has mean zero, and by \cref{thm:covariance_characterization_app} its variance is
+\[
+    \alpha^\rb_\type \sigma^2_{\bar a} + \alpha^\rs_\type \sigma^2_{\tilde a} + \alpha^\rb_\type\alpha^\rs_\type \sigma^2_{A},
+    \qquad
+    \sigma^2_{A} := \frac{1}{IJ}\sum_{i=1}^I\sum_{j=1}^J \left(a_{ij} - \bar a_i - \tilde a_j + \bar{\bar a}\right)^2.
+\]
+Here $\alpha^\rb_\type = (I-I_\type)/\{I_\type(I-1)\} \le I_\type^{-1}$, $\alpha^\rs_\type \le J_\type^{-1}$, and $\sigma^2_{A} \le (IJ)^{-1}\sum_{i,j}(a_{ij} - \bar{\bar a})^2 \le M^2$, so the variance is at most $t^2$, with $t := \sigma_{\bar a}I_\type^{-1/2} + \sigma_{\tilde a}J_\type^{-1/2} + M(I_\type J_\type)^{-1/2}$. By Chebyshev's inequality, the left-hand side exceeds $s\,t$ in absolute value with probability at most $s^{-2}$, for every array and every design, which is \cref{eq:double-bias-bound}.
+\end{proof}
+
+\begin{lemma} \label{lem:double-error-terms_var}
+Under the same assumptions of \cref{lem:double-error-terms},
+     \begin{equation}
+        \frac{1}{I_\type } \sum_{i \in \II_\type} \left( \frac{1}{J_\type} \sum_{j \in \JJ_\type} a_{ij} - \bar{a}_i\right)^2 = \Opfin\left(\frac{M^2}{J_\type} \right) \label{eq:double-var-bound}.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+Write $\epsilon_i := J_\type^{-1}\sum_{j \in \JJ_\type} a_{ij} - \bar{a}_i$. For each $i$, $\epsilon_i$ is the error of the mean of a simple random sample of $J_\type$ of the $J$ numbers $a_{i1},\dots,a_{iJ}$, so $\mme(\epsilon_i^2) = \frac{J-J_\type}{J_\type(J-1)}\,J^{-1}\sum_{j=1}^J(a_{ij}-\bar a_i)^2 \le M^2/J_\type$. Since $\II_\type$ is independent of $\JJ_\type$ and contains each row with probability $I_\type/I$, the expectation of the left-hand side of \cref{eq:double-var-bound} is $I^{-1}\sum_{i=1}^I \mme(\epsilon_i^2) \le M^2/J_\type$. The left-hand side is nonnegative, so Markov's inequality gives \cref{eq:double-var-bound}, uniformly over arrays and designs.
+\end{proof}
+
+
+\subsection*{Bounding key terms}
+
+\begin{lemma} \label{lem:variance_estimator_consistency_buyer}
+Consider a sequence of SMRDs with sample sizes $I, J \uparrow \infty$ where \cref{sutva_local} and \cref{ass:regularity} hold. Then,
+\begin{equation}\label{eq:sigma-b-error}
+    \axisvarianceestimatescaled{\type}{\rb} = \sigma_\type^\rb + O_p\left(\sqrt{\sigma_\type^\rb[I_\type^{-1}+ J_\type^{-1}]} + J_\type^{-1}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+
+We decompose $\axisvarianceestimatescaled{\type}{\rb}$ as in \cref{lemma:rows},
+\begin{align}
+    \axisvarianceestimatescaled{\type}{\rb} &= \frac{1}{I_{\type}}\sum_{i\in\II_{\type}} \left(\axismeanestimate{i}{\rb}(\type) \pm \meanpopulation{\type} - \meanestimate{\type} \right)^2 
+    = 
+    \underbrace{\frac{1}{I_{\type}} \sum_{i \in \II_{\type}} \left[\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right]^2}_{(\mathsf{a.1.1})} 
+    - \underbrace{\left[\meanestimate{\type} - \meanpopulation{\type}\right]^2}_{(\mathsf{a.1.2})}. \nonumber
+\end{align}
+We analyze $(\mathsf{a.1.1})$ and $(\mathsf{a.1.2})$ separately.
+\paragraph{Bounding $(\mathsf{a.1.1})$:} 
+The term $(\mathsf{a.1.1})$ can be decomposed as 
+\begin{align}
+    (\mathsf{a.1.1}) &= 
+    \frac{1}{I_{\type}} 
+    \sum_{i \in \II_{\type}} 
+        \left[
+            \axismeanestimate{i}{\rb}(\type) 
+            \pm \axismeanpopulation{i}{\rb}(\type)
+            - \meanpopulation{\type}
+        \right]^2 \nonumber 
+    \\
+    &
+    = 
+    \frac{1}{I_{\type}} \left[
+        \sum_{i \in \II_{\type}}        
+            \left[
+                \axisvariationmeanpopulation{i}{\rb}(\type)
+            \right]^2 
+            + 
+            2
+            \sum_{i \in \II_{\type}} 
+                \axisvariationmeanpopulation{i}{\rb}(\type)
+            \epsilon_i^\rb(\type)
+            + 
+            \sum_{i \in \II_{\type}} \left(\epsilon_i^\rb(\type)\right)^2
+            \right],
+             \label{eq:to_expect}
+\end{align}
+\ifresponse
+where $\epsilon_i^\rb(\type) = \axismeanestimate{i}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)$ represents the sampling error in row $i$, 
+and $\axisvariationmeanpopulation{i}{\rb}(\type)$ was defined at the beginning of the proof.
+\else
+where $\epsilon_i^\rb(\type) = \axismeanestimate{i}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)$ represents the sampling error in row $i$.
+\fi
+By \cref{eq:single-variance-bias2} in \Cref{lem:single-randomized-redux} and \cref{eq:double-var-bound} in \Cref{lem:double-error-terms_var}, with $a_{ij} = y_{ij}(\type)$ and $M = C_2$, we have 
+\begin{equation}\label{eq:row_var_new}
+\frac{1}{I_{\type}}  \sum_{i \in \II_{\type}}        
+            \left[
+                \axisvariationmeanpopulation{i}{\rb}(\type)
+            \right]^2  = \sigma_\type^\rb + O_p\left(\sqrt{C_2^2 \sigma_\type^\rb/I_\type}\right), \quad \frac{1}{I_{\type}} 
+            \sum_{i \in \II_{\type}} \left(\epsilon_i^\rb(\type)\right)^2 = O_p(J_\type^{-1}).
+\end{equation}
+By Cauchy-Schwarz,
+\(
+	\frac{1}{I_{\type}} 
+            \sum_{i \in \II_{\type}} 
+            \left[
+                \axisvariationmeanpopulation{i}{\rb}(\type)
+            \right]
+            \left(\epsilon_i^\rb(\type)\right) \le \left( \frac{1}{I_{\type}}  \sum_{i \in \II_{\type}}        
+            \left[
+                \axisvariationmeanpopulation{i}{\rb}(\type)
+            \right]^2\right)^{1/2} 
+            \left(\frac{1}{I_{\type}}  \sum_{i \in \II_{\type}} \left(\epsilon_i^\rb(\type)\right)^2\right)^{1/2},
+\)
+bounding the cross term in \cref{eq:to_expect}.
+Substituting and absorbing lower order terms
+\begin{equation}
+    (\mathsf{a.1.1}) = \sigma_\type^\rb + O_p\left(\sqrt{\sigma_\type^\rb[I_\type^{-1}+ J_\type^{-1}]} + 1/J_\type\right)
+    \label{eq:a11_bound}
+\end{equation}
+
+\ifarxiv
+\paragraph{Bounding $(\mathsf{a.1.2})$:} Applying
+\else
+To bound $(\mathsf{a.1.2})$ we apply
+\fi 
+\cref{eq:double-bias-bound}, with $(a_{ij}) = [y_{ij}(\type)]$ and $M = C_2$, so that $\sigma^2_{\bar a} = \sigma^\rb_\type$ and $\sigma^2_{\tilde a} = \sigma^\rs_\type$, we have
+\begin{align}\label{eq:mean-var-new}
+    \meanestimate{\type} - \meanpopulation{\type} 
+    &
+    = 
+    O_p\left(\sqrt{\frac{\sigma_\type^\rb}{I_\type}} + \sqrt{\frac{\sigma_\type^\rs}{J_\type}} + \frac{1}{\sqrt{I_\type J_\type}}\right).
+\end{align}
+Squaring, $(\mathsf{a.1.2}) = O_p(\sigma^\rb_\type/I_\type + \sigma^\rs_\type/J_\type + (I_\type J_\type)^{-1})$. Since $\sigma^\rb_\type, \sigma^\rs_\type \le C_2^2$, the first term is $O(\sqrt{\sigma^\rb_\type/I_\type})$ and the other two are $O(J_\type^{-1})$; combining with \cref{eq:a11_bound} and suppressing the dependence upon $C_2$, we obtain \cref{eq:sigma-b-error}.
+\end{proof}
+
+\begin{lemma} \label{lem:variance_estimator_consistency_seller}
+Under the assumptions of \cref{lem:variance_estimator_consistency_buyer},
+\begin{equation}
+\label{eq:sigma-s-error}
+    \axisvarianceestimatescaled{\type}{\rs} = \sigma_\type^\rs + O_p\left(\sqrt{\sigma_\type^\rs[I_\type^{-1}+ J_\type^{-1}]} + I_\type^{-1}\right).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+Symmetric to the above.
+\end{proof}

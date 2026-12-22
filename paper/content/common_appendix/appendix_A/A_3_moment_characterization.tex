@@ -1,0 +1,638 @@
+\subsection{Moment characterization}
+
+We use \cref{lemma_appendix0} to re-write the estimator $\meanestimate{\type}$ of $\meanpopulation{\type}$ as a linear combination of the random labels $W^\rb_i$, $W^\rs_j$ with non-stochastic coefficients.
+We use this to derive the first two moments of $(\meanestimate{\type}, \meanestimate{\type'})$ under the SMRD design. 
+To do so, we define the demeaned treatment 
+\(
+    D_i^{\rb}=W^{\rb}_i- {I_\rt}/{I}, \quad \text{and} \quad D_j^{\rs}=W^{\rs}_j- {J_\rt}/{J}. 
+\)
+\begin{lemma} \label{lemma:demeaned}
+    For $i\neq i' \in\mmi $,
+    \(
+        \mme\left[\db_i\right]=0, \quad 
+        \mmv\left(\db_i\right)= \frac{\irn\irt}{I^2}, \quad
+        \mmc(\db_i,\db_{i'})= - \frac{\irn\irt}{I^2(I-1)}.
+    \)
+    For $j,j'\in\mmj$, $j\neq j'$,
+    \(
+        \mme[\ds_j]=0, \quad
+        \mmv(\ds_j)=\frac{\jrn\jrt}{J^2}, \quad
+        \mmc(\ds_j,\ds_{j'}) = - \frac{\jrn\jrt}{J^2(J-1)}.
+    \)
+    Finally, because $\db_i$ and $\ds_j$ are independent, we have
+    \(
+        \mmc(\db_i,\ds_j)=0, \quad \forall\; i,j.
+    \)
+\end{lemma}
+
+\begin{proof}[Proof of \Cref{lemma:demeaned}]
+    $W_i^{\rb}$ is a Bernoulli random variable with bias given by $p^{\rb}=I_{\rt}/I$, hence $\mme\left[\db_i\right]=0$. Moreover,
+    \(
+        \mmv\left(\db_i\right)=\mmv\left(W^{\rb}_i\right) = \frac{I_{\rt}}{I}\left(1-\frac{I_{\rt}}{I}\right) = \frac{\irn\irt}{I^2}.
+    \)
+    Last,
+    \begin{align*}
+        \mmc(\db_i,\db_{i'}) &=  
+                            \mme[W_i^{\rb}W_{i'}^{\rb}] - \mme[W_i^{\rb}]\mme[W_{i'}^{\rb}] 
+                            = \frac{I_{\rt}}{I}\frac{I_{\rt}-1}{I-1} - \frac{I_{\rt}^2}{I^2} 
+                            = - \frac{\irn\irt}{I^2(I-1)}.
+    \end{align*}
+    Corresponding proofs for $\ds_j$ are analogous and omitted. 
+\end{proof}
+\ifarxiv
+Note that the covariance between $\db_i$ and $\db_{i'}$ for $i\neq i'$ differs from zero because we fix the number of selected {\buyer}s at $I_\rt$, rather than tossing a coin for each {\buyer}.
+ Fixing the number of selected {\buyer}s is important for getting exact finite sample results for the variances.
+\fi
+Define the average residuals by assignment type, for $\type\in \types$:
+\[ 
+    \oee_{\type}^\rb=\frac{1}{I_\type}\sum_{i=1}^I D^\rb_i\dyi(\type),
+    \quad
+    \oee_{\type}^\rs=\frac{1}{J_\type} \sum_{j=1}^JD^\rs_j\dyj(\type),
+    \quad 
+    \ooe_{\type}^{\rb\rs}=\frac{1}{I_\type J_\type}\sum_{i=1}^I\sum_{j=1}^JD^\rb_i D^\rs_j\dyij(\type),
+\]
+and the signs $s^\rb_\type = 1$ if the \buyers{} of type $\type$ are treated ($\type \in \{\icb, \ctt\}$) and $s^\rb_\type = -1$ otherwise, $s^\rs_\type = 1$ if the \sellers{} of type $\type$ are treated ($\type \in \{\ics, \ctt\}$) and $s^\rs_\type = -1$ otherwise.
+\ifarxiv
+These representations allow us to split the averages of observed values $\meanestimate{\type}$ into deterministic and stochastic components.
+\fi
+\begin{lemma}\label{lemma_appendix1}
+\begin{itemize}
+    \item[(a)] The sample estimates $\meanestimate{\type}$, $\type \in \types$ can be written as the sums of four terms:
+        \[
+            \meanestimate{\type}=\meanpopulation{\type}+ s^\rb_\type\oee_{\type}^{\rb}+s^\rs_\type\oee_{\type}^{\rs}+s^\rb_\type s^\rs_\type\ooe_{\type}^{\rb\rs},
+        \]
+    \item[(b)] $\forall \; \type\in\{\ccc,\icb,\ics,\ctt\}$, the $\epsilon$ in the decomposition above are mean-zero error terms:
+    \[ 
+        \mme\left[\oee_{\type}^{\rb}\right]=\mme\left[\oee_{\type}^{\rs}\right]=\mme\left[\ooe_{\type}^{\rb\rs}\right]=0.
+    \]
+    \item[(c)] For all $\type, \type'\in\{\ccc,\icb,\ics,\ctt\}$ (equal or not), the error terms above are uncorrelated:
+    \[ 
+        \mmc\left(\oee_{\type}^{\rb},\oee_{\type'}^{\rs}\right)=\mmc\left(\oee_{\type}^{\rb},\ooe_{\type'}^{\rb\rs}\right)
+        =\mmc\left(\oee_{\type}^{\rs},\ooe_{\type'}^{\rb\rs}\right)=0.
+    \]
+\end{itemize}
+\end{lemma}
+\ifarxiv
+Before proving this lemma, let us just provide an intuition about the decomposition of the four averages $\meanestimate{\ccc}$, $\meanestimate{\icb}$, $\meanestimate{\ics}$, and $\meanestimate{\ctt}$ described above, as this is a key step to obtaining the variance of the estimator for the average treatment effect. In particular, looking at $(a)$, the first term $\meanpopulation{\type}$ is deterministic (the unweighted average of potential outcomes over all pairs $(i,j)$, not depending on the assignment). The other three terms, $\oee_{\type}^\rb$, $\oee_{\type}^\rs$, and $\ooe_{\type}^{\rb\rs}$, are mutually  uncorrelated stochastic terms with expectation equal to zero. 
+The variances of the four averages will depend on the variances of the three stochastic terms, and the covariances will depend on the covariances of the corresponding stochastic terms, {\it e.g.,} the covariance of $\oee_{\ctt}^\rb$ and $\oee_{\icb}^\rb$, or the covariance of $\ooe_{\ccc}^{\rb\rs}$ and $\ooe_{\ics}^{\rb\rs}$.
+\fi
+\begin{proof}[Proof of Lemma \ref{lemma_appendix1}]
+For part $(a)$ consider $\meanestimate{\ctt}$.
+Now consider for the treated type the average of the observed outcomes, decomposed as in Lemma \ref{lemma_appendix0}:
+\begin{align*}
+    \meanestimate{\ctt}&=\meanpopulation{\ctt}+\frac{1}{I_\rt}\sum_{i=1}^I W^\rb_i\dyi(\ctt)+\frac{1}{\jrt}
+    \sum_{j=1}^JW^\rs_j\dyj(\ctt) +\frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^JW^\rb_i W^\rs_j\dyij(\ctt).
+\end{align*} 
+Via \Cref{lemma:demeaned}, substituting $\db_i+\irt/I$ for $W^\rb_i$ and  $\ds_j+\jrt/J$ for $W^\rs_j$, we can write
+\begin{align*}
+    \meanestimate{\ctt}&=\meanpopulation{\ctt}+\frac{1}{I_\rt}\sum_{i=1}^I \left(D^\rb_i+\frac{I_\rt}{I}\right)\dyi(\ctt)
+    +\frac{1}{J_\rt}
+    \sum_{j=1}^J\left(D^\rs_j+\frac{J_\rt}{J}\right)\dyj(\ctt)\\
+    &+\frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^J\left(D^\rb_i+\frac{I_\rt}{I}\right)\left( D^\rs_j+\frac{J_\rt}{J}\right)\dyij(\ctt).
+\end{align*}
+By definition, $\dyij(\ctt)$, $\dyi(\ctt)$ and $\dyj(\ctt)$ sum to zero. Hence the equation above simplifies to
+\begin{align*}
+    \meanestimate{\ctt}
+    &= 
+    \meanpopulation{\ctt}
+    + \sum_{i=1}^I \frac{D^\rb_i\dyi(\ctt)}{I_\rt}
+    + \sum_{j=1}^J \frac{D^\rs_j\dyj(\ctt)}{J_\rt}
+    + \sum_{i=1}^I\sum_{j=1}^J \frac{D^\rb_i D^\rs_j\dyij(\ctt)}{I_\rt J_\rt} 
+    =\meanpopulation{\ctt}+ \oee_{\ctt}^{\rb}+\oee_{\ctt}^{\rs}+\ooe_{\ctt}^{\rb\rs}.
+\end{align*}
+
+This concludes the proof of $(a)$ for $\ctt$, where $s^\rb_\ctt = s^\rs_\ctt = 1$. For the other types the same argument applies with $1 - W^\rb_i = I_\type/I - \db_i$ in place of $W^\rb_i$ on a control \buyer{} side (and $1 - W^\rs_j = J_\type/J - \ds_j$ on a control \seller{} side), which gives the factor $1/I_\type$ (resp.\ $1/J_\type$) and the sign $s^\rb_\type = -1$ (resp.\ $s^\rs_\type = -1$). Given part $(a)$, $(b)$ follows immediately  because $\db_i$ and $\ds_j$ have expectation equal to zero. The same holds for the covariances in $(c)$.
+\end{proof}
+Unbiasedness results in \Cref{lemma:unbiasedness} and \Cref{thm:spillover_unbiasedness} follow directly from \Cref{lemma_appendix1}. 
+\begin{lemma}[\Cref{lemma:unbiasedness} in the main paper]
+Consider an SMRD in which \Cref{sutva_local} holds. 
+\ifarxiv 
+The plug-in estimators in  \Cref{eq:meantypeestimate} satisfy
+\[ 
+    \mme\left[\meanestimate{\type}\right] =\meanpopulation{\type},\;\forall\; \type\in\types.
+\]
+\else
+The plug-in estimators in  \Cref{eq:meantypeestimate} satisfy
+\(
+    \mme\left[\meanestimate{\type}\right] =\meanpopulation{\type},\;\forall\; \type\in\types.
+\)
+\fi 
+\end{lemma}
+\begin{proof}[Proof of \Cref{lemma:unbiasedness}]
+    Apply \Cref{lemma_appendix1}, and linearity of the expectation operator.
+\end{proof}
+
+\begin{theorem}[Already \Cref{thm:spillover_unbiasedness} in the main paper]
+Consider an SMRD where \Cref{sutva_local} holds. The plug-in estimators $\hat{\tau}(\coefvec)$ for  $\tau(\coefvec)$ defined in \Cref{eq:causal_estimands} satisfy
+\begin{equation*}
+    \mme\left[ \hat{\tau}(\coefvec) \right] = {\tau}(\coefvec),
+\quad
+\textrm{with }\quad
+    \hat{\tau}(\coefvec) := \beta_{\ccc}\meanestimate{\ccc} +
+    \beta_{\icb}\meanestimate{\icb} +
+    \beta_{\ics}\meanestimate{\ics} +
+    \beta_{\ctt}\meanestimate{\ctt}.
+\end{equation*}
+\end{theorem}
+\begin{proof}[Proof of \Cref{thm:spillover_unbiasedness}]
+    Apply \Cref{lemma:unbiasedness}, and linearity of the expectation operator.
+\end{proof}
+We now move to the variance characterization. 
+For $\type\in\{\ccc,\icb,\ics,\ctt\}$, recall the definitions of the population variances of $\dyi(\type)$ and  $\dyj(\type)$ given in \Cref{sec:estimation}:
+\[ 
+    \axisvariancepopulation{\type}{\rb}:= \sum_{i=1}^I \frac{\left(\dyi(\type)\right)^2}{I},
+    \quad 
+    \axisvariancepopulation{\type}{\rs}:=\sum_{j=1}^J \frac{\left(\dyj(\type)\right)^2}{J},
+    \quad 
+    \axisvariancepopulation{\type}{\rb\rs}:= \sum_{i=1}^I \sum_{j=1}^J \frac{\left(\dyij(\type)\right)^2}{IJ}  .
+\]
+
+\begin{lemma}\label{lemma_appendix2}
+For $\type \in \types$, the variance of $\meanestimate{\type}$ is:
+\begin{align}
+    \mmv_\type&:= \mmv\left(\meanestimate{\type}\right)
+    =
+    \frac{I-I_\type}{I_\type} \frac{1}{I-1} \axisvariancepopulation{\type}{\rb} 
+    + \frac{J - J_\type}{J_\type} \frac{1}{J-1} \axisvariancepopulation{\type}{\rs} 
+    + \frac{I-I_\type}{I_\type} \frac{1}{I-1} \frac{J-J_\type}{J_\type} \frac{1}{J-1} \axisvariancepopulation{\type}{\rb\rs} \nonumber \\
+    &= \alpha_\type^\rb \axisvariancepopulation{\type}{\rb}  + \alpha_\type^\rs \axisvariancepopulation{\type}{\rs}  + \alpha_\type^\rb \alpha_\type^\rs \axisvariancepopulation{\type}{\rb \rs} \nonumber,
+\end{align}
+where $\alpha_\type^\rb$ and $\alpha_\type^\rs$ were defined in \cref{eq:alpha_weights} in the main text.
+\end{lemma}
+\begin{proof}[Proof of Lemma \ref{lemma_appendix2}]
+We consider $\type = \ctt$, (i.e., $I_\type = I_{\rt}$, $J_\type = J_{\rt}$). 
+For $\type = \ctt$, $I_{\rc} = I-I_{\type}$ and $J_{\rc} = J - J_{\type}$.
+We show the three following equalities hold:
+\begin{equation}\label{eq:three_eq}
+    \mmv\left(\oee_{\ctt}^{\rb}\right) =\frac{I_\rc}{I_\rt } \frac{1}{I-1} \axisvariancepopulation{\ctt}{\rb}, 
+    \quad
+    \mmv\left( \oee_{\ctt}^{\rs}\right)=\frac{J_\rc}{J_\rt } \frac{1}{J-1} \axisvariancepopulation{\ctt}{\rs},
+    \quad
+    \mmv\left( \ooe_{\ctt}^{\rb\rs}\right)=\frac{I_\rc}{I_\rt } \frac{1}{I-1} \frac{J_\rc}{J_\rt } \frac{1}{J-1} \axisvariancepopulation{\ctt}{\rb\rs}.
+\end{equation}
+Because  \Cref{lemma_appendix1} implies that
+\(
+    \mmv_\ctt=\mmv\left( \meanestimate{\ctt}\right)=\mmv\left( \oee_{\ctt}^{\rb}\right)+\mmv\left( \oee_{\ctt}^{\rs}\right) +\mmv\left(\ooe_{\ctt}^{\rb\rs}\right),
+\)
+showing the three equalities in \cref{eq:three_eq} yields the thesis. 
+\ifarxiv
+\begin{align*}
+    \mmv\left( \oee_{\ctt}^{\rb}\right)
+    &=\mme\left[\left(\frac{1}{I_\rt}\sum_{i=1}^I D^\rb_i\dyi(\ctt)\right)^2
+    \right] 
+    =\frac{1}{I_\rt^2}\mme\left[\sum_{i=1}^I\sum_{i'=1}^I D^\rb_i D^\rb_{i'} \dyi(\ctt) \dydy{i'}{\rb}(\ctt)\right]
+    \\ &
+    =\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I \mme\left[ D^\rb_i D^\rb_{i'}
+    \right] \dyi(\ctt) \dydy{i'}{\rb}(\ctt) \\
+    & = \frac{1}{I_\rt^2}\sum_{i=1}^I \mme\left[ (D^\rb_i )^2
+    \right] (\dyi(\ctt))^2 + \frac{1}{I_\rt^2}\sum_{i=1}^I \sum_{i'\neq i} \mme\left[ D^\rb_i D^\rb_{i'} 
+    \right] \dyi(\ctt) \dydy{i'}{\rb}(\ctt) \\
+    &=\frac{1}{I^2_\rt}\sum_{i=1}^I \frac{I_{\rc}I_{\rt}}{I^2}\left(\dyi(\ctt)\right)^2
+    -\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'\neq i} \frac{I_\rt I_\rc}{I^2 (I-1)} \dyi(\ctt) \dydy{i'}{\rb}(\ctt) \\
+    &=
+    \frac{1}{I^2_\rt}\sum_{i=1}^I \frac{I_{\rc}I_{\rt}}{I^2}\left(\dyi(\ctt)\right)^2
+    -\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I \frac{I_\rt I_\rc}{I^2 (I-1)} \dyi(\ctt) \dydy{i'}{\rb}(\ctt)
+    + \frac{1}{I^2_\rt}\sum_{i=1}^I \frac{I_\rt I_\rc}{I^2 (I-1)} (\dyi(\ctt))^2.
+\end{align*}
+\else
+\begin{align*}
+    \mmv\left( \oee_{\ctt}^{\rb}\right)
+    &=\mme\left[\left(\frac{1}{I_\rt}\sum_{i=1}^I D^\rb_i\dyi(\ctt)\right)^2
+    \right] 
+    =\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I \mme\left[ D^\rb_i D^\rb_{i'}
+    \right] \dyi(\ctt) \dydy{i'}{\rb}(\ctt) \\
+    &=
+    \frac{1}{I^2_\rt}
+        \left[
+            \sum_{i=1}^I \frac{I_{\rc}I_{\rt}}{I^2}\left(\dyi(\ctt)\right)^2
+            -\sum_{i=1}^I\sum_{i'=1}^I \frac{I_\rt I_\rc}{I^2 (I-1)} \dyi(\ctt) \dydy{i'}{\rb}(\ctt)
+            +\sum_{i=1}^I \frac{I_\rt I_\rc}{I^2 (I-1)} (\dyi(\ctt))^2
+        \right].
+\end{align*}
+\fi
+Because $\sum_i\dyi(\ctt)=0$, the term above involving the double sum is equal to zero: 
+\begin{align*}
+    \mmv\left( \oee_{\ctt}^{\rb}\right)&=\frac{1}{I^2_\rt}\frac{I_\rt I_\rc}{I^2 (I-1)} \sum_{i=1}^I (\dyi(\ctt))^2
+    +\frac{1}{I^2_\rt} \frac{I_\rt I_\rc}{I^2} \sum_{i=1}^I \left(\dyi(\ctt)\right)^2  
+    =\frac{I_\rc}{I_\rt} \frac{1}{I-1} \axisvariancepopulation{\ctt}{\rb}. 
+\end{align*}
+The second equality in \cref{eq:three_eq} is proved analogously. 
+For the last equality in \cref{eq:three_eq},
+\begin{align*}
+    \mmv_{\ctt}^{\rb\rs}&:=\mmv\left( \ooe_{\ctt}^{\rb\rs}\right)= \mmv\left(\frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^JD^\rb_i D^\rs_j\dyij(\ctt) \right) \\
+    &= \mme\left[ 
+    \frac{1}{I^2_\rt J^2_\rt}\sum_{i=1}^I\sum_{i'=1}^I
+    \sum_{j=1}^J\sum_{j'=1}^J D^\rb_i D^\rb_{i'}D^\rs_j D^\rs_{j'}\dyij(\ctt)
+    \delta_{i', j'}^{\mathrm{BS}}(\ctt)\right].
+\end{align*}
+\ifarxiv
+By independence of $D^\rb_i$ and $D^\rs_j$, this is equal to
+\[
+    \mmv_{\ctt}^{\rb\rs}=
+    \frac{1}{I^2_\rt J^2_\rt}\sum_{i=1}^I\sum_{i'=1}^I \mme\left[ D^\rb_i D^\rb_{i'}\right]
+    \sum_{j=1}^J\sum_{j'=1}^J\mme\left[ D^\rs_j D^\rs_{j'}\right]\dyij(\ctt)
+    \delta_{i', j'}^{\mathrm{BS}}(\ctt).
+\]
+Now we expand the four-way sum above, noting that it is either the case that (a) : $i=i'$ and $j=j'$, (b) : $i=i'$ and $j \neq j'$, (c) : $i\neq i'$ and $j = j'$ or (d) : $i\neq i'$ and $j \neq j'$.
+\begin{align*}
+    \mmv_{\ctt}^{\rb\rs}&\overset{(a)}{=} \frac{1}{I^2_\rt J^2_\rt}\sum_{i=1}^I \sum_{j=1}^J \mme[(D_i^\rb)^2] \mme[(D_j^\rs)^2] \left(\dyij(\ctt)\right)^2  \\
+    &\overset{(b)}{+}\frac{1}{I^2_\rt J^2_\rt}\sum_{i=1}^I \sum_{j=1}^J \sum_{j'\neq j}^J \mme[(D_i^\rb)^2] \mme[D_j^\rs D_{j'}^{\rs}] \dyij(\ctt) \delta_{i, j'}^{\mathrm{BS}}(\ctt) \\
+    &\overset{(c)}{+}\frac{1}{I^2_\rt J^2_\rt}\sum_{i=1}^I \sum_{i'\neq i}^I\sum_{j=1}^J \mme[D_i^\rb D_{i'}^{\rb}] \mme[(D_j^\rs)^2] \dyij(\ctt) \delta_{i', j}^{\mathrm{BS}}(\ctt) \\
+    &\overset{(d)}{+} \frac{1}{I^2_\rt J^2_\rt} \sum_{i=1}^I \sum_{i'\neq i }^I \sum_{j=1}^J \sum_{j' \neq j }^J \mme[D_i^\rb D_{i'}^{\rb}] \mme[D_j^\rs D_{j'}^{\rs}] \dyij(\ctt) \delta_{i', j'}^{\mathrm{BS}}(\ctt).
+\end{align*}
+
+Now we ``complete'' each of the last ``incomplete'' sums (b), (c), (d). For (b):
+\begin{align*}
+    \sum_{i=1}^I \sum_{j=1}^J \sum_{j'\neq j}^J \frac{\mme[(D_i^\rb)^2] \mme[D_j^\rs D_{j'}^{\rs}]}{I^2_\rt J^2_\rt} &\dyij(\ctt) \delta_{i, j'}^{\mathrm{BS}}(\ctt) = - \frac{\left( \frac{I_\rt I_\rc}{I^2} \right) \left( \frac{J_\rt J_\rc}{J^2(J-1)} \right)}{I^2_\rt J^2_\rt}  \sum_{i=1}^I \sum_{j=1}^J \sum_{j'\neq j}^J  \dyij(\ctt) \dydy{ij'}{\rb\rs}(\ctt) \\
+    &= - \frac{\left( \frac{I_\rt I_\rc}{I^2} \right) \left( \frac{J_\rt J_\rc}{J^2(J-1)} \right)}{I^2_\rt J^2_\rt} \sum_{i=1}^I \sum_{j=1}^J \sum_{j'=1}^J  \dyij(\ctt) \dydy{ij'}{\rb\rs}(\ctt) \\
+    &+ \frac{\left( \frac{I_\rt I_\rc}{I^2} \right) \left( \frac{J_\rt J_\rc}{J^2(J-1)} \right)}{I^2_\rt J^2_\rt}\sum_{i=1}^I \sum_{j=1}^J  (\dyij(\ctt))^2 \\
+    &= \frac{1}{I^2_\rt J^2_\rt} \left( \frac{I_\rt I_\rc}{I^2} \right) \left( \frac{J_\rt J_\rc}{J^2(J-1)} \right) \sum_{i=1}^I \sum_{j=1}^J  (\dyij(\ctt))^2,
+\end{align*}
+where we observe that $\sum_{i=1}^I \sum_{j=1}^J \sum_{j'=1}^J  \dyij(\ctt) \dydy{ij'}{\rb\rs}(\ctt) = 0$.
+A similar derivation allows us to ``complete'' (c), yielding:
+\begin{align*}
+   \sum_{i=1}^I \sum_{i'\neq i}^I\sum_{j=1}^J \frac{\mme[D_i^\rb D_{i'}^{\rb}] \mme[(D_j^\rs)^2] \dyij(\ctt) \dydy{i'j}{\rb\rs}(\ctt)}{{I^2_\rt J^2_\rt}} = \frac{\left( \frac{I_\rt I_\rc}{I^2(I-1)} \right) \left( \frac{J_\rt J_\rc}{J^2} \right) }{I^2_\rt J^2_\rt} \sum_{i=1}^I \sum_{j=1}^J  (\dyij(\ctt))^2.
+\end{align*}
+Last, for (d), 
+\begin{align*}
+   \sum_{i=1}^I \sum_{i'\neq i}^I\sum_{j=1}^J \sum_{j'\neq j}^J \frac{\mme[D_i^\rb D_{i'}^{\rb}] \mme[D_j^\rs D_{j'}^\rs] \dyij(\ctt) \dydy{i'j'}{\rb\rs}(\ctt)}{{I^2_\rt J^2_\rt}} = \frac{\left( \frac{I_\rt I_\rc}{I^2(I-1)} \right) \left( \frac{J_\rt J_\rc}{J^2(J-1)} \right) }{I^2_\rt J^2_\rt} \sum_{i=1}^I \sum_{j=1}^J  (\dyij(\ctt))^2.
+\end{align*}
+Plugging these back in $ \mmv_{\ctt}^{\rb\rs}$,
+\begin{align*}
+    \mmv_{\ctt}^{\rb\rs}&= \frac{1}{I^2_\rt J^2_\rt} \frac{I_{\rc}I_{\rt} J_{\rc}J_{\rt}}{I^2 J^2} \left[ 1 + \frac{1}{I-1} + \frac{1}{J-1} + \frac{1}{(I-1)(J-1)}\right] \sum_{i=1}^I \sum_{j=1}^J (\dyij(\ctt))^2 \\
+    &= \frac{1}{I^2_\rt J^2_\rt} \frac{I_{\rc}I_{\rt} J_{\rc}J_{\rt}}{I^2 J^2} \left[ \frac{IJ}{(I-1)(J-1)}\right] \sum_{i=1}^I \sum_{j=1}^J (\dyij(\ctt))^2 
+    =\frac{I_\rc}{I_\rt }\frac{1}{I-1} \frac{J_\rc}{J_\rt } \frac{1}{J-1}\axisvariancepopulation{\ctt}{\rb\rs}.
+\end{align*}
+\else
+Leveraging independence of $D^\rb_i$ and $D^\rs_j$, expanding, completing squares, and observing that $\sum_{i=1}^I \sum_{j=1}^J \sum_{j'=1}^J  \dyij(\ctt) \dydy{ij'}{\rb\rs}(\ctt) = \sum_{i=1}^I \sum_{i'=1}^I \sum_{j=1}^J  \dyij(\ctt) \dydy{i'j}{\rb\rs}(\ctt) = 0$ yields
+\begin{align*}
+    \mmv_{\ctt}^{\rb\rs}&= \frac{1}{I^2_\rt J^2_\rt} \frac{I_{\rc}I_{\rt} J_{\rc}J_{\rt}}{I^2 J^2} \left[ 1 + \frac{1}{I-1} + \frac{1}{J-1} + \frac{1}{(I-1)(J-1)}\right] \sum_{i=1}^I \sum_{j=1}^J (\dyij(\ctt))^2 \\
+    &= \frac{1}{I^2_\rt J^2_\rt} \frac{I_{\rc}I_{\rt} J_{\rc}J_{\rt}}{I^2 J^2} \left[ \frac{IJ}{(I-1)(J-1)}\right] \sum_{i=1}^I \sum_{j=1}^J (\dyij(\ctt))^2 
+    =\frac{I_\rc}{I_\rt }\frac{1}{I-1} \frac{J_\rc}{J_\rt } \frac{1}{J-1} \axisvariancepopulation{\ctt}{\rb\rs}.
+\end{align*}
+The proofs of the  other parts of the lemma are similar and are omitted.
+\fi
+\end{proof}
+
+In order to characterize the variance of the spillover effects, we need to characterize the covariance between the estimators $\meanestimate{\type}, \meanestimate{\type'}$, for $\type,\type'\in\types$. 
+Recall the definitions provided in \Cref{sec:estimation}: 
+for all $\type, \type'\in \types$ (the quantities vanish for $\type = \type'$), for {\buyer}s and the {\seller}s
+\[ 
+    \axisvariancecrosspopulation{\type,\type'}{\rb}:=\sum_{i=1}^I \frac{\left( \dyi(\type) - \dyi(\type')\right)^2}{I}, \quad 
+    \axisvariancecrosspopulation{\type,\type'}{\rs}:=\sum_{j=1}^J \frac{\left( \dyj(\type) - \dyj(\type')\right)^2}{J}, \quad 
+    \axisvariancecrosspopulation{\type,\type'}{\rb\rs}:=\sum_{i=1}^I \sum_{j=1}^J  \frac{\left( \dyij(\type)-\dyij(\type')\right)^2}{IJ}.
+\]
+\begin{lemma}\label{lemma_appendix3}
+For $\type \neq \type' \in \types$, covariances of type estimators are
+\ifarxiv
+\else 
+of the form
+\fi
+\begin{align*}
+     \mmc_{\ctt,\icb}&:= 
+     \mmc\left(\meanestimate{\ctt},\meanestimate{\icb}\right) \\
+     &= 
+     \frac{I_\rc}{2 I_\rt (I-1)}\left(\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\icb}{\rb}-\axisvariancecrosspopulation{\ctt,\icb}{\rb} \right)
+    - \frac{1}{2(J-1)}\left(\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\icb}{\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rs} \right)
+    \\
+    &-\frac{I_\rc}{2I_\rt (I-1)(J-1)}\left(\axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\icb}{\rb\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rb\rs} \right).
+\end{align*}
+\ifarxiv
+Similarly,
+\begin{align*}
+     \mmc_{\ctt,\ics}&:= \mmc\left(\meanestimate{\ctt},\meanestimate{\ics}\right) \\
+     &= -\frac{1}{2 (I-1)}\left(\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\ics}{\rb}-\axisvariancecrosspopulation{\ctt,\ics}{\rb}\right) 
+    + \frac{J_{\rc}}{2J_{\rt}(J-1)}\left(\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\ics}{\rs}-\axisvariancecrosspopulation{\ctt,\ics}{\rs}\right) 
+    \\
+    &-\frac{J_\rc}{2(I-1)J_\rt (J-1) }\left(\axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\ics}{\rb\rs}-\axisvariancecrosspopulation{\ctt,\ics}{\rb\rs}\right),
+\end{align*}
+
+\begin{align*}
+     \mmc_{\ctt,\ccc}&:= \mmc\left(\meanestimate{\ctt},\meanestimate{\ccc}\right) \\
+     &= -\frac{1}{2 (I-1)}\left(\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\ccc}{\rb}-\axisvariancecrosspopulation{\ctt,\ccc}{\rb}\right) 
+    - \frac{1}{2 (J-1)}\left(\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\ccc}{\rs}-\axisvariancecrosspopulation{\ctt,\ccc}{\rs}\right)  
+    \\
+    &+\frac{1}{2 (I-1) (J-1)}\left(\axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\ccc}{\rb\rs}-\axisvariancecrosspopulation{\ctt,\ccc}{\rb\rs}\right),
+\end{align*}
+
+\begin{align*}
+     \mmc_{\icb,\ics}&:= \mmc\left(\meanestimate{\icb},\meanestimate{\ics}\right) \\
+     &= -\frac{1}{2 (I-1)}\left(\axisvariancepopulation{\icb}{\rb}+\axisvariancepopulation{\ics}{\rb}-\axisvariancecrosspopulation{\icb,\ics}{\rb}\right) 
+    - \frac{1}{2(J-1)}\left(\axisvariancepopulation{\icb}{\rs}+\axisvariancepopulation{\ics}{\rs}-\axisvariancecrosspopulation{\icb,\ics}{\rs}\right)  
+    \\
+    &+\frac{1}{2(I-1)(J-1)}\left(\axisvariancepopulation{\icb}{\rb\rs}+\axisvariancepopulation{\ics}{\rb\rs}-\axisvariancecrosspopulation{\icb,\ics}{\rb\rs}\right),
+\end{align*}
+
+\begin{align*}
+     \mmc_{\icb,\ccc}&:= \mmc\left(\meanestimate{\icb},\meanestimate{\ccc}\right) \\
+     &= -\frac{1}{2 (I-1)}\left(\axisvariancepopulation{\icb}{\rb}+\axisvariancepopulation{\ccc}{\rb}-\axisvariancecrosspopulation{\icb,\ccc}{\rb}\right)
+    +\frac{J_{\rt}}{2J_{\rc}(J-1)}\left(\axisvariancepopulation{\icb}{\rs}+\axisvariancepopulation{\ccc}{\rs}-\axisvariancecrosspopulation{\icb,\ccc}{\rs}\right) 
+    \\
+    &-\frac{J_\rt}{2(I-1)J_{\rc}(J-1)}\left(\axisvariancepopulation{\icb}{\rb\rs}+\axisvariancepopulation{\ccc}{\rb\rs}-\axisvariancecrosspopulation{\icb,\ccc}{\rb\rs}\right),
+\end{align*}
+and last
+\begin{align*}
+     \mmc_{\ics,\ccc}&:= \mmc\left(\meanestimate{\ics},\meanestimate{\ccc}\right) \\
+     &= 
+     \frac{I_\rt}{2 I_\rc (I-1)}\left(\axisvariancepopulation{\ics}{\rb}+\axisvariancepopulation{\ccc}{\rb}-\axisvariancecrosspopulation{\ics,\ccc}{\rb}\right) 
+    - \frac{1}{2(J-1)}\left(\axisvariancepopulation{\ics}{\rs}+\axisvariancepopulation{\ccc}{\rs}-\axisvariancecrosspopulation{\ics,\ccc}{\rs}\right)  
+    \\
+    &-\frac{I_\rt}{2I_\rc (I-1)(J-1)}\left(\axisvariancepopulation{\ics}{\rb\rs}+\axisvariancepopulation{\ccc}{\rb\rs}-\axisvariancecrosspopulation{\ics,\ccc}{\rb\rs}\right).
+\end{align*}
+\else
+Results for other pairwise comparisons are similar and omitted.
+\fi
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lemma_appendix3}]
+\ifarxiv
+We show the three following equalities:
+\begin{align}\label{3een}
+    \mmc_{\ctt,\icb}^{\rb}&:= \mmc\left(\oee_{\ctt}^{\rb},\oee_{\icb}^{\rb}\right) =
+    \frac{I_\rc}{2 I_\rt (I-1)}\left(\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\icb}{\rb}-\axisvariancecrosspopulation{\ctt,\icb}{\rb} \right), 
+\end{align}
+\begin{align}\label{3twee}
+    \mmc_{\ctt,\icb}^{\rs}&:= \mmc\left(\oee_{\ctt}^{\rs},\oee_{\icb}^{\rs}\right)
+    =\frac{1}{2(J-1)}\left(\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\icb}{\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rs} \right), 
+\end{align}
+and
+\begin{align}\label{3drie}
+    \mmc_{\ctt,\icb}^{\rb\rs}&:= \mmc\left(\ooe_{\ctt}^{\rb\rs},\ooe_{\icb}^{\rb\rs}\right)
+    =\frac{I_\rc}{2I_\rt (I-1)(J-1)}\left(\axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\icb}{\rb\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rb\rs} \right). 
+\end{align}
+In combination with the fact that
+\[  
+    \mmc\left(\meanestimate{\ctt},\meanestimate{\icb}\right)=
+    \mmc\left(\oee_{\ctt}^{\rb},\oee_{\icb}^{\rb}\right)
+    -
+    \mmc\left(\oee_{\ctt}^{\rs},\oee_{\icb}^{\rs}\right)
+    -
+    \mmc\left(\ooe_{\ctt}^{\rb\rs},\ooe_{\icb}^{\rb\rs}\right),
+\]
+this proves the first result.
+
+First (\ref{3een}):
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rb}
+    &=\mme\left[\left(\frac{1}{I_\rt}\sum_{i=1}^I  D^\rb_i\dyi(\ctt)\right)\left(\frac{1}{I_\rt}\sum_{i=1}^I D^\rb_{i}\dyi(\icb)\right)\right]
+    =\mme\left[\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I  D^\rb_iD^\rb_{i'}\dyi(\ctt)\dyii(\icb)\right]\\
+    &=\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I \mme\left[D^\rb_iD^\rb_{i'}\right]\dyi(\ctt)\dyii(\icb)
+    \\ 
+    &
+    =-\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I \frac{I_\rc I_\rt}{I^2 (I-1)} \dyi(\ctt) \dyii(\icb) 
+     +\frac{1}{I_\rt^2}\sum_{i=1}^I \left(\frac{I_\rc I_\rt}{I^2(I-1)}+\frac{I_\rc I_\rt}{I^2}\right)\dyi(\ctt)\dyi(\icb).
+\end{align*}
+Because $\sum_i\dyi(\ctt)=0$ the first term is equal to zero. 
+Thus,
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rb} &= \frac{I_\rc}{I_\rt I}\left(\frac{1}{I-1}\sum_{i=1}^I \dyi(\ctt) \dyi(\icb)\right).
+\end{align*}
+Because
+\begin{align*}
+    \axisvariancecrosspopulation{\ctt,\icb}{\rb} &= \frac{1}{I}\sum_{i=1}^I \left( \dyi(\ctt)-\dyi(\icb)\right)^2 \\
+    &=\frac{1}{I}\sum_{i=1}^I \left(\dyi(\ctt)\right)^2
+    +\frac{1}{I}\sum_{i=1}^I \left(\dyi(\icb)\right)^2
+    -\frac{2}{I}\sum_{i=1}^I \dyi(\ctt)\dyi(\icb)\\
+    &=\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\icb}{\rb}-\frac{2I_\rt (I-1)}{I_\rc}\mmc_{\ctt,\icb}^{\rb},
+\end{align*}
+we have
+\[ 
+    \mmc_{\ctt,\icb}^{\rb}=\frac{I_\rc}{2 I_\rt (I-1)}\left(\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\icb}{\rb}-\axisvariancecrosspopulation{\ctt,\icb}{\rb} \right).
+\]
+This completes the proof of (\ref{3een}). Similarly, to prove (\ref{3twee}), we have
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rs}
+    &=\mme\left[\left(\frac{1}{J_\rt}\sum_{j=1}^JD^\rs_j\dyj(\ctt)\right)\left(\frac{1}{J_\rc}\sum_{j=1}^JD^\rs_j\dyj(\icb)\right)\right]
+    =\mme\left[\frac{1}{J_\rt J_\rc}\sum_{j=1}^J\sum_{j'=1}^J  D^\rs_jD^\rs_{j'}\dyj(\ctt)\dyjj(\icb)\right]\\
+    &=\frac{1}{J_\rt J_\rc}\sum_{j=1}^J\sum_{j'=1}^J \mme\left[ D^\rs_jD^\rs_{j'}\right]\dyj(\ctt) \dyjj(\icb)\\
+    &=-\frac{1}{J_\rt J_\rc}\sum_{j=1}^J\sum_{j'=1}^J\frac{J_\rc J_\rt}{J^2 (J-1)} \dyj(\ctt)\dyjj(\icb) 
+    +\frac{1}{J_\rt J_\rc}\sum_{j=1}^J \left(\frac{J_\rc J_\rt}{J^2(J-1)}+\frac{J_\rc J_\rt}{J^2}\right)\dyj(\ctt)\dyj(\icb) \\
+    &=\frac{1}{J_\rt J_\rc}\sum_{j=1}^J \left(\frac{J_\rc J_\rt}{J^2(J-1)}+\frac{J_\rc J_\rt}{J^2}\right)\dyj(\ctt)\dyj(\icb) 
+    =\frac{1}{ J}\left(\frac{1}{J-1}\sum_{j=1}^J \dyj(\ctt) \dyj(\icb)\right).
+\end{align*}
+Because
+\begin{align*}              
+    \axisvariancecrosspopulation{\ctt,\icb}{\rs}&=
+    \frac{1}{J}\sum_{j=1}^J \left( \dyj(\ctt)- \dyj(\icb)\right)^2 \\
+    &=\frac{1}{J}\sum_{j=1}^J \left(\dyj(\ctt)\right)^2 
+    +\frac{1}{J}\sum_{j=1}^J \left(\dyj(\icb)\right)^2
+    -\frac{2}{J}\sum_{j=1}^J \dyj(\ctt)\dyj(\icb) \\
+    &=\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\icb}{\rs}-2(J-1)\mmc_{\ctt,\icb}^{\rs},
+\end{align*}
+it follows that
+\[ 
+    \mmc_{\ctt,\icb}^{\rs}=\frac{1}{2(J-1)}\left(\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\icb}{\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rs} \right).
+\]
+This finishes the proof of (\ref{3twee}). Third, consider (\ref{3drie}):
+\[ 
+    \mmc_{\ctt,\icb}^{\rb\rs}=\mme\left[\frac{1}{I_\rt^2 J_\rt  J_\rc}\sum_{i, i'=1}^I\sum_{j, j'=1}^J  D^\rb_i D^\rs_j D^\rb_{i'} D^\rs_{j'}\dyij(\ctt)\dyiijj(\icb) \right].
+\]
+By independence of $D^\rb_i$ and $D^\rs_j$, this is equal to
+\[ 
+    \mmc_{\ctt,\icb}^{\rb\rs}= \frac{1}{I^2_\rt J_\rc J_\rt}\sum_{i, i'=1}^I \sum_{j, j'=1}^J \mme\left[ D^\rb_i D^\rb_{i'}\right]\mme\left[ D^\rs_j D^\rs_{j'}\right]\dyij(\ctt) \dyiijj(\icb).
+\]
+
+
+Using the covariances and variances for $D^\rb_i$ and $D^\rb_{i'}$ and for 
+$D^\rs_j$ and $D^\rs_{j'}$ this is equal to
+
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rb\rs}&=\frac{1}{I^2_\rt J_\rc   J_\rt} \sum_{i=1}^I \sum_{i'=1}^I \sum_{j=1}^J \sum_{j'=1}^J \frac{I_\rc I_\rt}{I^2 (I-1)} \frac{J_\rc J_\rt}{J^2 (J-1)} \dyij(\ctt) \dyiijj(\icb) \\
+    &-\frac{1}{I^2_\rt  J_\rc  J_\rt}\sum_{i=1}^I \sum_{j=1}^J \sum_{j'=1}^J \frac{I_\rc I_\rt}{I(I-1)} \frac{J_\rc J_\rt}{J^2(J-1)} \dyij(\ctt) \dyijj(\icb) \\
+    &-\frac{1}{I^2_\rt  J_\rc  J_\rt}\sum_{i=1}^I \sum_{i'=1}^I\sum_{j=1}^J \frac{I_\rc I_\rt}{I^2(I-1)} \frac{J_\rc J_\rt}{J(J-1)} \dyij(\ctt) \dyiij(\icb) \\
+    &+\frac{1}{I^2_\rt  J_\rc  J_\rt}\sum_{i=1}^I \sum_{j=1}^J \frac{I_\rc I_\rt}{I(I-1)} \frac{J_\rc J_\rt}{J(J-1)} \dyij(\ctt) \dyij(\icb).
+\end{align*}
+
+Because the interaction residuals have zero row and column sums ($\sum_{i'=1}^I \dyiij(\icb) = 0$ for every $j$ and $\sum_{j'=1}^J \dyijj(\icb) = 0$ for every $i$), the first three terms are equal to zero, and so 
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rb\rs}&=\frac{1}{I^2_\rt  J_\rc  J_\rt}\sum_{i=1}^I \sum_{j=1}^J \frac{I_\rc I_\rt}{I(I-1)} \frac{J_\rc J_\rt}{J(J-1)}  \dyij(\ctt)\dyij(\icb) \\
+    &=\frac{I_\rc}{I_\rt  IJ}\left(\frac{1}{(I-1)(J-1)}\sum_{i=1}^I \sum_{j=1}^J 
+    \dyij(\ctt)\dyij(\icb)\right).
+\end{align*}
+Because
+\begin{align*}
+    \axisvariancecrosspopulation{\ctt,\icb}{\rb\rs}
+    &=\frac{1}{IJ}\sum_{i=1}^I \sum_{j=1}^J \left( \dyij(\ctt)- \dyij(\icb)\right)^2 \\
+    &=\frac{1}{IJ}\sum_{i=1}^I \sum_{j=1}^J \left( \dyij(\ctt)\right)^2 + \frac{1}{IJ}\sum_{i=1}^I \sum_{j=1}^J \left( \dyij(\icb)\right)^2 \\
+    &-\frac{2}{IJ}\sum_{i=1}^I \sum_{j=1}^J  \dyij(\ctt) \dyij(\icb) \\
+    &= \axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\icb}{\rb\rs}-\frac{2I_\rt (I-1)(J-1)}{I_\rc}\mmc_{\ctt,\icb}^{\rb\rs},
+\end{align*}
+
+it follows that
+\[ 
+    \mmc_{\ctt,\icb}^{\rb\rs}=
+    \frac{I_\rc}{2I_\rt (I-1)(J-1)}\left(\axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\icb}{\rb\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rb\rs} \right).
+\]
+This finishes the proof of (\ref{3drie}). 
+The proofs for the other pairwise comparisons follow the same pattern and are omitted.
+\else
+Note: the proof of this result is simple, but tedious. For a detailed, step-by-step derivation, see \citet[Lemma A.8]{masoero2024multiple}.
+\[  
+    \mmc\left(\meanestimate{\ctt},\meanestimate{\icb}\right)=
+    \mmc\left(\oee_{\ctt}^{\rb},\oee_{\icb}^{\rb}\right)
+    -
+    \mmc\left(\oee_{\ctt}^{\rs},\oee_{\icb}^{\rs}\right)
+    -
+    \mmc\left(\ooe_{\ctt}^{\rb\rs},\ooe_{\icb}^{\rb\rs}\right).
+\]
+For $\mmc_{\ctt,\icb}^{\rb}:= \mmc\left(\oee_{\ctt}^{\rb},\oee_{\icb}^{\rb}\right)$,
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rb}
+    &=\mme\left[\left(\frac{1}{I_\rt}\sum_{i=1}^I  D^\rb_i\dyi(\ctt)\right)\left(\frac{1}{I_\rt}\sum_{i=1}^I D^\rb_{i}\dyi(\icb)\right)\right]
+    \\ 
+    &
+    =-\frac{1}{I_\rt^2}\sum_{i=1}^I\sum_{i'=1}^I \frac{I_\rc I_\rt}{I^2 (I-1)} \dyi(\ctt) \dyii(\icb) 
+     +\frac{1}{I_\rt^2}\sum_{i=1}^I \left(\frac{I_\rc I_\rt}{I^2(I-1)}+\frac{I_\rc I_\rt}{I^2}\right)\dyi(\ctt)\dyi(\icb)\\
+     &= \frac{I_\rc}{I_\rt I}\left(\frac{1}{I-1}\sum_{i=1}^I \dyi(\ctt) \dyi(\icb)\right)
+     = \frac{I_\rc}{2 I_\rt (I-1)}\left(\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\icb}{\rb}-\axisvariancecrosspopulation{\ctt,\icb}{\rb} \right),
+\end{align*}
+where we used the fact that 
+\(
+    \axisvariancecrosspopulation{\ctt,\icb}{\rb} 
+    =\axisvariancepopulation{\ctt}{\rb}+\axisvariancepopulation{\icb}{\rb}-\frac{2I_\rt (I-1)}{I_\rc}\mmc_{\ctt,\icb}^{\rb}.
+\)
+A similar proof yields
+\begin{align*}
+    \mmc_{\ctt,\icb}^{\rs}
+    :=\mmc\left(\oee_{\ctt}^{\rs},\oee_{\icb}^{\rs}\right)
+    =\frac{1}{2(J-1)}\left(\axisvariancepopulation{\ctt}{\rs}+\axisvariancepopulation{\icb}{\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rs} \right).
+\end{align*}
+Last, leveraging the independence of $D^\rb_i$ and $D^\rs_j$ and $\sum_i\sum_j \dyij(\type)=0$
+\[ 
+    \mmc_{\ctt,\icb}^{\rb\rs}
+    =
+    \mmc\left(\ooe_{\ctt}^{\rb\rs},\ooe_{\icb}^{\rb\rs}\right)
+    =
+    \frac{I_\rc}{2I_\rt (I-1)(J-1)}\left(\axisvariancepopulation{\ctt}{\rb\rs}+\axisvariancepopulation{\icb}{\rb\rs}-\axisvariancecrosspopulation{\ctt,\icb}{\rb\rs} \right).
+\]
+Proofs for the other pairwise comparisons follow the same pattern and are omitted.
+\fi
+\end{proof}
+\begin{theorem}[\Cref{thm:covariance_characterization} in the main paper] \label{thm:covariance_characterization_app}
+For an SMRD where \Cref{sutva_local} holds, 
+\begin{equation}
+    \mmc\left[ \meanestimate{\type}, \meanestimate{\type'} \right]
+    = 
+        \nu^{\rb}_{\type,\type'} \zeta^{\rb}_{\type,\type'} + 
+        \nu^{\rs}_{\type,\type'} \zeta^{\rs}_{\type,\type'} + 
+        2 \nu^{\rb}_{\type,\type'} \nu^{\rs}_{\type,\type'} \zeta^{\rb\rs}_{\type,\type'},
+   \label{eq:app_covariance_characterization}
+\end{equation}
+where for $x \in \{\rb,\rs,\rb\rs\}$,
+\(
+    \zeta^{x}_{\type,\type'} :=  \axisvariancepopulation{\type}{x}+ \axisvariancepopulation{\type'}{x}- \axisvariancecrosspopulation{\type,\type'}{x}
+\)
+and
+\[
+        \nu^{\rb}_{\type,\type'} := 
+        \begin{cases}
+            \alpha^\rb_{\type}/2\mbox{ if } \type=\type',\text{ or } (\type,\type') \in \{(\ccc,\ics), (\ics,\ccc), (\icb,\ctt), (\ctt,\icb)\} \\
+            - 1/(2(I-1)) \mbox{ otherwise,}
+            \end{cases}
+\]
+and
+\[
+        \nu^{\rs}_{\type,\type'}:=
+        \begin{cases}
+             \alpha^\rs_{\type}/2 \mbox{ if } \type = \type' \text{ or } (\type,\type') \in \{(\ccc,\icb),(\icb,\ccc), (\ics,\ctt), (\ctt,\ics)\} \\
+            - 1/(2(J-1)) \mbox{ otherwise.}
+        \end{cases}
+\]
+\end{theorem}
+\begin{proof}[Proof of \Cref{thm:covariance_characterization}] 
+\Cref{lemma_appendix2} (for $\type = \type'$) and \Cref{lemma_appendix3} (for $\type \neq \type'$) prove this result. 
+\ifarxiv
+We spell these cases out and verify that the expressions derived in \cref{lemma_appendix2,lemma_appendix3} match with the compact representation provided in \cref{eq:app_covariance_characterization}.
+\begin{itemize}
+    \item if $\type = \type'$, using \Cref{lemma_appendix2} and the definitions of $\alpha_\type^\rb$ and $\alpha_\type^\rs$, 
+    \begin{align*}
+        \mmc\left[ \meanestimate{\type}, \meanestimate{\type} \right] 
+        =
+        \mmv\left(\meanestimate{\type}\right)
+        &=
+        \frac{I - I_\type}{I_\type} \frac{1}{I-1} \axisvariancepopulation{\type}{\rb} 
+        + \frac{J - J_\type}{J_\type} \frac{1}{J-1} \axisvariancepopulation{\type}{\rs} 
+        + \frac{I - I_\type}{I_\type }\frac{1}{I-1} \frac{J - J_\type}{J_\type } \frac{1}{J-1} \axisvariancepopulation{\type}{\rb\rs} 
+        \\
+        &=
+        \alpha_\type^\rb \axisvariancepopulation{\type}{\rb} 
+        + \alpha_\type^\rs \axisvariancepopulation{\type}{\rs} 
+        + \alpha_\type^\rb  \alpha_\type^\rs \axisvariancepopulation{\type}{\rb\rs}
+        .
+    \end{align*}
+    We verify that \cref{eq:app_covariance_characterization} is correct by spelling out $\nu_{\type,\type}^{\rb}$, $\nu_{\type,\type}^{\rs}$, $\zeta_{\type, \type}^{\rb}$, $\zeta_{\type,\type}^{\rs}$ --- and check that we get the same result as above:
+    \begin{align*}
+    \mmc\left[ \meanestimate{\type}, \meanestimate{\type'} \right]
+    &= 
+        \nu^{\rb}_{\type,\type'} \zeta^{\rb}_{\type,\type'} + 
+        \nu^{\rs}_{\type,\type'} \zeta^{\rs}_{\type,\type'} + 
+        2 \nu^{\rb}_{\type,\type'} \nu^{\rs}_{\type,\type'} \zeta^{\rb\rs}_{\type,\type'}
+    \\
+    &=
+        \frac{\alpha_\type^{\rb}}{2}  (2 \axisvariancepopulation{\type}{\rb})+ 
+        \frac{\alpha_\type^{\rs}}{2}  (2 \axisvariancepopulation{\type}{\rs})+ 
+         2 \frac{\alpha_\type^{\rb}}{2} \frac{\alpha_\type^{\rs}}{2} (2 \axisvariancepopulation{\type}{\rb\rs}) \\
+    &=  
+    {\alpha_\type^{\rb}} \axisvariancepopulation{\type}{\rb}+ 
+    {\alpha_\type^{\rs}}  \axisvariancepopulation{\type}{\rs}+ 
+    \alpha_\type^{\rb} {\alpha_\type^{\rs}}  \axisvariancepopulation{\type}{\rb\rs}.
+    \end{align*}
+    \item if $\type \neq \type'$, use \Cref{lemma_appendix3}, 
+    and consider any of the treatment pairs (e.g., $(\icb, \ics)$):
+    \begin{align*}
+        \mmc\left[ \meanestimate{\icb}, \meanestimate{\ics} \right] 
+         &= -\frac{1}{2 (I-1)}\left(\axisvariancepopulation{\icb}{\rb}+\axisvariancepopulation{\ics}{\rb}-\axisvariancecrosspopulation{\icb,\ics}{\rb}\right) 
+        - \frac{1}{2(J-1)}\left(\axisvariancepopulation{\icb}{\rs}+\axisvariancepopulation{\ics}{\rs}-\axisvariancecrosspopulation{\icb,\ics}{\rs}\right)  
+        \\
+        &+\frac{1}{2(I-1)(J-1)}\left(\axisvariancepopulation{\icb}{\rb\rs}+\axisvariancepopulation{\ics}{\rb\rs}-\axisvariancecrosspopulation{\icb,\ics}{\rb\rs}\right)
+        \\
+        &=
+        \nu_{\icb,\ics}^{\rb} \zeta_{\icb,\ics}^{\rb} 
+        + \nu_{\icb,\ics}^{\rs} \zeta_{\icb,\ics}^{\rs}
+        + 2 \nu_{\icb,\ics}^{\rb} \nu_{\icb,\ics}^{\rs} \zeta_{\icb,\ics}^{\rb\rs},
+    \end{align*}
+    which matches the compact representation.
+\end{itemize}
+\else 
+Simple re-writing of expressions in \cref{lemma_appendix2,lemma_appendix3} yield the compact representation provided in \cref{eq:app_covariance_characterization}.
+See \citet[Theorem A.9]{masoero2024multiple} for details.
+\fi
+\end{proof}
+
+\ifarxiv
+To present our results on estimates of the variance, we first review a classic result for variances of a simple two-arms experiment, when a single population is present.
+
+\begin{lemma} \label{lemma:pure_experiments}
+    Let $y_i$, $i=1,\ldots,I$ be a population of $I$ units with (non-random) potential outcomes $y_i(\ccc)$ (if unit $i$ is in the control group) and $y_i(\ctt)$ (if unit $i$ is in the treatment group).
+    Let the treatment group be identified by the index set $\II_{\ctt} = \{i_1,\ldots,i_{I_\ctt}\} \subset \{1,\ldots,I\}$, of size $|\II_\ctt| = I_\ctt$, with $2\le I_\ctt \le I-2$. Let $\II_\ccc = \{1,\ldots,I\} \setminus \II_\ctt$ be the index set of the $I_\ccc := I-I_\ctt$ units assigned to the control group. For $\type \in \{\ccc,\ctt\}$, let
+    \[
+        \bar{y}_{\type} = \frac{1}{I} \sum_{i=1}^I y_i(\type)        \quad\text{and}\quad
+        s_{\type} = \frac{1}{I} \sum_{i=1}^I \left(y_i(\type) - \bar{y}_{\type} \right)^2. 
+    \]
+    be the mean and variance of the potential outcomes in the population. Define the corresponding plug-in estimates for these  to be
+    \[
+        \widehat{\bar{Y}}_{\type} = \frac{1}{I_{\type}} \sum_{i \in \II_{\type}} y_i(\type),
+        \quad\text{and}\quad
+        \hat{S}_{\type} = \frac{1}{I_{\type}} \sum_{i \in \II_{\type}} \left(y_i(\type) - \widehat{\bar{Y}}_{\type} \right)^2. 
+    \]
+    Then it holds
+    \begin{align}
+        \mme \left[ \widehat{\bar{Y}}_{\type} \right] = \bar{y}_{\type}, 
+    \quad\text{and}\quad
+        \mmv\left( \widehat{\bar{Y}}_{\type} \right) = \frac{I-I_{\type}}{I_{\type}} \frac{1}{I-1} s_{\type}, \nonumber
+    \quad\text{and}\quad
+        \mme\left( \hat{S}_{\type} \right) = \frac{I_{\type}-1}{I_{\type}} \frac{I}{I-1} s_{\type}. \label{eq:expectations_single_axis}
+    \end{align}
+    I.e., $\widehat{\bar{Y}}_{\type}$ is an unbiased estimate of the population mean $\bar{y}_{\type}$. We can obtain an unbiased estimate of the variance of this estimator by reweighing $\hat{S}_{\type}$:
+    \begin{align}
+        \widehat{\mmv}\left( \widehat{\bar{Y}}_{\type} \right) :=  \frac{I-I_{\type}}{I_{\type}-1}\frac{1}{I} \hat{S}_{\type} 
+        \quad \text{satisfies} \quad 
+        \mme\left[\widehat{\mmv}\left( \widehat{\bar{Y}}_{\type} \right)\right] = \mmv\left( \widehat{\bar{Y}}_{\type} \right). 
+    \end{align}
+    \begin{proof}[Proof of 
+    \Cref{lemma:pure_experiments}]
+        See \eg\ \citet[Theorems 2.1, 2.2, 2.4]{cochran1977sampling1}.
+    \end{proof}
+\end{lemma}
+\else
+\fi

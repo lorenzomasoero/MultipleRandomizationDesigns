@@ -1,0 +1,48 @@
+\documentclass[12pt]{article}
+\input{packages}
+\input{shortcuts}
+\input{generated/section5}
+ \appto\appendix{\counterwithin{equation}{section}}
+\makeatletter
+
+\begin{document}
+\title{Multiple Randomization Designs:\\ Estimation and Inference with Interference}
+\input{authors}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newif\ifarxiv
+\arxivtrue
+\newif\ifresponse
+\responsefalse
+
+\bigskip
+% The text of your abstract. 200 or fewer words.
+
+\input{content/0_abstract}
+\noindent%
+{\it Keywords: Experimental Design, Randomization Inference, Spillovers, Marketplaces}
+\vfill
+
+\numberwithin{theorem}{section}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{content/1_introduction}
+\input{content/2_interference}
+\input{content/3_multiple_randomization_designs}
+\input{content/4_estimation}
+\input{content/5_simulations}
+\input{content/6_conclusions}
+ 
+\newpage
+\appendix
+\input{content/common_appendix/appendix_A/appendix_A}
+\input{content/common_appendix/appendix_B/appendix_B}
+\input{content/common_appendix/appendix_C_additional_experiment}
+\input{content/common_appendix/appendix_D_sign_window}
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}

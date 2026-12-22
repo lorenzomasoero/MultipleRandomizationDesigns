@@ -1,0 +1,241 @@
+% !TEX root = ../JRSSBMain.tex
+
+\section{Multiple Randomization Designs} \label{sec:mrds}
+
+Multiple Randomization  Designs (MRDs) are a generalization of standard A/B tests to allow for spillover effects common in marketplaces \citep{bajari2023experimental, johari2022experimental}. These designs can provably detect and measure spillover effects of the type introduced in \cref{sec:interference}, as we will discuss in \cref{sec:estimation}.  Let $\mmw$ denote the set of $2^{IJ}$ values that the random binary assignment matrix $\bw$ can take. We now formally define MRDs.
+
+\begin{definition}[Multiple Randomization Designs]\label{def:MED}
+A Multiple Randomization Design (MRD) is a probability distribution over $\mmw$, $p:\mmw\mapsto [0,1)$, such that 
+\begin{inumerate}
+\item \label{s3d1-1} $p(\cdot)$ is row and column exchangeable, and 
+\item \label{s3d1-2} there exists  $\ooww\in(0,1)$ such that for any $\bm{w} = (w_{ij}) \in \{0,1\}^{I \times J}$ in the support of $p$,
+\end{inumerate}
+\[
+    \frac{1}{IJ}\sum_{i=1}^I\sum_{j=1}^J \been({w_{ij}=\wt})=\ooww.
+\]
+\end{definition}
+Note that a probability distribution $p(\cdot)$ over matrices $\mathbf{w}$ is said to be row (or column) exchangeable if, under $p(\cdot)$, any two assignments which differ by a permutation of the rows (or columns) are assigned the same probability. By imposing exchangeability of $p(\cdot)$ through \cref{def:MED}\ref{s3d1-1} we rule out the possibility of degenerate experiments in which a single value $\bww$ has probability one.
+Condition \ref{def:MED}\ref{s3d1-2} ensures that all assignments with positive probability have the same fraction $\ooww$ of treated {\buyer}-{\seller} pairs. It is not strictly necessary, but it helps us to derive exact finite-sample results in \cref{sec:estimation}, clarifying what can be learned without  large sample approximations. 
+
+Given an assignment matrix $\bww$, for each {\buyer} $i$ let $\owwi$ be the fraction of  {\seller}s $j$ for which $(i,j)$ received the treatment, and let $\owwj$ be the symmetric quantity for {\seller} $j$:
+\begin{equation*}
+    \owwi:=\sum_{j=1}^J \frac{\been({w_{ij}=\wt})}{J}, 
+    \qquad\text{and}\qquad 
+    \owwj:=\sum_{i=1}^I \frac{\been({w_{ij}=\wt})}{I}. %\label{eq:average_treated}
+\end{equation*}
+\Cref{def:MED} implies that $\ooww=\sum _i \owwi/I=\sum_j \owwj/J$. A key feature of an MRD is that it allows both {\buyer}s and {\seller}s to be exposed to different treatments within the same experiment. We refer to the presence of such variation in the assignment as {\it inhomogeneity} of the {\buyer} or {\seller} experience.
+\begin{definition}[Homogeneous and Inhomogeneous Experiences] 
+Assignment ${\bf w}$ induces a homogeneous experience for {\buyer}\ $i$ if $\owwi\in\{0,1\}$, and an inhomogeneous experience for {\buyer}\ $i$ if $\owwi\in(0,1)$. 
+Similarly, it induces a homogeneous experience for {\seller} $j$ if $\owwj\in\{0,1\}$ and an inhomogeneous experience for {\seller} $j$ if $\owwj\in(0,1)$.
+\end{definition}
+In assignment matrix \eqref{equilibrium110}, {\seller}s 3, 4, 5 and 6 have a homogeneous experience while {\seller}s 1 and 2 and all {\buyer}s have an inhomogeneous experience. Inhomogeneous experiences are at the heart of spillover concerns in our set-up. 
+Suppose that the treatment corresponds to offering more information to some {\buyer}-{\seller} pairs. Buyers with an inhomogeneous experience may shift their engagement from sellers in the control group to sellers in the treatment group, without changing their overall engagement or expenditure.
+
+\iffalse
+Consider an example in which {\buyers} are travelers and {\sellers} correspond to different flight options, with outcome $Y_{ij}$ the number of trips traveler $i$ takes adopting flight option $j$. The treatment $W_{ij}$ is an offering to traveler $i$ of free drinks and meals on flight option $j$. For flight option $j$, airlines can choose to offer it to all their  travelers, or to only some of their travelers. One causal question is what would happen if the airline offered free drinks and meals to all travelers on all flights relative to not offering it to anyone on any flight. One might expect that such a practice would not change the amount of travel done on each travel option $j$. However, if one did an experiment where only some flights offered free drinks and meals (to all travelers) and on others they did not, travelers may switch flights from travel options with no free meals to options with free meals. On the other hand, suppose one did a traveler experiment, with a large fraction of treated travelers. 
+If the treatment increases demand by the treated travelers who are offered free meals, then there may be fewer seats available to be purchased by those in the control group.
+\fi
+
+Next, we showcase the flexibility of MRDs by defining three classes of experimental designs that fit within the general Definition~\ref{def:MED}. 
+These three classes do not exhaust the possibilities, but make specific points: they show that MRDs
+\begin{inumerate}
+\item encompass standard experimental designs, (\cref{sec:srd}), 
+\item can increase efficiency 
+(\cref{sec:crd}) 
+and 
+\item most importantly, in certain cases can answer questions that standard designs cannot answer, as we discuss in \cref{sec:smrd}. 
+\end{inumerate}
+We conclude the section by discussing connections between these designs and the local interference assumption introduced in \cref{sec:interference}.
+
+\subsection{Single Randomization Designs}  \label{sec:srd}
+
+A Single Randomization Design (SRD) is an MRD where each {\buyer} or {\seller} has a homogeneous experience with probability one: i.e.\ a {\buyer} experiment  ($\owwi\in\{0,1\}$ and $\owwj=\ooww$), or a {\seller} experiment ($ \owwi=\ooww$ and $\owwj\in\{0,1\}$).
+A {\buyer} experiment is a simple {\buyer}-randomized A/B test, where assignment matrices are of the form of \eqref{eq:srd}, with identical columns and constant rows: 
+\begin{equation}
+    \bww = 
+    {{
+    \left(
+    \begin{array}{cccccccccc}
+        \wc  & \wc  & \wc   & \wc  & \wc & \wc  &\wc &\wc \\
+        \wt   & \wt  & \wt    &\wt  & \wt & \wt  &\wt &\wt \\
+        \wc   & \wc  & \wc    & \wc  &\wc & \wc  &\wc &\wc \\
+        \wc   & \wc  & \wc    & \wc  & \wc &\wc  &\wc &\wc \\
+    \end{array}
+    \right)
+    }.} 
+    \label{eq:srd}
+\end{equation}
+Here {\buyer}s $1,3,4$ are in the control group, and {\buyer} $2$ is in treatment. All buyers here have a homogeneous experience, whereas none of the sellers have a homogeneous experience.
+\iffalse
+A valid assignment mechanism for \eqref{eq:srd} is:
+\begin{align*}
+    p(\bw)= 
+    \begin{cases}
+        \frac{1}{4} &\mbox{ if } \owwj = \frac{1}{4},   \text{ and } \owwi \in\{0,1\} \forall \;i,j, \\
+        0 &\mbox{otherwise}.
+    \end{cases}
+\end{align*}
+\fi
+
+\subsection{Crossover Designs} \label{sec:crd}
+
+In contrast to standard (buyer or seller) experiments, MRDs include experiments in which neither all {\buyers} nor all {\sellers} have homogeneous experiences.
+The simplest such MRD is one in which all interactions $(i,j)$ are randomly assigned.
+This design is widely used in settings where the second dimension is time, and where such designs have been referred to 
+as rotation experiments \citep{cochran1939long}, crossover experiments \citep{brown1980crossover}, or switchback experiments \citep{bojinov2020design}, although it is not limited to settings where time is one of the dimensions. An example is given in assignment matrix \eqref{eq:staggered}:
+\begin{equation} \label{eq:staggered}
+\bww =
+    \begin{NiceArray}{c>{\color{gray}}c@{\hspace{1em}}cccccccc@{\hspace{1em}}}[%
+    margin]
+    \\
+    \RowStyle[color=gray]{}
+    &   & 1   & 2     & 3     & 4     & 5     & 6     & 7     & 8     \\
+    & 1 & \wt & \wt   & \wc   & \wc   & \wc   & \wt   &\wc    & \wt   \\
+    & 2 & \wt & \wt   & \wt   & \wc   & \wt   & \wc   &\wc    & \wc   \\
+    & 3 & \wc & \wc   & \wc   & \wt   & \wt   & \wt   &\wc    & \wt   \\
+    & 4 & \wc & \wc   & \wt   & \wc   & \wc   & \wt   &\wt    & \wt   \\
+    & 5 & \wc & \wt   & \wc   & \wt   & \wt   & \wc   &\wt    & \wc   \\
+    & 6 & \wt & \wc   & \wt   & \wt   & \wc   & \wc   &\wt    & \wc   \\
+    \\
+    \CodeAfter
+        \SubMatrix({3-3}{8-10})
+        \begin{tikzpicture}
+            \draw[decorate,thick,color=gray] (2.1) node[above,xshift=1em] (S) {\text{Time Period}};
+            \draw[-latex,thick,color=gray] (S.south) |- (2-3.west);
+            \draw[decorate,thick,color=gray] (2.1) node[below,xshift=-3em,yshift=2pt] (B) {Individual Unit};
+            \draw[-latex,thick,color=gray] (B.east) -| (3-2.north);
+        \end{tikzpicture}
+    \end{NiceArray}.
+\end{equation}
+In assignment matrix \eqref{eq:staggered} we consider a balanced design, where each unit is in the treatment group for four periods, and in every period exactly three units are in the treatment group. It is particularly attractive in settings where strong no-interference is reasonable (\cref{sutva}), where, under additional assumptions on the potential outcomes, it can be shown to improve efficiency \citep{masoero2023efficient}.
+
+\begin{remark}
+    A related experimental design is that of staggered adoption, or the ``stepped wedge'' design. There, units are assigned to the treatment at different points in time, but once assigned to the treatment they never exit. See
+    \citet{athey2022design,
+    hemming2015stepped} for analyses of these experiments, and
+     \citet{xiong2023optimal} for optimal design.
+\end{remark}
+
+\iffalse
+
+\begin{definition}[Completely Randomized Multiple Randomization Design] \label{crd}
+A Completely Randomized Multiple Randomization Design (CRMRD) is an MRD $p$ where $p(\bw) >0 $ only for  $\bw$ such that $\forall i\in\mmi,\forall j\in\mmj,\  \owwi= \owwj=\ooww$.
+\end{definition}
+An example assignment for this design is \eqref{eq:crd}: each {\seller} has one treated {\buyer} and each {\buyer} has  two treated {\seller}s.
+\begin{equation}
+    \bw=\Scale[1.]{\left(
+        \begin{array}{cccccccccc}
+         \wc  & \wt  & \wc   & \wc  & \wt & \wc  &\wc &\wc  \\
+        \wc   & \wc  & \wt    &\wt  & \wc & \wc  &\wc &\wc  \\
+        \wt   & \wc  & \wc    & \wc  &\wc & \wt  &\wc &\wc \\
+        \wc   & \wc  & \wc    & \wc  & \wc &\wc  &\wt &\wt \\
+        \end{array}
+    \right)}. \label{eq:crd}
+\end{equation}
+A valid assignment mechanism for \eqref{eq:crd} is:
+\[ 
+    p({\bf w})=
+    \begin{cases}
+        c &\mbox{if }  
+     \owwi = \frac{1}{4}, \owwj = \frac{1}{4}, \; \forall i \in \mmi, j\in\mmj,\\
+     0 &\mbox{otherwise}.
+    \end{cases}
+\]
+This design is similar to Latin Squares and factorial designs \citep{fisher1937design,hinkelman1996design, keedwell2015latin}. It is attractive if the researcher is confident that there are no spillovers of any type. In that case, randomizing over the pairs rather than the {\buyer}s or {\seller}s generally improves precision over standard designs, possibly substantially so. 
+\fi
+
+\subsection{Simple Multiple Randomization Designs} \label{sec:smrd}
+
+The next design we consider introduces systematic variation in  
+$\owwi$ over {\buyer}s and variation  in $\owwj$ over {\seller}s. 
+Such variation allows for the detection of spillovers, as well as for estimation of their magnitude.
+To accomplish this goal, we randomize {\buyer}s and {\seller}s separately: we select at random $I_\ct$ buyers, with $1< I_\ct < I-1$ and assign them $W_i^{\rb}=1$. For the remaining \buyers, $W_i^{\rb}=0$, so that we have a {\buyer}-assignment random vector $\bm{\vec{W}}^{\rb} \in \{0,1\}^I$ with $\sum_i W_i^{\rb} = I_\ct$. Symmetrically, we select $J_\ct$ \sellers\ at random, with $1<J_\ct<J-1$ and assign them $W_j^{\rs} = 1$. The remaining sellers are assigned $W_j^{\rs} = 0$, yielding a {\seller}-assignment random vector $\bm{\vec{W}}^{\rs} \in \{0,1\}^J$ with $\sum_j W_j^{\rs} = J_\ct$. 
+Then the assignment for the  pair $(i,j)$ is a function of the {\buyer} and {\seller} assignments $W_i^{\rb}$ and $W_j^{\rs}$.
+
+\begin{definition}[Simple Multiple Randomization Designs] \label{smrd}
+Given a population of $I$ buyers and $J$ sellers, a  Simple Multiple Randomization Design (SMRD) is an MRD in which, for fixed proportions $p^{\rb} = I_\ct/I \in (0,1)$ and $p^{\rs} = J_\ct/J \in (0,1)$, we randomly assign to each buyer $W_i^{\rb} \in \{0,1\}$ such that $\sum_{i} W_{i}^{\rb} = I_\ct$, and independently randomly assign each seller $W_j^{\rs} \in \{0,1\}$ such that 
+$\sum_{j} W_j^{\rs} = J_\ct$. 
+\revision{The pair $(i,j)$ is exposed to treatment via
+\begin{equation}
+    W_{ij}= 
+    \begin{cases}
+            \wt &\mbox{ \rm{if} } \min\left(W_i^\rb,W_j^\rs\right) = 1, \\
+        \wc &\mbox{ \rm{otherwise}}.
+    \end{cases}\label{eq:conjunctive} 
+\end{equation}
+}
+\end{definition}
+% The assignment of the pair $(i,j)$ is $W_{ij}=f(W^\rb_i,W^\rs_j)$, for some $f: \{0,1\} \times \{0,1\} \to \{\wc,\wt\}$.
+% \revision{Here we focus on a conjunctive SMRD:}
+% \begin{equation}
+%     f(w^\rb,w^\rs) = \begin{cases}
+%         \wt &\mbox{ \rm{if} } \min\left(w^\rb,w^\rs\right) = 1, \\
+%         \wc &\mbox{ \rm{otherwise}}.
+%     \end{cases}\label{eq:conjunctive}
+% \end{equation}\label{def:SMRD}
+While SMRDs do not have the richness of the full class of MRDs, they contain many of the insights that apply to the general case. This special case of MRDs has also been discussed in \citet{johari2022experimental}, where the focus is on the bias  of the difference in means estimator  for the average treatment effect. 
+See also \citet{bajari2023experimental, li2021interference}.
+
+An assignment example for an SMRD  is given in matrix \eqref{eq:smrd}, where the {\buyer}-assignment vector $\bm{\vec{w}}^\rb = [0,0,1,1]$ and {\seller}-assignment vector $\bm{\vec{w}}^\rs = [0,0,0,0,1,1,1,1]$ lead to:
+\begin{equation}
+    \bww={
+    \left(\begin{array}{cccccccccc}
+     \textcolor{red}{\cc} & \textcolor{red}{\cc} & \textcolor{red}{\cc} & \textcolor{red}{\cc}  &\textcolor{blue}{\cc} &\textcolor{blue}{\cc} & \textcolor{blue}{\cc}& \textcolor{blue}{\cc} \\
+    \textcolor{red}{\cc}  & \textcolor{red}{\cc} & \textcolor{red}{\cc}   &\textcolor{red}{\cc}  &\textcolor{blue}{\cc} &\textcolor{blue}{\cc} & \textcolor{blue}{\cc}& \textcolor{blue}{\cc} \\
+    \textcolor{green}{\cc}  & \textcolor{green}{\cc} & \textcolor{green}{\cc}    & \textcolor{green}{\cc}    & \ct & \ct &\ct& \ct\\
+    \textcolor{green}{\cc}   & \textcolor{green}{\cc}  & \textcolor{green}{\cc}    & \textcolor{green}{\cc}    & \ct & \ct &\ct& \ct\\
+    \end{array}\right)}. \label{eq:smrd}
+\end{equation}
+\iffalse
+To describe a mechanism which generates assignment matrices of the form of \eqref{eq:smrd}, fix $I_\ct < I$ and $J_\ct<J$ and define $\mmw(I_\rt,J_\rt)$ to be the set of assignment matrices resulting from the element-wise application of $f(\cdot)$ in \cref{eq:conjunctive} to the elements of {\buyer} and {\seller} assignment vectors $\bm{\vec{w}}^{\rb}$ and $\bm{\vec{w}}^{\rs}$ with $I_\rt$ and $J_\rt$ nonzero entries respectively:
+\[
+    \mmw(I_\rt,J_\rt)=\left\{
+     \bw \::\;
+     \owwj \in\left\{0,\frac{I_\rt}{I}\right\}, \owwj \in\left\{0,\frac{J_\rt}{J}\right\}
+     \right\}.
+\]
+Then \eqref{eq:smrd} is a valid assignment for the SMRD uniformly weighing $\bw \in \mmw(I_{\rt}, J_{\rt})$:%
+\[
+    p(\bw)= 
+        \begin{cases}
+            \left[\binom{I}{I_{\rt}}\binom{J}{J_{\rt}}\right]^{-1} &\mbox{ if } \bw\in\mmw(I_\rt,J_\rt),\\
+            0 &\mbox{ else}.
+        \end{cases}
+\]
+\fi
+In these SMRDs, the pairs of binary values  $(w^\rb_i,w^\rs_j)$ induce  four assignment types of {\buyer}-{\seller}  pairs (each type identified by a different color in the  assignment matrix \eqref{eq:smrd}):
+\begin{align} \label{eq:types}
+    \type_{ij}= 
+     \begin{cases}
+         \ccc &\mbox{ if } w^\rb_i=0,w^\rs_j=0 \; ({\rm so}\ w_{ij}=0), \\
+         \icb &\mbox{ if } w^\rb_i=1,w^\rs_j=0 \; ({\rm so}\ w_{ij}=0), \\
+         \ics &\mbox{ if } w^\rb_i=0,w^\rs_j=1\; ({\rm so}\ w_{ij}=0), \\
+         \ctt &\mbox{ if } w^\rb_i=1,w^\rs_j=1 \; ({\rm so}\ w_{ij}=1).
+     \end{cases}
+\end{align}
+Here, $\ccc$ is ``homogeneous control'', $\icb$ ``inhomogeneous {\buyer} control'', $\ics$ ``inhomogeneous {\seller} control'', and $\ctt$ ``treated''. Consistent with \cref{eq:conjunctive}, $w_{ij}=\ct$ if ${\type_{ij}=\ctt}$ and $w_{ij}=\cc$ otherwise. The values $w^\rb_i$ and $w^\rs_j$ can be inferred from the assignment matrix $\bww$, hence the type can be inferred from the assignment matrix, $\type_{ij}=\type_{ij}(\bww)$. 
+These assignment types play an important role under the local interference assumption (\ref{sutva_local}), as \revision{highlighted} in \cref{lemma:local_interference}.
+\begin{lemma} \label{lemma:local_interference}
+    For $\bww, \bww'$ consistent with an SMRD and assuming that potential outcomes satisfy local interference (\cref{sutva_local}), potential outcomes can be written as a function of the assignment types only: for $\bww, \bww'$ it holds that
+    \[ 
+        \type_{ij}(\bww)=\type_{ij}(\bww')
+        \Rightarrow 
+        y_{ij}(\bww)=y_{ij}(\bww').
+    \]
+\end{lemma}
+This simplification, where potential outcomes depend only on a function of their original argument, is related to the exposure mapping concept in \citet{aronow2017estimating}.
+
+Of the four groups of {\buyer}-{\seller} pairs induced by an SMRD\textemdash all of which are comparable prior to treatment due to physical randomization\textemdash types $\ccc,\icb,\ics$ are all exposed to control. 
+ Having multiple sets of pairs which are
+\begin{inumerate}
+    \item comparable prior to treatment, 
+    \item all exposed to the same treatment (control) and 
+    \item not comparable post-treatment, 
+\end{inumerate}
+gives SMRDs the ability to detect interference.
+This ability is based on comparisons of average outcomes for these three groups in which pairs are all exposed to  control. Under a simple {\buyer} or {\seller} experiment, where only two types are present, and only one is exposed to the control treatment, spillovers could not be detected.
+
+An interesting feature of the SMRD is that the local interference assumption is not testable here: differences between expected outcomes for the comparison groups can always be rationalized in a way that is consistent with local interference. 
+We observe outcomes for four types of pairs, $\type_{ij}\in\{\ccc,\icb,\ics,\ctt\}$. The local interference assumption does not restrict the distribution of the outcomes for these four types. 
+In contrast the no-interference for sellers assumption,  \cref{assp:no_seller_interference}, does have testable implications in settings with a large number of buyers and sellers: it would imply that the distribution of outcomes for the $\ccc$ pairs
+is the same as the distribution of outcomes for the $\icb$ pairs.

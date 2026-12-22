@@ -1,0 +1,76 @@
+% !TEX root = ../JARSSBMain.tex
+
+\section{Simulations} \label{sec:experiment}
+%!repro: cd .. && python3 figures/section5.py
+
+We now verify the results of \cref{sec:estimation} for SMRDs under local interference. 
+Our simulations follow the model of strategic agents in a two-sided marketplace introduced in \cref{example:strategic-local-interference}, which naturally produces local interference. 
+Additional experiments from a simple additive Gaussian model satisfying local interference are provided in \cref{sec:additional_experiments}. 
+\texttt{Python} code to replicate all our simulations is available at \url{https://github.com/lorenzomasoero/MultipleRandomizationDesigns/tree/v5.0}.
+
+The simulations following \cref{example:strategic-local-interference} also illustrate the practical value of SMRDs. 
+In the underlying model, each agent's payoff is separable in the two sides' actions, so the equilibrium is in dominant strategies: each agent's effort depends only on the share of its own pairs that are treated, not on the other side's effort. 
+Because an agent's effort enters the revenue of all its pairs, the subsidy on treated pairs spills over to the untreated pairs of the same creators and advertisers, which leads to positive spillovers for both advertisers and creators.
+These spillovers are neatly captured by the MRD, but cause conventional, single randomized experiments to underestimate the treatment effect, possibly leading to sub-optimal policies.
+In the population we simulate below, there is a range of subsidies, $\SfiveEtaLow < \eta < \SfiveEtaATE$, in which single randomization gets the sign of the effect wrong and the SMRD gets it right; we show this at the end of this section and in \cref{sec:sign_window}.
+
+To empirically validate the results presented in \cref{sec:estimation}, we first instantiate the model from \cref{example:strategic-local-interference} by fixing the incentive level $\eta = \SfiveEta$, near the middle of this range, and drawing independent and identically distributed parameters $m_{ij} \sim \mathrm{Exp}(1)$, $r^c_i, r^a_j \sim \mathrm{Unif}([0,1/5])$ across creators $i \in [I]$ and advertisers $j \in [J]$ (notice: here creators and advertisers have roles analogous to that of buyers and sellers in the discussion of \cref{sec:interference,sec:mrds,sec:estimation}). 
+In our simulation, we let $I = 200$ and $J = 150$. 
+Taking these parameters\textemdash which determine the fixed population\textemdash as given, we fix the treatment group size $I_\ct = 100$ and $J_\ct = 80$. We then sample  treatment assignment matrices $\bw$ at random from the SMRD $\mmw$, which determine realized equilibrium outcomes $Y_{ij}(\bw)$ to be the platform's profit following \cref{eq:potential-outcomes-local-interference}. 
+
+Since local interference (\cref{sutva_local}) is satisfied, $Y_{ij}(\bw)$ depends only upon the type $\Type_{ij} \in \types$ of unit $(i,j)$, conditional upon the parameters $I_\ct$,  $J_\ct$, and the fixed population.
+Each assignment $\bw$ then corresponds to an observed matrix of $I \times J$ realized potential outcomes.
+We use the collection of outcomes from 10{,}000 independent re-randomizations to empirically verify the properties of the proposed estimators. 
+\begin{figure}
+%!repro-fig: cd .. && python3 figures/section5.py
+    \centering   \includegraphics[width=.75\textwidth]{figures/main_cc_new.pdf}
+    \caption{
+   Distribution of $\meanestimate{\ccc}$ (left) and of the variance estimator $\widehat{\Sigma}_{\ccc}$ (right). Left: the solid black lines mark the population value $\meanpopulation{\ccc}$ and $\meanpopulation{\ccc} \pm 1.96\,\mmv(\meanestimate{\ccc})^{1/2}$, the dashed orange lines the empirical 2.5\% and 97.5\% quantiles. Right: the solid black line marks $\mmv(\meanestimate{\ccc})$, the dashed orange line the mean of $\widehat{\Sigma}_{\ccc}$ over the re-randomizations.
+    }
+    \label{fig:type_effs}
+\end{figure}
+\Cref{fig:type_effs} reports the histogram of the values attained by $\meanestimate{\ccc}$ (left) and $\widehat{\Sigma}_{\ccc}$ (right) across the 10{,}000 Monte Carlo replicates. 
+As follows from \cref{lemma:unbiasedness}, $\meanestimate{\ccc}$ is centered at the true population value $\meanpopulation{\ccc}$, and, using \cref{thm:clt}, under mild conditions $\meanestimate{\ccc}$ is approximately normally distributed. 
+Moreover, the distance between the 2.5\% and 97.5\% quantiles of the distribution of the type estimator (orange dashed lines) is close to the length of the 95\% confidence interval around the population value $\meanpopulation{\type}$, formed by using the true variance  of $\meanestimate{\type}$.
+In the right panel of \cref{fig:type_effs}, we show that $\widehat{\Sigma}_{\ccc}$ is an unbiased estimator for the variance of the type estimator, as proved in \cref{thm:sample_variance_avg_effs}. Analogous results hold for $\icb, \ics, \ctt$.
+
+\begin{figure}
+%!repro-fig: cd .. && python3 figures/section5.py
+    \centering   \includegraphics[width=.75\textwidth]{figures/main_spill_new.pdf}
+    \caption{
+   Distribution of the estimator for the spillover effect $\hat{\tau}_{\rm{spill}}^B$ (left) and corresponding variance estimator $\widehat{\mmv}^{\rm{hi}}(\hat{\tau}_{\rm{spill}}^B)$ (right). Lines as in \cref{fig:type_effs}: solid black for the population value, $\pm 1.96$ standard deviations and the exact variance, dashed orange for the empirical quantiles and the mean of the variance estimator.
+    }
+    \label{fig:spill}
+\end{figure}
+We focus on the spillover effect $\tauspillb$ in \cref{fig:spill}: the left panel shows the distribution of the unbiased estimator $\hattauspillb$ (\cref{thm:spillover_unbiasedness}). 
+$\hattauspillb$ is approximately Gaussian (as shown in \cref{thm:clt}), and conservative confidence intervals can be derived. 
+The right panel contains the distribution of the upper bound $\widehat{\mmv}^{\rm hi}(\hattauspillb)$ for the variance ${\mmv}(\hattauspillb)$ (\cref{thm:sample_variance_spillover}). 
+Additional plots and implementation details are provided in \cref{sec:additional_experiments}. 
+
+\begin{figure}[t]
+%!repro-fig: cd .. && python3 figures/section5.py
+    \centering   
+    \includegraphics[width=.75\textwidth]{figures/t-stat_new.pdf}
+    \caption{
+    Left: distribution of the Studentized statistic $\hattauspillb/\{\widehat{\mmv}^{\rm hi}(\hattauspillb)\}^{1/2}$ and resulting conservative two-sided tests of the null hypothesis of no effect $H_0=\{\tauspillb = 0\}$ (the test rejects $H_0$ when the statistic lies outside $\pm 1.96$; the black line marks $1.96$). Right: QQ plot comparing the Studentized statistic to a Gaussian law with the same mean and variance. 
+    }
+    \label{fig:t-test}
+\end{figure}
+
+Under mild conditions laid out in \cref{thm:clt} and the following discussion, one can practically test for the presence of spillover effects by constructing the Studentized statistic $\hat{z}_0:=\hattauspillb/\{\widehat{\mmv}^{\rm hi}(\hattauspillb)\}^{1/2}$ and comparing it to standard normal critical values. 
+For our model, the conservative test $\hat{z}_0$ rejects the null hypothesis of no effect $\SfiveReject$ of the time (Type-II error is $\SfiveTypeTwo$), showing substantial power to detect positive spillovers.
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/section5.py
+    \centering   \includegraphics[width=.75\textwidth]{figures/comparison_new.pdf}
+    \caption{
+   Distribution of the standard difference-in-means estimator $\hat\tau_{\rm SRD}$ across 10{,}000 single randomized experiments (yellow), compared to the distribution of $\hat\tau_{\rm ATE}$ in as many SMRDs (blue). The dash-dotted line marks zero, the solid line the global effect of treating every pair. The estimators are produced by re-drawing different randomization designs for the same underlying finite population, with potential outcomes given by \Cref{example:strategic-local-interference}.
+    }
+    \label{fig:comparison}
+\end{figure}
+
+Finally, we compare MRDs to the standard practice of single randomization\textemdash randomizing exactly $50\%$ of creators $i \in [I]$ into treatment, and treating all of their interactions as in \cref{eq:srd}, and then using the standard difference-in-means estimator $\hat\tau_{\rm SRD}$. 
+In our model, such an estimator neglects positive spillovers mediated by advertisers' strategic responses. 
+By comparing the distribution of the difference-in-means estimator $\hat\tau_{\rm SRD}$ under the standard creator-randomized design given by \cref{eq:srd} to the distribution of  $\hat{\tau}_{\ATE}$ under the SMRD, we illustrate in \cref{fig:comparison} that in our model the standard design usually produces the incorrect sign of the platform's profit relative to that which would be obtained by treating the whole population (in $\SfiveSRDWrong$ of the randomizations), while the SMRD usually produces the correct sign (in $\SfiveSMRDRight$ of the randomizations).
+The creator-randomized design captures the cost of the subsidy and the response of the treated creators, but not the response of the advertisers, since every advertiser faces the same share of treated creators.
+The sign reversal therefore occurs for intermediate subsidies. In this population each of the three effects has the form $x_1\eta - x_2\eta^2$ and changes sign once (\cref{sec:sign_window}): the single randomized estimand at $\eta = \SfiveEtaLow$, $\tau_{\rm ATE}$ at $\eta = \SfiveEtaATE$, and the effect of treating the whole population at $\eta = \SfiveEtaGlobal$. For $\eta$ below $\SfiveEtaLow$ both designs produce the correct sign, and for $\eta$ between $\SfiveEtaLow$ and $\SfiveEtaATE$ only the SMRD does. For $\eta$ between $\SfiveEtaATE$ and $\SfiveEtaGlobal$ both designs produce the wrong sign, because the cost of the subsidy on the additional engagement it induces outweighs the gain when only part of each side is treated, but not when everyone is; above $\SfiveEtaGlobal$ all three effects are negative.
+The SMRD contrast $\tau_{\rm ATE}$ compares treated and control pairs when only part of each side is treated. At $\eta = \SfiveEta$ it has the sign of the global effect and is smaller in magnitude ($\SfiveATE$ against $\SfiveGlobal$).

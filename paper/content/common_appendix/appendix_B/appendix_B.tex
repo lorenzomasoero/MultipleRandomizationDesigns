@@ -1,0 +1,55 @@
+\section{Proof of Theorem \ref{thm:clt}} \label{proof:clt}
+\ifarxiv
+In this section we prove \Cref{thm:clt}. 
+We consider an SMRD with two populations (buyers, sellers), and a binary treatment assignment at the (buyer-seller) pair level. 
+A fixed proportion of buyers $p^\rb:=I_\ct/I \in(0,1)$ are assigned at random $W_i^B=1$, which makes them eligible for treatment. The remaining $I_\rc = I - I_\rt$ are assigned $W_i^B=0$. Similarly,  $p^\rs:=J_\rt/J \in (0,1)$ of sellers are assigned $W_j^\rs=1$ (i.e., are eligible), while the remaining $J_\rc = J - J_\rt$ sellers are assigned $W_j^\rs=0$. Treatment is assigned via $W_{ij} = W_i^\rb W_j^\rs$. 
+\paragraph{Remarks on notation}
+Recall that $[n]:=\{1,\ldots,n\}$.
+Given a $k$-dimensional vector $\bm{a}$, $\|\bm{a}\|_2 = (a_1^2+ \ldots + a_k^2)^{1/2}$ denotes its 2-norm and $\|A\|_{op} = \max_{\|x\|_2=1} \|Ax\|_2$  its operator norm.
+We often use $I_0$ in place of $I_{\rc}$ and $I_1$ in place of $I_{\rt}$ (symmetrically, $J_0$ for $J_{\rc}$ and $J_1$ for $J_{\rt}$) whenever it is more natural to do so.
+Last, $C, C', C'', \dots$ denote absolute positive constants whose value may change from line to line.  
+Under local interference (\Cref{sutva_local}), as per \Cref{lemma:local_interference}, each buyer-seller pair $(i,j)$ has only $4$ potential outcomes:
+    $Y_{ij} = Y_{ij}(\type)$, where $\type \in \types$.
+We denote with $\type_{i,j}$ the type of the pair $(i,j)$, as per \Cref{eq:types}. 
+\else
+\fi
+\paragraph{Goal of the proof} For a fixed size of the two populations, $\bm{N} = (I, J)$ and for $\type \in \types$, 
+we aim to prove joint normality of linear combinations of the random variables
+\[
+    \meanestimate{\type} = \meanestimate{\type, \bm{N}} = \frac{1}{N_\type}\sum_{i=1}^{I} \sum_{j=1}^{J} Y_{ij}(\type)\mathbf{1}\{\type_{i,j} = \type \},
+\]
+where $N_\type = \sum_{i,j} 1(\type_{ij} = \type)$. We write 
+\begin{equation}
+    \widehat{\bm{\tau}} =  \left[\meanestimate{\ccc}, \meanestimate{\icb}, \meanestimate{\ics}, \meanestimate{\ctt}\right]^\top\equiv
+    \left[
+    \hat{\tau}_{\ccc}, 
+    \hat{\tau}_{\icb}, 
+    \hat{\tau}_{\ics}, 
+    \hat{\tau}_{\ctt}
+    \right]^\top \label{eq:hat_tau}
+\end{equation}
+to denote the (random) vector of group averages, and $\bm{\tau}$ to denote its population counterpart,
+\begin{equation}
+    {\bm{\tau}} =  
+    \left[
+    \meanpopulation{\ccc}, 
+    \meanpopulation{\icb}, 
+    \meanpopulation{\ics}, 
+    \meanpopulation{\ctt}
+    \right]^\top\equiv
+    \left[
+    {\tau}({\ccc}), 
+    {\tau}({\icb}), 
+    {\tau}({\ics}), 
+    {\tau}({\ctt})
+    \right]^\top. \label{eq:tau_population}    
+\end{equation}
+Roughly, our proof technique is as follows:
+\begin{description}[wide]
+    \item[Step 1] In \Cref{sec:proof_clt_conditional} we show that under fixed sellers' assignments $W_{j}^{\rs}$, for $j \in [J]$, 
+    standard results of \citet{li2017general, shi2022berry} extend to SMRDs: a ``conditional'' CLT for $\widehat{\bm{\tau}}$ holds, with the limiting distribution parameterized by the sellers' assignments.
+    \item[Step 2] In \Cref{sec:concentration} we prove that when considering the random assignment of sellers, the mean of the limiting distribution in Step 1 is itself normally distributed. Meanwhile, its variance is close to a fixed, deterministic value, independent of both assignments. 
+    \item[Step 3] Last, we combine these results to show in \Cref{sec:tying} that the marginal distribution of $\hat{\tau}(\coefvec)$ is also approximately Gaussian.
+\end{description}
+
+\input{content/common_appendix/appendix_B/B_1_proof_CLT}

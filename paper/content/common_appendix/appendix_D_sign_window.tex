@@ -1,0 +1,45 @@
+%!TEX root = ../../ArXivMain.tex
+
+\clearpage
+\section{Sign of the effects in the simulations of Section 5} \label{sec:sign_window}
+%!repro-fig: cd .. && python3 figures/section5.py
+%!repro: cd .. && python3 figures/section5.py
+
+This appendix derives the range of incentives $\eta$ in which, in the population of \cref{sec:experiment}, single randomization gets the sign of the global effect wrong and the SMRD gets it right.
+
+Write the profit of pair $(i,j)$ in \cref{eq:potential-outcomes-local-interference} as
+\[
+    \pi_{ij}(\bww) = \{A_{ij} - \eta B_{ij} w_{ij}\}\{S_{ij} + \eta T_{ij}(\bww)\},
+\]
+where $A_{ij} = (1 - r^c_i - r^a_j)m_{ij}$, $B_{ij} = r^c_i + r^a_j$, $S_{ij} = Jr^c_i\bar m^c_i + Ir^a_j\bar m^a_j$ and $T_{ij}(\bww) = Jr^c_i\bar w^c_i + Ir^a_j\bar w^a_j$.
+Expanding the product gives
+\[
+    \pi_{ij}(\bww) = A_{ij}S_{ij} + \eta\{A_{ij}T_{ij}(\bww) - B_{ij}w_{ij}S_{ij}\} - \eta^2 B_{ij}w_{ij}T_{ij}(\bww).
+\]
+The constant term $A_{ij}S_{ij}$ does not depend on the assignment.
+
+Each of the three population effects compared in \cref{sec:experiment} is the average over all pairs of $\pi_{ij}$ under a treated exposure pattern minus $\pi_{ij}$ under a control exposure pattern.
+The global effect compares $w_{ij} = \bar w^c_i = \bar w^a_j = 1$ with $w_{ij} = \bar w^c_i = \bar w^a_j = 0$.
+The SMRD contrast $\tau_{\rm ATE}$ compares type $\ctt$, with $w_{ij} = 1$, $\bar w^c_i = J_\ct/J$ and $\bar w^a_j = I_\ct/I$, with type $\ccc$, with $w_{ij} = \bar w^c_i = \bar w^a_j = 0$.
+The single randomized estimand compares a treated creator, with $w_{ij} = \bar w^c_i = 1$, with a control creator, with $w_{ij} = \bar w^c_i = 0$; in both patterns $\bar w^a_j$ equals the share of treated creators.
+In each comparison the constant term cancels, and the effect has the form
+\[
+    X(\eta) = x_1\eta - x_2\eta^2,
+\]
+where $x_1$ and $x_2$ are averages over pairs that depend on the population and on the design.
+In each comparison the control pattern has $w_{ij} = 0$.
+Hence $x_2$ is the average over pairs of $B_{ij}T_{ij}(\bww)$ under the treated pattern, which is positive.
+If $x_1 > 0$, the effect is positive for $0 < \eta < x_1/x_2$ and negative for $\eta > x_1/x_2$.
+
+In the population of \cref{sec:experiment}, $x_1 > 0$ for all three effects.
+The single randomized estimand changes sign at $\eta = \SfiveEtaLow$, $\tau_{\rm ATE}$ at $\eta = \SfiveEtaATE$, and the global effect at $\eta = \SfiveEtaGlobal$.
+For $\SfiveEtaLow < \eta < \SfiveEtaATE$, the global effect and $\tau_{\rm ATE}$ are positive and the single randomized estimand is negative.
+\Cref{fig:sign_window} shows the three effects as functions of $\eta$.
+
+\begin{figure}[ht]
+%!repro-fig: cd .. && python3 figures/section5.py
+    \centering
+    \includegraphics[width=.75\textwidth]{figures/sign_window_new.pdf}
+    \caption{Population effects on profit in the simulations of \cref{sec:experiment}, as functions of the incentive $\eta$: the global effect (black), the SMRD contrast $\tau_{\rm ATE}$ (blue) and the single randomized estimand (yellow). In the shaded range only the SMRD contrast has the sign of the global effect. The dotted line marks the incentive $\eta = \SfiveEta$ used in \cref{sec:experiment}.}
+    \label{fig:sign_window}
+\end{figure}

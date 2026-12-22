@@ -1,0 +1,64 @@
+\subsection{Linear representation of the type estimators}
+\ifarxiv
+Recall from \Cref{smrd} that $W^\rb_i$ and $W^\rs_j$ are random variables which determine whether {\buyer} $i$ and {\seller} $j$ are eligible to be exposed to the treatment. 
+\else
+\fi
+\begin{lemma}\label{lemma_appendix0} 
+The (doubly averaged) sample mean estimator 
+\ifarxiv
+$\meanestimate{\type}$ can be decomposed as
+\begin{align}
+    \meanestimate{\ctt} &= \meanpopulation{\ctt} +\frac{1}{I_\rt}\sum_{i=1}^IW^\rb_i\dyi(\ctt) +\frac{1}{J_\rt} \sum_{j=1}^J W^\rs_j\dyj(\ctt) 
+    + \frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^J W^\rb_i W^\rs_j\dyij(\ctt), 
+    \nonumber 
+    \\
+    \meanestimate{\icb}   &= \meanpopulation{\icb} + \frac{1}{I_\rt}\sum_{i=1}^I W^\rb_i\dyi(\icb) + \frac{1}{J_\rc} \sum_{j=1}^J(1-W^\rs_j)\dyj(\icb)
+    + \frac{1}{I_\rt J_\rc}\sum_{i=1}^I\sum_{j=1}^JW^\rb_i(1-W^\rs_j)\dyij(\icb), \nonumber \\
+    \meanestimate{\ics} &= \meanpopulation{\ics}+\frac{1}{I_\rc}\sum_{i=1}^I (1-W^\rb_i)\dyi(\ics)+\frac{1}{J_\rt} \sum_{j=1}^J W^\rs_j\dyj(\ics)
+    + \frac{1}{I_\rc J_\rt}\sum_{i=1}^I\sum_{j=1}^J (1-W^\rb_i) W^\rs_j \dyij(\ics), \nonumber \\
+    \begin{split}
+        \meanestimate{\ccc}   &= \meanpopulation{\ccc} + \frac{1}{I_\rc} \sum_{i=1}^I(1-W^\rb_i) \dyi(\ccc) 
+    + \frac{1}{J_\rc} \sum_{j=1}^J(1-W^\rs_j)\dyj(\ccc)  
+    \\
+    & 
+    \qquad \quad 
+    + \frac{1}{I_\rc J_\rc}\sum_{i=1}^I\sum_{j=1}^J (1-W^\rb_i)(1-W^\rs_j)\dyij(\ccc)
+    .
+    \label{eq:ycc}
+    \end{split}
+\end{align}
+\else
+$\meanestimate{\ctt}$ can be decomposed as
+\begin{align}
+    \meanestimate{\ctt} &= \meanpopulation{\ctt} +\frac{1}{I_\rt}\sum_{i=1}^IW^\rb_i\dyi(\ctt) +\frac{1}{J_\rt} \sum_{j=1}^J W^\rs_j\dyj(\ctt) 
+    + \frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^J W^\rb_i W^\rs_j\dyij(\ctt).
+    \label{eq:ycc}
+\end{align}
+\fi
+\end{lemma}
+\begin{proof}[Proof of Lemma \ref{lemma_appendix0}]
+Consider the case of $\meanestimate{\ctt}$: leveraging the decomposition of $y_{ij}(\ctt)$,
+\begin{align*}
+    \meanestimate{\ctt}   &= 
+    \frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^J W^\rb_i W^\rs_j y_{ij}(\ctt) 
+    = \frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^J W^\rb_i W^\rs_j 
+    \left( \meanpopulation{\ctt}
+    + 
+    \dyi(\ctt) 
+    +
+    \dyj(\ctt) 
+    + 
+    \dyij(\ctt)
+    \right)\\
+    &=
+    \meanpopulation{\ctt} +\frac{1}{I_\rt}\sum_{i=1}^IW^\rb_i\dyi(\ctt) +\frac{1}{J_\rt} \sum_{j=1}^J W^\rs_j\dyj(\ctt) 
+    + \frac{1}{I_\rt J_\rt}\sum_{i=1}^I\sum_{j=1}^J W^\rb_i W^\rs_j\dyij(\ctt).
+\end{align*}
+\ifarxiv
+Results for $\type \neq \ctt$ are similar and are omitted.
+\fi
+\end{proof}
+\ifarxiv
+\else
+Analogous characterizations hold for $\type \neq \ctt$. They are similar and omitted.
+\fi

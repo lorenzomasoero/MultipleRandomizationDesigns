@@ -1,0 +1,65 @@
+We here prove the results presented in \Cref{sec:estimation}. 
+\ifarxiv
+\else 
+Note: a longer and more detailed appendix containing the same results can be found in the extended online supplementary material \citep{masoero2024multiple}.
+\fi
+We consider conjunctive SMRDs (as per \Cref{smrd}) where local interference holds (\cref{sutva_local}), with a total of $I$ {\buyers}, $J$ {\sellers}, and $I\times J$ units. 
+All \buyers{} and \sellers{} are endowed with random variables $W_i^\rb, W_j^\rs \in \{0,1\}$, where $I_\rt := \sum_i W_i^\rb$ and $J_\rt:=\sum_j W_j^\rs$ are fixed, with $2 \le I_\rt \le I-2$ and $2 \le J_\rt \le J-2$ (so that every type has at least two \buyers{} and two \sellers{}, as the variance estimators of \cref{thm:sample_variance_avg_effs} require).
+
+\begin{lemma}[\Cref{lemma:local_interference}]  
+    Under local interference (\Cref{sutva_local}), potential outcomes can be written as a function of the assignment types only: for $\bww, \bww' \in \{0,1\}^{I \times J}$ it holds that
+    \[ 
+        \type_{ij}(\bww)=\type_{ij}(\bww')\Rightarrow y_{ij}(\bww)=y_{ij}(\bww').
+    \]
+\end{lemma}
+
+\begin{proof}
+    Under \Cref{sutva_local}, for any $(i,j)$ and any pair of assignment matrices $\bm{w}, \bm{w}' \in \{0,1\}^{I\times J}$
+    $y_{ij}(\bm{w}) = y_{ij}(\bm{w}')$    
+    whenever (a) $w_{ij}=w_{ij}'$, (b) the fraction of treated sellers for buyer $i$ coincides in $\bm{w}, \bm{w}'$ and (c) the fraction of treated buyers for {\seller} $j$ coincides in $\bm{w}, \bm{w}'$. If (a), (b) and (c) hold, it must be the case that $\type_{ij}(\bm{w}) = \type_{ij}(\bm{w}')$, yielding the thesis.
+\end{proof}
+
+\subsection{Useful definitions} \label{app-sec-def}
+Recall the definitions of the average outcomes for each {\buyer} and each {\seller}:
+\begin{equation*} 
+    \oybi(\type) := \frac{1}{J}\sum_{j=1}^J y_{ij}(\type), \quad
+    \oysj(\type) := \frac{1}{I}\sum_{i=1}^I y_{ij}(\type) \quad\text{and}\quad
+    \meanpopulation{\type} := \frac{1}{IJ}\sum_{i=1}^I \sum_{j=1}^J y_{ij}(\type).
+\end{equation*}
+For each type $\type\in \types$, {\buyer} $i$ and {\seller} $j$, define the following deviations:
+\begin{equation*}
+    \dyi(\type)  := \oybi(\type)-\meanpopulation{\type},
+    \quad
+    \dyj(\type)  := \oysj(\type)-\meanpopulation{\type},
+    \quad 
+    \dyij(\type) := y_{ij}(\type)-\oybi(\type)-\oysj(\type)+\meanpopulation{\type}.
+\end{equation*}
+By definition, the sum of these deviations is equal to zero:
+\ifarxiv
+\begin{equation*}
+    \sum_{i=1}^I \dyi(\type)    = 0, \quad
+    \sum_{i=1}^I \dyij(\type)   = 0, \quad
+    \sum_{j=1}^J \dyj(\type)    = 0, \quad
+    \sum_{j=1}^J \dyij(\type)   = 0.
+\end{equation*}
+We decompose $y_{ij}(\type)$  as
+\begin{equation*}                 
+    y_{ij}(\type)=\meanpopulation{\type}+\dyi(\type)+\dyj(\type)+\dyij(\type).
+\end{equation*}
+\else 
+\(
+    \sum_{i=1}^I \dyi(\type)    = 0, 
+    \sum_{i=1}^I \dyij(\type)   = 0, 
+    \sum_{j=1}^J \dyj(\type)    = 0, 
+    \sum_{j=1}^J \dyij(\type)   = 0.
+\)
+We decompose $y_{ij}(\type)$  as
+\(                
+    y_{ij}(\type)=\meanpopulation{\type}+\dyi(\type)+\dyj(\type)+\dyij(\type).
+\)
+\fi 
+Last, for $\type \in \types$ we let $I_\type$ be the number of {\buyers} eligible for type $\type$ and $J_\type$ be the number of {\sellers} eligible for type $\type$. Define $I_C := I - I_{\rt}$ and $J_C := J - J_{\rt}$, then
+    $I_{\ccc} = I_{\rc}$, $J_\ccc = J_{\rc}$,
+    $I_{\icb} = I_{\rt}$, $J_\icb = J_{\rc}$,
+    $I_{\ics} = I_{\rc}$, $J_\ics = J_{\rt}$,
+    $I_{\ctt} = I_{\rt}$, $J_\ctt = J_{\rt}$.

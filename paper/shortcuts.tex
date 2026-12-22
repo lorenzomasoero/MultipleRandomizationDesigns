@@ -1,0 +1,258 @@
+\addauthor{lm}{blue}
+\addauthor{sv}{red}
+\addauthor{done}{green}
+\addauthor{TODO}{red}
+
+\newcommand*{\Scale}[2][4]{\scalebox{#1}{$#2$}}%
+\newcommand*{\Resize}[2]{\resizebox{#1}{!}{$#2$}}%
+
+%%% MOMENTS %%%
+
+\DeclareMathOperator{\mme}{\mathbb{E}}
+\DeclareMathOperator{\mmc}{\mathrm{Cov}}
+\DeclareMathOperator{\mmv}{\mathrm{Var}}
+
+%%% BUYERS and SELLERS commands
+\newcommand{\single}{(1)}
+\newcommand{\buyer}{{buyer}}
+\newcommand{\Buyer}{{Buyer}}
+\newcommand{\buyers}{{{\buyer}s}}
+\newcommand{\seller}{{seller}}
+\newcommand{\Seller}{{Seller}}
+\newcommand{\sellers}{{{\seller}s}}
+\newcommand{\RomanNumeralCaps}[1]
+    {\MakeUppercase{\romannumeral #1}}
+
+% \newcommand{\dydy}[1]{\axisvariationmeanpopulation{#1}{\rn\rt}}
+\newcommand{\dydydy}[1]{\axisvariationmeanpopulation{#1}{\rn\rtimestamp}}
+\newcommand{\dynt}{\axisvariationmeanpopulation{n,\timestampidx}{\rn\rtimestamp}} %{\dot{y}_{ij}}
+\newcommand{\dyn}{\axisvariationmeanpopulation{n}{\rn}} %{\dot{y}^\rb_{i}}
+\newcommand{\dyt}{\axisvariationmeanpopulation{\timestampidx}{\rtimestamp}} %{\dot{y}^\rs_{j}}
+
+\newcommand{\iid}{\mathrm{i.i.d.}}
+
+\newcommand{\eg}{{\textit{e.g.}}}
+\newcommand{\ie}{{\textit{i.e.}}}
+\newcommand{\mmi}{[I]}
+\newcommand{\mmj}{[J]}
+\newcommand{\oww}{\overline{w}}
+\newcommand{\oobww}{\overline{\overline{\bf w}}}
+\newcommand{\mmvs}{\mathbb{V}^{\rs}}
+\newcommand{\mmvb}{\mathbb{V}^{\rb}}
+
+\newcommand{\wt}{{\rm T}}
+\newcommand{\ct}{{\rm T}}
+\newcommand{\rt}{{\rm T}}
+\newcommand{\rtimestamp}{\rm S}
+\newcommand{\be}{\textbf{T}}
+\newcommand{\btt}{\mathbf{T}}
+
+\newcommand{\wc}{{\rm C}}
+\newcommand{\cc}{{\rm C}}
+\newcommand{\rc}{{\rm C}}
+\newcommand{\bn}{\textbf{C}}
+
+\newcommand{\mmwb}{\mathbb{W}^\rb}
+\newcommand{\mrb}{N^\rb}
+\newcommand{\mmws}{\mathbb{W}^\rs}
+\newcommand{\mrs}{N^\rs}
+
+\newcommand{\ccc}{{\textcolor{red}{\rm cc}}}
+\newcommand{\icb}{{\textcolor{green}{\rm ib}}}
+\newcommand{\ics}{{\textcolor{blue}{\rm is}}}
+\newcommand{\ctt}{{\rm tr}}
+
+\newcommand{\redc}{{\textcolor{red}{\rm C}}}
+\newcommand{\orangec}{\textcolor{orange}{\cc}}
+\newcommand{\greenc}{{\textcolor{green}{\rm C}}}
+\newcommand{\bluec}{{\textcolor{blue}{\rm C}}}
+\newcommand{\magc}{\textcolor{magenta}{\cc}}
+\newcommand{\brownc}{{\textcolor{brown}{\rm C}}}
+\newcommand{\blackt}{{\rm T}}
+
+
+
+\newcommand{\Type}{\Gamma}
+\newcommand{\type}{\gamma}
+\newcommand{\types}{\{\ccc,\icb,\ics,\ctt\}}
+\newcommand{\ATE}{\mathrm{ATE}}
+
+\newcommand{\ooy}{\overline{\overline{y}}}
+\newcommand{\ooyy}{\overline{\overline{Y}}}
+\newcommand{\oybi}{\overline{y}^{\rb}_{i}}
+\newcommand{\oysj}{\overline{y}^{\rs}_{j}}
+\newcommand{\oyi}{{y}^{\rb}_{i}}
+\newcommand{\oyj}{{y}^{\rs}_{j}}
+
+\newcommand{\coefvec}{\vec{\bm{{\beta}}}}
+
+\newcommand{\dyij}{\axisvariationmeanpopulation{ij}{\rb\rs}} %{\dot{y}_{ij}}
+\newcommand{\dyiijj}{\axisvariationmeanpopulation{i'j'}{\rb\rs}} %{\dot{y}_{ij}}
+\newcommand{\dyijj}{\axisvariationmeanpopulation{ij'}{\rb\rs}} %{\dot{y}_{ij}}
+\newcommand{\dyiij}{\axisvariationmeanpopulation{i'j}{\rb\rs}} %{\dot{y}_{ij}}
+\newcommand{\dyi}{\axisvariationmeanpopulation{i}{\rb}} %{\dot{y}^\rb_{i}}
+\newcommand{\dyii}{\axisvariationmeanpopulation{i'}{\rb}} %{\dot{y}^\rb_{i}}
+\newcommand{\dyj}{\axisvariationmeanpopulation{j}{\rs}} %{\dot{y}^\rs_{j}}
+\newcommand{\dyjj}{\axisvariationmeanpopulation{j'}{\rs}} %{\dot{y}^\rs_{j}}
+
+\newcommand{\dydy}[2]{\axisvariationmeanpopulation{#1}{#2}} %{\dot{y}^\rs_{j}}
+
+
+
+\newcommand{\taudirect}{\tau_{\rm direct}}
+\newcommand{\betaspillb}{\bm{\vec{\beta}}_{\rm spill}^\rb}
+\newcommand{\betaate}{\bm{\vec{\beta}}_{\ATE}}
+\newcommand{\betadirect}{\bm{\vec{\beta}}_{\rm direct}}
+
+\newcommand{\betaspills}{\bm{\vec{\beta}}_{\rm spill}^\rs}
+\newcommand{\tauspillb}{\tau_{\rm spill}^\rb}
+\newcommand{\tauspills}{\tau_{\rm spill}^\rs}
+
+\newcommand{\hattaudirect}{\widehat{\tau}_{\rm direct}}
+\newcommand{\hattauspillb}{\widehat{\tau}_{\rm spill}^\rb}
+\newcommand{\hattauspills}{\widehat{\tau}_{\rm spill}^\rs}
+\newcommand{\hattau}{\hat{\tau}}
+\newcommand{\hattauvec}{\bm{\hat{\tau}}}
+\newcommand{\bw}{\mathbf{W}}
+\newcommand{\bww}{\mathbf{w}}
+\newcommand{\mmw}{\mathbb{W}}
+
+\newcommand{\mmwp}{\mathbb{W}^{+}}
+\newcommand{\swt}{{B}}
+\newcommand{\swc}{{S}}
+\newcommand{\rs}{{\rm S}}
+\newcommand{\rb}{{\rm B}}
+\newcommand{\agent}{agent}
+\newcommand{\been}{\mathbf{1}}
+\newcommand{\owwi}{\overline{w}^\rb_{i}}
+\newcommand{\owwj}{\overline{w}^\rs_{j}}
+\newcommand{\ooww}{\overline{\overline{w}}}
+\newcommand{\rn}{{\rm N}}
+
+\newcommand{\owi}{\overline{W}^\rb_{i}}
+\newcommand{\owj}{\overline{W}^\rs_{ j}}
+\newcommand{\II}{{\mathcal{I}}} 
+\newcommand{\JJ}{{\mathcal{J}}} 
+
+\newcommand{\NN}{{\mathcal{N}}} 
+\newcommand{\pr}{{\mathrm{pr}}}
+
+\newcommand{\inconsistentbuyerseller}{{\rm ibs}}
+\newcommand{\timestamp}{S}
+\newcommand{\timestampidx}{s}
+
+
+
+\newcommand{\mmr}{\mathbb{R}}
+\newcommand{\obww}{\overline{w}}
+
+\newcommand{\prb}{p^\rb}
+\newcommand{\prs}{p^\rs}
+
+
+\newcommand{\meanpopulation}[1]{{\overline{\overline{y}}}_{#1}}
+\newcommand{\meanpopulationvec}{\overline{\overline{\bm{y}}}}
+\newcommand{\meanestimate}[1]{\widehat{\overline{\overline{Y}}}_{#1}}
+\newcommand{\vecmeanestimate}{\widehat{\overline{\overline{\bm{Y}}}}_{\bm{N}}}
+\newcommand{\meanestimatecr}[1]{\widehat{\overline{\overline{Y}}}_{#1}^{\mathrm{CRD}}}
+\newcommand{\meanestimatenn}[1]{\widehat{\overline{\overline{Y}}}_{#1}^{\mathrm{N}}}
+\newcommand{\meanestimatess}[1]{\widehat{\overline{\overline{Y}}}_{#1}^{\mathrm{\timestamp}}}
+
+\newcommand{\meanonefixedindex}[2]{\overline{\overline{{y}}}_{#1,#2}}
+\newcommand{\meanonefixedindexvec}[2]{\overline{\overline{\bm{y}}}_{#1,#2}}
+
+
+\newcommand{\estimatefixedindex}[2]{\widehat{\overline{\overline{Y}}}_{#1,#2}}
+
+
+\newcommand{\axismeanestimate}[2]{\widehat{\overline{Y}}_{#1}^{#2}}
+\newcommand{\axismeanpopulation}[2]{\overline{y}_{#1}^{#2}}
+
+\newcommand{\axisvariationmeanpopulation}[2]{\delta_{#1}^{#2}}
+\newcommand{\axisvariationmeanestimate}[2]{\widehat{\Delta}_{#1}^{#2}}
+
+\newcommand{\axisvariancepopulation}[2]{\sigma^{#2}_{#1}}
+\newcommand{\axisvarianceestimate}[2]{\widehat{\Sigma}^{#2}_{#1}}
+
+\newcommand{\axisvariancecrosspopulation}[2]{\xi^{#2}_{#1}}
+
+% \newcommand{\axisvariancepopulation}[1]{\Delta_{\type}^{#1}}
+% \newcommand{\axisvarianceestimate}[1]{\hat{\Delta}_{\type}^{#1}}
+
+\newcommand{\axismeanfixedindex}[3]{\overline{y}_{#1,#2}^{#3}}
+\newcommand{\axisvarianceestimatetwo}[1]{\chi_{\type}^{#1}}
+
+\newcommand{\axisbias}[2]{\eta_{#1}^{#2}}
+\newcommand{\axisbiasestimate}[2]{\widehat{\eta}_{#1}^{#2}}
+
+\newcommand{\axisvariancepopulationscaled}[2]{\sigma_{#1}^{#2}}
+\newcommand{\axisvarianceestimatescaled}[2]{\hat{\Sigma}_{#1}^{#2}}
+
+\newcommand{\typevariance}{\hat{\Sigma}}
+
+\newcommand{\irt}{I_{\rm T}}
+\newcommand{\irn}{I_{\rm C}}
+\newcommand{\jrt}{J_{\rm T}}
+\newcommand{\jrn}{J_{\rm C}}
+\newcommand{\ooe}{\overline{\overline{\varepsilon}}}
+\newcommand{\oee}{\overline{\varepsilon}}
+
+\newcommand{\db}{D^{\rm \rb}}
+\newcommand{\ds}{D^{\rm \rs}}
+
+\newcommand{\Opfin}{O_p^{\mathrm{fin}}}
+
+\newcommand{\boldb}{\bm{b}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{manualtheoreminner}{Theorem}
+\newenvironment{manualtheorem}[1]{%
+  \IfBlankTF{#1}
+    {\renewcommand{\themanualtheoreminner}{\unskip}}
+    {\renewcommand\themanualtheoreminner{#1}}%
+  \manualtheoreminner
+}{\endmanualtheoreminner}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{manualassumptioninner}{Assumption: }
+\newenvironment{manualassumption}[1]{%
+  \IfBlankTF{#1}
+    {\renewcommand{\themanualassumptioninner}{\unskip}}
+    {\renewcommand\themanualassumptioninner{#1}}%
+  \manualassumptioninner
+}{\endmanualassumptioninner}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\singlespacing
+
+% DON'T change margins - should be 1 inch all around.
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-1in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{1.7in}%
+\addtolength{\topmargin}{-1in}%
+
+%%% SUHAS COMMANDS
+\DeclareRobustCommand{\t}{\dot{\tau}_i^{\pi}}
+\DeclareRobustCommand{\T}{\dot{\tau}_i^{\Pi}}
+\DeclareRobustCommand{\y}{\dot{{\overline{y}}}^{\rb}_{i, \pi}}
+\DeclareRobustCommand{\J}{\mathcal{J}}
+\DeclareRobustCommand{\set}[1]{\left\{#1 \right\}}
+\DeclareRobustCommand{\Set}[2][]{\left\{#1 \, \middle|\, #2 \right\}}
+\DeclareRobustCommand{\bb}{\mathbb}
+\DeclareRobustCommand{\beef}{\vphantom{\sum}}
+\DeclareRobustCommand{\f}{\frac}
+\DeclareRobustCommand{\d}{\delta}
+\DeclareRobustCommand{\bd}{\underline{\delta}}
+\DeclareRobustCommand{\PP}{\mathfrak{P}}
+\DeclareRobustCommand{\Unif}{\mathrm{Unif}}
+
+
+\DeclareRobustCommand{\revision}[1]{{\textcolor{black}{#1}}}
+

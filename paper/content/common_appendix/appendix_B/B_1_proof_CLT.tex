@@ -1,0 +1,875 @@
+% !TEX root = ../../JRSSBAppendix.tex
+
+\subsection{Step 1: a conditional CLT} \label{sec:proof_clt_conditional}
+We now show that conditional upon the seller assignments $(W_j^S)$, we can derive central limit theorems for the MRD estimators in \Cref{sec:estimation} that mirror those known for estimators in standard, single randomized experiments \citep{li2017general,shi2022berry}. 
+Let $\Pi$ denote a uniform random permutation of the seller indices $[J]$
+\ifarxiv
+, i.e.\ a map $\Pi:[J]\to [J]$ such that $\{\Pi(1), \dots, \Pi(J)\} = [J]$
+\fi. Without loss of generality, we can suppose treatment labels are generated according to $W_{j}^S = \mathbbm{1}\{\Pi^{-1}(j) > J_{0}\}$. We proceed in this section by conditioning on a particular realization $\Pi = \pi$.
+
+
+For a fixed permutation $\pi$, let $\JJ_{0}^{\pi}:=\{\pi(1),\ldots, \pi(J_0)\} \subset [J]$ be the set of sellers with $W_j^{\rs}=0$ and let $\JJ_{1}^{\pi}:=\{\pi(J_0+1),\ldots, \pi(J)\} = [J] \setminus \JJ_{0}^{\pi}$ be the seller indices with $W_j^{\rs}=1$. 
+Conditional upon $\Pi = \pi$, each buyer  $i$ has the following ``realizable'' potential outcomes:
+\begin{itemize}
+    \item $\axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\ccc) = \frac{1}{J_0} \sum_{j=1}^{J_0} Y_{i,\pi(j)}(\ccc)$
+    and
+    $\axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\icb) = \frac{1}{J_0} \sum_{j=1}^{J_0} Y_{i,\pi(j)}(\icb)$, which average the unit-level potential outcomes of interactions $(i,j)$ for sellers with $W_j^{\rs} = 0$;
+    \item $\axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ics) = \frac{1}{J_1} \sum_{j=J_0+1}^{J} Y_{i,\pi(j)}(\ics)$
+    and
+    $\axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ctt) = \frac{1}{J_1} \sum_{j=J_0+1}^{J} Y_{i,\pi(j)}(\ctt)$, which average the unit-level potential outcomes of interactions $(i,j)$ for sellers with $W_j^{\rs} = 1$.
+\end{itemize}
+We can then view our SMRD as a standard randomized experiment with $I$ units, where each buyer $i$ can be thought of as having  potential outcomes corresponding to the above:
+\begin{equation}
+    \overline{\bm{y}}^{\rb}_{i, \pi}(0) = 
+        \begin{pmatrix}
+            \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\ccc) &
+            0 &
+            \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ics) &
+            0
+        \end{pmatrix}^\top, 
+    \;
+    \overline{\bm{y}}^{\rb}_{i, \pi}(1) = 
+        \begin{pmatrix}
+            0 &
+            \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\icb) &
+            0 &
+            \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ctt)       
+        \end{pmatrix}^\top. \label{eq:mean_unit}
+\end{equation}
+Notice that we have two potential outcomes for each buyer (since each buyer can either be assigned $W_i^{\rb} = 0$ or $W_i^{\rb} = 1$), and these potential outcomes are vectors in $\mmr^4$ (there is one potential outcome for each type $\type \in \types$). 
+The population averages of these vectors are defined as:
+\begin{align*}
+    \meanonefixedindexvec{\bullet}{\pi}(0) = 
+        \begin{pmatrix}
+             \frac{1}{I}  \sum_{i=1}^I \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\ccc) &
+            0  &
+            \frac{1}{I} \sum_{i=1}^I \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ics)   &
+            0
+        \end{pmatrix}^\top
+        \eqqcolon 
+        \begin{pmatrix}
+            \meanonefixedindex{\bullet}{\JJ_{0}^{\pi}}(\ccc) &
+            0 &
+            \meanonefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ics)&
+            0
+        \end{pmatrix}^\top\!\! ;
+        \\
+        \label{eq:mean_one_axis} 
+    \meanonefixedindexvec{\bullet}{\pi}(1) = 
+        \begin{pmatrix}
+            0 &
+             \frac{1}{I}\sum_{i=1}^I \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\icb) &
+            0 &
+            \frac{1}{I} \sum_{i=1}^I \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ctt)   
+        \end{pmatrix}^\top
+        \eqqcolon
+        \begin{pmatrix}
+            0 &
+            \meanonefixedindex{\bullet}{\JJ_{0}^{\pi}}(\icb) &
+            0 &
+            \meanonefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ctt)
+        \end{pmatrix}^\top. 
+\end{align*}
+We further define the difference between the outcome at the unit level (\cref{eq:mean_unit}) and the mean across all units (previous display) at the buyer-level treatment $q = 0,1$:
+\begin{equation}
+    \dot{\bm{\overline{y}}}^{\rb}_{i, \pi}(q) = \overline{\bm{y}}^{\rb}_{i, \pi}(q) - \meanonefixedindexvec{\bullet}{\pi}(q) \in \mmr^4.
+\end{equation}
+Following \citet{li2017general} we define the \buyer{}-level vector of treatment effects $\bm{\tau}_i^{\pi}$
+\[
+    \bm{\tau}_i^{\pi} = \left[ \overline{\bm{y}}^{\rb}_{i, \pi}(0)+ \overline{\bm{y}}^{\rb}_{i, \pi}(1) \right] = \begin{pmatrix}
+            \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\ccc) & 
+            \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\icb) &
+            \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ics) &
+            \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ctt)       
+        \end{pmatrix}^\top.
+\]
+In turn, define the $\pi$-conditional population average across all \buyers{}:
+\begin{equation}
+    \bm{\tau}^{\pi} = \frac{1}{I} \sum_{i=1}^{I} \bm{\tau}_i^{\pi} = \meanonefixedindexvec{\bullet}{\pi}(0) + \meanonefixedindexvec{\bullet}{\pi}(1) = \begin{pmatrix} 
+            \meanonefixedindex{\bullet}{\JJ_{0}^{\pi}}(\ccc) &
+            \meanonefixedindex{\bullet}{\JJ_{0}^{\pi}}(\icb) &
+            \meanonefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ics) &
+            \meanonefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ctt)       
+        \end{pmatrix}^\top. \label{eq:tau_population_cond}
+\end{equation}
+We define the centered counterpart of $\bm{\tau}_i^{\pi}$:
+\begin{align}
+    \dot{\bm{\tau}}_i^{\pi} = {\bm{\tau}}_i^{\pi} - {\bm{\tau}}^{\pi}
+    = \begin{psmallmatrix}
+            \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\ccc) - \meanonefixedindex{\bullet}{\JJ_{0}^{\pi}}(\ccc) \\ 
+            \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\icb) - \meanonefixedindex{\bullet}{\JJ_{0}^{\pi}}(\icb)\\
+            \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ics) - \meanonefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ics)\\
+            \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ctt) - \meanonefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ctt) 
+        \end{psmallmatrix}. 
+        \label{eq:dot_tau_centered}
+\end{align}
+Given a (random) assignment of buyers, $W_i^\rb\in\{0,1\}$ for $i=1,\ldots,I$, the natural sample counterpart of $\bm{\tau}^{\pi}$ is $\widehat{\bm{\tau}}^{\pi}$, where we replace each coordinate with the sample mean across units $i$ for which the type was observed, $\estimatefixedindex{\bullet}{\JJ_{\type}^{\pi}}(\type)$:
+\begin{equation}
+    \widehat{\bm{\tau}}^{\pi} = \begin{psmallmatrix}
+        \frac{1}{I_0} \sum_{i:W_i^{\rb}=0}^{I_0} \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\ccc) \\
+        \frac{1}{I_1} \sum_{i:W_i^{\rb}=1}^{I_1} \axismeanfixedindex{i}{\JJ_{0}^{\pi}}{\rb}(\icb) \\
+        \frac{1}{I_0} \sum_{i:W_i^{\rb}=0}^{I_0} \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ics) \\
+        \frac{1}{I_1} \sum_{i:W_i^{\rb}=1}^{I_1} \axismeanfixedindex{i}{\JJ_{1}^{\pi}}{\rb}(\ctt)
+    \end{psmallmatrix} = 
+    \begin{psmallmatrix}
+        \estimatefixedindex{\bullet}{\JJ_{0}^{\pi}}(\ccc) \\
+        \estimatefixedindex{\bullet}{\JJ_{0}^{\pi}}(\icb) \\
+        \estimatefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ics) \\
+        \estimatefixedindex{\bullet}{\JJ_{1}^{\pi}}(\ctt)
+    \end{psmallmatrix}. \label{eq:hat_tau_pi}
+\end{equation}
+\ifarxiv
+The randomness in $\widehat{\bm{\tau}}^{\pi}$ only stems from the assignment of the $I$ buyers via $W_i^{\rb}$. 
+\else
+\fi
+With this characterization in place, we can extend \citet[Theorem 3]{li2017general} to our estimator $\widehat{\bm{\tau}}^{\pi}$. 
+First, define for $q, r \in \{0,1\}$ the finite population cross-covariance
+\begin{align*}
+    S^{\pi}_{q,r} &:= \frac{1}{I-1} \sum_{i=1}^I \left\{ \overline{\bm{y}}^{\rb}_{i, \pi}(q) - \meanonefixedindexvec{\bullet}{\pi}(q) \right\} \left\{ \overline{\bm{y}}^{\rb}_{i, \pi}(r) - \meanonefixedindexvec{\bullet}{\pi}(r) \right\}^\top 
+    = \frac{1}{I-1} \sum_{i=1}^I \dot{\overline{\bm{y}}}_{i,\pi}^{\rb}(q) \dot{\overline{\bm{y}}}_{i,\pi}^{\rb}(r)^\top,
+\end{align*}
+and the finite population covariance of the individual effects
+\begin{align}
+    S_{\bm{\tau}^{\pi}}^2 := \frac{1}{I-1} \sum_{i=1}^I \left\{ \bm{\tau}_i^{\pi} - \bm{\tau}^{\pi} \right\} \left\{ \bm{\tau}_i^{\pi} - \bm{\tau}^{\pi} \right\}^\top. \label{eq:covariance_conditional}
+\end{align}
+
+\begin{theorem}[Theorem 3 in  \citet{li2017general}] \label{thm:li3} 
+    Consider an SMRD under the local interference assumption. Conditionally on the sellers' assignments via $\pi : [J] \to [J]$, the experiment is equivalent to a single-randomized experiment with $I$ units and $Q=2$ treatments indexed by $W_i^{\rb} \in \{0,1\}$ and potential outcomes $\overline{\bm{y}}^{\rb}_{i, \pi}(W_i^{\rb}) \in \mmr^4$.
+    The estimator $\widehat{\bm{\tau}}^{\pi}$ is unbiased for $ {\bm{\tau}}^{\pi}$: 
+    \[
+        \mme\left[\widehat{\bm{\tau}}^{\pi}\right] = {\bm{\tau}}^{\pi}.
+    \]
+    The covariance of $\widehat{\bm{\tau}}^{\pi}$ is given by
+    \begin{equation*}
+       V^\pi:= \mmc\left\{  \widehat{\bm{\tau}}^{\pi} \right\} = \sum_{q=1}^Q \frac{1}{I_q} S_{q,q}^{\pi} - \frac{1}{I} S_{\bm{\tau}^{\pi}}^{2} ,
+    \end{equation*}
+    where
+    {
+    \[
+        \frac{S_{0,0}^{\pi}}{I_0} + \frac{S_{1,1}^{\pi}}{I_1} = \sum_{i=1}^I 
+        \begin{psmallmatrix}
+                \frac{ \left( \t(\ccc) \right)^2}{(I-1) I_0}  
+              & 0 
+              &   \frac{ \left( \t(\ccc) \t(\ics)  \right)}{(I-1) I_0}
+              & 
+              0 
+              \\
+              0 & 
+              \frac{ \left( \t(\icb) \right)^2}{(I-1) I_1} 
+              & 0 
+              & \frac{\left( \t(\icb) \t(\ctt)  \right)}{(I-1) I_1} \\
+              \frac{ \left( \t(\ccc) \t(\ics)  \right)}{(I-1) I_0} 
+              & 0 
+              & \frac{ \left( \t(\ics) \right)^2}{(I-1) I_0}  
+              & 
+              0 
+              \\
+              0 & 
+            \frac{ \left( \t(\icb) \t(\ctt)  \right)}{(I-1) I_1} 
+              & 0 
+              & 
+            \frac{ \left( \t(\ctt) \right)^2}{(I-1) I_1}
+        \end{psmallmatrix},
+    \]
+    and
+\[
+    \frac{S_{\bm{\tau}^{\pi}}^2}{I} = \sum_{i=1}^I
+    \begin{psmallmatrix}
+            \frac{ \left( \t(\ccc) \right)^2}{(I-1) I}  
+          & \frac{\left( \t(\ccc) \t(\icb)  \right)}{(I-1) I}
+          &   \frac{ \left( \t(\ccc) \t(\ics)  \right)}{(I-1) I}
+          & 
+          \frac{\left( \t(\ccc) \t(\ctt)  \right)}{(I-1) I} 
+          \\
+          \frac{ \left( \t(\ccc) \t(\icb)  \right)}{(I-1) I} & 
+          \frac{ \left( \t(\icb) \right)^2}{(I-1) I} 
+          & \frac{\left( \t(\icb) \t(\ics)  \right)}{(I-1) I} 
+          & \frac{\left( \t(\icb) \t(\ctt)  \right)}{(I-1) I} \\
+          \frac{ \left( \t(\ccc) \t(\ics)  \right)}{(I-1) I} 
+          & \frac{ \left( \t(\icb) \t(\ics)  \right)}{(I-1) I} 
+          &   \frac{ \left( \t(\ics) \right)^2}{(I-1) I}  
+          & 
+          \frac{\left( \t(\ics) \t(\ctt)  \right)}{(I-1) I} 
+          \\
+          \frac{ \left( \t(\ccc) \t(\ctt)  \right)}{(I-1) I} & 
+        \frac{ \left( \t(\icb) \t(\ctt)  \right)}{(I-1) I} 
+          & \frac{ \left( \t(\ics) \t(\ctt)  \right)}{(I-1) I} 
+          & 
+        \frac{ \left( \t(\ctt) \right)^2}{(I-1) I}
+    \end{psmallmatrix}.
+\]}
+Hence,
+\begin{equation}
+{
+    \mmc\left\{  \widehat{\bm{\tau}}^{\pi} \right\} = 
+    \sum_{i=1}^I
+    \begin{psmallmatrix}
+            \frac{ \frac{I_1}{I_0} \left( \t(\ccc) \right)^2}{(I-1) I}  
+          & - \frac{\left( \t(\ccc) \t(\icb)  \right)}{(I-1) I}
+          &   \frac{ \frac{I_1}{I_0} \left( \t(\ccc) \t(\ics)  \right)}{(I-1) I}
+          & 
+          - \frac{\left( \t(\ccc) \t(\ctt)  \right)}{(I-1) I} 
+          \\
+          - \frac{ \left( \t(\ccc) \t(\icb)  \right)}{(I-1) I} & 
+          \frac{ \frac{I_0}{I_1} \left( \t(\icb) \right)^2}{(I-1) I} 
+          & - \frac{\left( \t(\icb) \t(\ics)  \right)}{(I-1) I} 
+          &  \frac{ \frac{I_0}{I_1} \left( \t(\icb) \t(\ctt)  \right)}{(I-1) I} \\
+          \frac{\frac{I_1}{I_0} \left( \t(\ccc) \t(\ics)  \right)}{(I-1) I} 
+          & - \frac{ \left( \t(\icb) \t(\ics)  \right)}{(I-1) I} 
+          &   \frac{ \frac{I_1}{I_0}\left( \t(\ics) \right)^2}{(I-1) I}  
+          & 
+          - \frac{\left( \t(\ics) \t(\ctt)  \right)}{(I-1) I} 
+          \\
+          - \frac{ \left( \t(\ccc) \t(\ctt)  \right)}{(I-1) I} & 
+        \frac{\frac{I_0}{I_1} \left( \t(\icb) \t(\ctt)  \right)}{(I-1) I} 
+          & - \frac{ \left( \t(\ics) \t(\ctt)  \right)}{(I-1) I} 
+          & 
+        \frac{\frac{I_0}{I_1} \left( \t(\ctt) \right)^2}{(I-1) I}
+    \end{psmallmatrix}.} \label{eq:cov-pi-exact}
+\end{equation}
+\begin{proof}
+    The proof is given in Theorem 3 in  \citet{li2017general}.
+\end{proof}
+\end{theorem}
+
+
+
+Theorem 4 in \citet{li2017general} provides a  CLT which relies on the existence of an asymptotic limit for $V^\pi$.
+Since $V^\pi$ is random in our context and depends upon the finite population, we instead use a Berry--Esseen bound of \citet{shi2022berry}. We state it for a completely randomized experiment with two arms, vector potential outcomes and a scalar linear statistic, which is the only case we need. It is Theorem S4(i) of \citet{shi2022berry} for a one-dimensional statistic, so it requires only that the variance of that statistic be positive, and no inverse or pseudoinverse of a covariance matrix appears.
+
+\begin{theorem}[Theorem S4(i) in \citet{shi2022berry}] \label{shiS4}
+Consider a completely randomized experiment in which $N_1$ of $N$ units are assigned to arm $1$ and the remaining $N_0$ to arm $0$, with potential outcomes $\bm{z}_i(q) \in \mmr^4$, $q \in \{0,1\}$. Let $\widehat{\bm{z}}(q)$ be the average of $\bm{z}_i(q)$ over the units assigned to arm $q$, let $\bar{\bm{z}}(q) := N^{-1}\sum_{i=1}^N \bm{z}_i(q)$ and $\breve{\bm{z}}_i(q) := \bm{z}_i(q) - \bar{\bm{z}}(q)$. For $\coefvec \in \mmr^4$, let $\hat\gamma := \coefvec^\top\{\widehat{\bm{z}}(0) + \widehat{\bm{z}}(1)\}$ and suppose that $v := \mmv(\hat\gamma) > 0$. Then $\mme(\hat\gamma) = \coefvec^\top\{\bar{\bm{z}}(0) + \bar{\bm{z}}(1)\}$ and, for a universal constant $C$,
+\begin{equation}
+    \sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\frac{\hat\gamma - \mme(\hat\gamma)}{\sqrt{v}} \le t  \right\} - \Phi(t)\right| \le \frac{C}{\sqrt{v}}\max_{i \in [N]} \max_{q \in \{0,1\}} \frac{|\coefvec^\top \breve{\bm{z}}_i(q)|}{N_q}. \label{eq:shi-ding-beb}
+\end{equation}
+\begin{proof}
+    This is Theorem S4(i) of \citet{shi2022berry} with $H = 1$ contrast, coefficient matrices $F_q = \coefvec$ and $b = 1$ in their notation.
+\end{proof}
+\end{theorem}
+\ifarxiv
+Conditionally on $\Pi = \pi$, the buyer randomization is such an experiment (\cref{thm:li3}). Using \cref{eq:assumption_b}(b) of bounded potential outcomes, we state \cref{shiS4} in a form in which the bound does not depend on $\dot{\bm{\overline{y}}}^{\rb}_{i, \pi}$. 
+We use the notation introduced in \cref{thm:spillover_unbiasedness}, so that 	$\hat{\tau}^{\pi}(\coefvec) = \sum_{\type \in \types} \hat{\tau}^{\pi}_\type \beta_\type$.
+\else
+\fi
+\begin{lemma} \label{lem:clt-bounded2}
+Under the setting of \Cref{thm:li3}, assume bounded potential outcomes as per \cref{eq:assumption_b}(b) and $\mmv\{\hat{\tau}^{\pi}(\coefvec)\} > 0$. Then
+\begin{equation}
+		\sup_{t \in \mathbb{R}} 
+		\left|\mathbb{P}\left\{\frac{\widehat{{\tau}}^{\pi}(\coefvec) -  {\tau}^{\pi}(\coefvec)}{\sqrt{\mmv\{\hat{\tau}^{\pi}(\coefvec)\}}} \le t  \right\} - \Phi(t)\right| 
+		\le 
+		C \frac{C_2}{\min\{I_0, I_1\}} 
+	\frac{\|\coefvec\|_2}{\sqrt{\mmv\{\hat{\tau}^{\pi}(\coefvec)\}}}. \label{eq:shi-ding-beb3}
+\end{equation}
+\begin{proof}
+Apply \cref{shiS4} with $N = I$, $N_q = I_q$ and $\bm{z}_i(q) = \overline{\bm{y}}^{\rb}_{i, \pi}(q)$, so that $\hat\gamma = \hat{\tau}^{\pi}(\coefvec)$, $\mme(\hat\gamma) = \tau^\pi(\coefvec)$ by \cref{thm:li3}, and $\breve{\bm{z}}_i(q) = \dot{\bm{\overline{y}}}^{\rb}_{i, \pi}(q)$. 
+By the Cauchy--Schwarz inequality, $|\coefvec^\top \dot{\bm{\overline{y}}}^{\rb}_{i, \pi}(q)| \le \|\coefvec\|_2 \|\dot{\bm{\overline{y}}}^{\rb}_{i, \pi}(q)\|_2$. 
+By \cref{eq:assumption_b} (b), each entry of $\dot{\bm{\overline{y}}}^{\rb}_{i, \pi}(q)$ has absolute value at most $2C_2$, and exactly two of its entries are non-zero (cf.\ \Cref{eq:mean_unit}), so $\| \dot{\bm{\overline{y}}}^{\rb}_{i, \pi}(q)\|_2 \le \sqrt{8} C_2$. 
+Since $I_q \ge \min\{I_0, I_1\}$, \cref{eq:shi-ding-beb} gives \cref{eq:shi-ding-beb3}.
+\end{proof}
+\end{lemma}
+\ifarxiv
+This concludes the first section.
+\else
+\fi
+
+\subsection{Analysis of conditional mean and covariance} \label{sec:concentration}
+
+As before, let $\Pi: [J] \to [J]$ denote a permutation chosen uniformly at random. In this section we characterize the distribution of the $\Pi$-conditional mean vector $\bm{\tau}^\Pi$, and the $\Pi$-conditional covariance matrix $V^\Pi:=\mmc(\hat{\bm{\tau}}^\Pi)$ introduced in \Cref{sec:proof_clt_conditional}. This allows us to transfer the results of \Cref{sec:proof_clt_conditional}
+---which depend on the particular seller assignment $\pi$---to the general case of random seller assignment $\Pi$.
+
+We start by recalling a concentration inequality for sums over a random subset in \Cref{sec:perm-concentration}. 
+We characterize the mean $\mme_{\Pi}\left[\bm{\tau}^{\Pi}\right]$ in \Cref{sec:exp_mean} and show that $\bm{\tau}^{\Pi}$ is approximately normal in \Cref{sec:conditional-mean-clt}.
+We then show that $V^\Pi$ concentrates around $\mme_\Pi[V^\Pi]$ in \Cref{sec:conc_cov}. Finally, in \Cref{sec:simplifying-conditional-clt}, we use this concentration to express the conditional CLT (\cref{lem:clt-bounded2}) in a more convenient form. 
+
+\subsubsection{Useful results on concentration for random permutations}\label{sec:perm-concentration}
+
+We use the following consequence of Hoeffding's inequality for sampling without replacement. 
+
+\begin{lemma}\label{lemma:talagrand-sum}
+For some $M >0$, let $\boldb=[b_1, \ldots, b_J]^\top \in [-M, M]^J$ be a vector of scalars, and let $\JJ_\type$ be one of the sets $\{\Pi(1), \Pi(2), \ldots, \Pi(J_0)\}$ (if $\type \in \{\ccc, \icb\}$) or $\{\Pi(J_0+1), \Pi(J_0+2), \ldots, \Pi(J)\}$ (if $\type \in \{\ics, \ctt\}$), so that $|\JJ_\type| = J_\type$.
+Put
+\(X_{\boldb}(\Pi) ~=~ \sum_{j\in\JJ_\type} b_{j},\) for $\Pi \sim \Unif(\PP^J)$, where $\PP^J$ is the set of permutations of $[J]$. 
+Then we have the bound 
+\begin{align}
+    \mathbb{P}\left\{|X_{\boldb}(\Pi) - \mathbb{E} \left[X_{\boldb}(\Pi)\right] | >  (8M\sqrt{J_\type})t \right\} & \le 2e^{-t^2/8}. \label{eq:subG-perm-tail-bound} 
+\end{align}
+\end{lemma}
+
+\begin{proof} 
+The set $\JJ_\type$ is a simple random sample of $J_\type$ of the indices in $[J]$, so $X_{\boldb}(\Pi)$ is the sum of a sample of size $J_\type$ drawn without replacement from $b_1, \ldots, b_J \in [-M, M]$. 
+Hoeffding's inequality holds for such samples \citep[Section 6]{hoeffding1963probability}, so $\mathbb{P}\{|X_{\boldb}(\Pi) - \mme[X_{\boldb}(\Pi)]| > s\} \le 2\exp\{-s^2/(2J_\type M^2)\}$ for $s > 0$. Taking $s = 8M\sqrt{J_\type}\,t$ gives the bound $2e^{-32t^2} \le 2e^{-t^2/8}$.
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Finally, we state a technical lemma which will help us apply \cref{lemma:talagrand-sum} to expressions which depend on potential outcomes $y_{ij}(\type)$ for multiple types $\type$.
+
+\begin{lemma}\label{lem:helpful-rewrite}
+    Under \cref{eq:assumption_a}(a), for any $\type \in \types$ and any $b_1(\type), \dots, b_J(\type) \in [-M, M]$, there exists a collection of numbers $\tilde{b}_1(\type), \ldots, \tilde{b}_{J}(\type)$, which do not depend on $\Pi$, with absolute value at most $2C_1M$, such that for any $\Pi \in \PP^J$,
+    \ifarxiv
+    \[
+        \frac{1}{J_\type} \sum_{j\in \J_\type^\Pi} b_j(\type) = \frac{1}{J_{0}}\sum_{j=1}^{J_0} \tilde b_{\Pi(j)}(\type).
+    \]
+    \else
+    \(
+        \frac{1}{J_\type} \sum_{j\in \J_\type^\Pi} b_j(\type) = \frac{1}{J_{0}}\sum_{j=1}^{J_0} \tilde b_{\Pi(j)}(\type).
+    \)
+    \fi    
+    Note, the left-hand side is a sum over $J_\type$ terms. The right-hand side is a sum over $J_0$ terms, irrespective of  $\type$.
+\end{lemma}
+\begin{proof}
+We proceed by cases, first considering $\type \in \{\ccc, \icb\}$ and then $\type \in \{\ics, \ctt\}$.
+Let $\Pi \in \PP^J$ be arbitrary. 
+Recall that by construction, we have $\J_\type^\Pi = \{\Pi(1), \dots, \Pi(J_0)\}$ if $\type \in \{\ccc,\icb\}$ and $\J_\type^\Pi ~=~ \{\Pi(J_0+1), \dots, \Pi(J)\}$ if $\type \in \{\ics,\ctt\}$.
+Then, if $\type \in \{\ccc,\icb\}$:
+\[
+    \frac{1}{J_\type} \sum_{j\in \J_\type^\Pi} b_j(\type) 
+    = \frac{1}{J_0}\sum_{j=1}^{J_0} b_{\Pi(j)}(\type).
+\] 
+The claim then directly holds by taking $\tilde b_k(\type) = b_k(\type)$ for all $k \in [J]$. 
+
+On the other hand, if $\type \in \{\ics,\ctt\}$, letting $\bar{b}(\type):=\sum_{j=1}^J b_j(\type) / J$, we have 
+\begin{align*}
+    \frac{1}{J_{\type}}\sum_{j\in \J_\type^\Pi} b_j (\type)
+    &= \frac{1}{J_1} \sum_{j=J_0 + 1}^{J} b_{\Pi(j)}(\type) 
+    = \frac{1}{J_1} \sum_{j=1}^{J} b_{\Pi(j)}(\type) \left[ 1 - \mathbbm{1}(j \le J_0)\right] 
+    = \frac{J}{J_1}\bar{b}(\type) - \frac{1}{J_1} \sum_{j=1}^{J_0} b_{\Pi(j)}(\type) \\
+    &= \frac{1}{J_0} \sum_{j=1}^{J_0} \left( \frac{J}{J_1} \bar{b}(\type) - \frac{J_0}{J_1} b_{\Pi(j)} (\type)\right).
+\end{align*}
+We then take $\tilde b_k(\type) = (J/J_1) \bar{b}(\type) - (J_0/J_1) b_k(\type)$ for $k \in [J]$; in either case,  $|\tilde b_j(\type)| \le 2C_1M$.
+\end{proof}
+\subsubsection{Computing the expectation of the mean} \label{sec:exp_mean}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Recall the definition of $\bm{\tau}^{\pi}$,   
+given in \Cref{eq:tau_population_cond}.
+In what follows, with a slight abuse of notation, we let ${\tau}^\pi(\type)$ be the entry of  $\bm{\tau}^\pi$ referring to type $\type \in \types$. We let ${\tau}^\Pi(\type)$ represent the same quantity, now indexed by a random $\Pi\sim\Unif(\PP^{J})$. 
+
+We note that the expectation of ${\tau}^\Pi(\type)$ coincides with the population mean $\meanpopulation{\type}$:
+\begin{align*}
+    \mme_\Pi\left[{\tau}^\Pi(\type)\right]&=\mme_\Pi \left[\frac{1}{I} \sum_{i=1}^I \frac{1}{J_{\type}} \sum_{j=1}^{J_{\type}}  y_{i,\Pi(j)}(\type)\right] 
+    =  \frac{1}{I J_\type} \sum_{i=1}^I  \mme_\Pi \left[ \sum_{j=1}^{J_{\type}} y_{i,\Pi(j)}(\type)\right] 
+    \\ &
+     = \frac{1}{I J_\type} \sum_{i=1}^I \frac{\binom{J-1}{J_{\type}-1}}{\binom{J}{J_\type}} \sum_{j=1}^J y_{ij}(\type) 
+     = \frac{1}{I J_\type} \sum_{i=1}^I \frac{J_{\type}}{J} \sum_{j=1}^J y_{ij}(\type) 
+     = \meanpopulation{\type}.
+    \end{align*}
+By linearity of the expectation operator, for any $\coefvec$ it also holds that
+\begin{equation}
+    \mme_\Pi\left[\tau^\Pi(\coefvec)\right] = \tau(\coefvec). \label{eq:expect_conditional}
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsubsection{A CLT for the conditional mean}\label{sec:conditional-mean-clt}
+
+Finally, we note an unconditional normal approximation for $\bm{\tau}^\Pi = \mathbb{E}[\bm{\tau} \mid \Pi]$ which mirrors \Cref{lem:clt-bounded2} above. 
+\revision{
+It follows from the observation that $\bm{\tau}^\Pi$ is the standard mean estimator corresponding to a completely randomized experiment in which $J_1$ out of $J$ units are treated, with the following vector-valued potential outcomes: 
+\begin{align*}
+    \overline{\bm{y}}^{\rs}_{j}(0) &= 
+        \begin{pmatrix}
+              \axismeanpopulation{j}{\rs}(\ccc) &
+            \axismeanpopulation{j}{\rs}(\icb)  &
+            0   &
+            0
+        \end{pmatrix}^\top;
+        \quad 
+        \overline{\bm{y}}^{\rs}_{j}(1) =
+         \begin{pmatrix}
+            0 &
+            0 &
+            \axismeanpopulation{j}{\rs}(\ics) &
+           \axismeanpopulation{j}{\rs}(\ctt)   
+        \end{pmatrix}^\top,
+\end{align*}
+since the pairs of types $\ccc$ and $\icb$ are those with a control \seller{}, and the pairs of types $\ics$ and $\ctt$ those with a treated \seller{}.}
+
+\begin{lemma}\label{lem:clt-conditional-mean}
+Assuming bounded potential outcomes as per \cref{eq:assumption_b}(b) and $\mmv\{{\tau}^{\Pi}(\coefvec)\} > 0$:
+\begin{equation}
+		\sup_{t \in \mathbb{R}} 
+		\left|\mathbb{P}\left\{\frac{{{\tau}}^{\Pi}(\coefvec) -  {\tau}(\coefvec)}{\sqrt{\mmv\{{\tau}^{\Pi}(\coefvec)\}}} \le t  \right\} - \Phi(t)\right| 
+		\le 
+		\frac{C C_2}{\min\{J_0, J_1\}} 
+	\frac{\|\coefvec\|_2}{\sqrt{\mmv\{{\tau}^{\Pi}(\coefvec)\}} }. 
+    % \label{eq:shi-ding-beb3}
+\end{equation}
+\begin{proof} Apply \cref{shiS4} to the \seller{} randomization, with $N = J$, $N_q = J_q$ and $\bm{z}_j(q) = \overline{\bm{y}}^{\rs}_{j}(q)$, so that $\hat\gamma = \tau^\Pi(\coefvec)$ and $\mme(\hat\gamma) = \tau(\coefvec)$ by \cref{eq:expect_conditional}. Each $\breve{\bm{z}}_j(q)$ has two non-zero entries, each bounded by $2C_2$ in absolute value, and the bound follows as in the proof of \Cref{lem:clt-bounded2}.
+\end{proof}
+\end{lemma}
+
+In general, the fluctuations of the conditional mean $\tau^\Pi(\coefvec)$ may not be negligible; this may occur, e.g.,  if the number of sellers is small. \Cref{lem:clt-conditional-mean} shows that $\tau^\Pi(\coefvec)$ is itself approximately Gaussian, so that we can derive the CLT for $\hattau(\coefvec)$ despite this possibility. Our use of \cref{lem:clt-conditional-mean} in this capacity was initially suggested by  \citet{sudijono2025private}.
+
+
+
+\subsubsection{Concentration of the covariance} \label{sec:conc_cov}
+
+Recall the definition of the covariance matrix $S_{\bm{\tau}^{\pi}}^2$ given in \Cref{eq:covariance_conditional}:
+\[
+    S_{\bm{\tau}^{\pi}}^2 := \frac{1}{I-1} \sum_{i=1}^I \left\{ \bm{\tau}_i^{\pi} - \bm{\tau}^{\pi} \right\} \left\{ \bm{\tau}_i^{\pi} - \bm{\tau}^{\pi} \right\}^\top,
+\]
+and let $S_{\pi}(\type, \type'):=S_{\bm{\tau}^{\pi}}^2(\type, \type')$ be its entry associated with types $\type,\type'$, where we drop the dependence on $\hat{\bm{\tau}}$ for the ease of notation.
+Moreover, we have by \cref{eq:cov-pi-exact},
+\begin{equation}
+    \mmv\{\hattau(\coefvec)|\Pi=\pi\} = \mmv\{\hattau^\pi(\coefvec)\} = \sum_{\type, \type' \in \types}  \beta_\type \beta_{\type'}  \frac{A(\type,\type')}{I(I-1)} \sum_{i=1}^I\t(\type)\t(\type'),\label{eq:linear-estimator-conditional-variance}
+\end{equation}
+with $\t(\type)$ defined as an entry in the vector $\dot{\bm{\tau}}_i^{\pi}$ of \cref{eq:dot_tau_centered}, and
+\begin{equation}
+    A = 
+    \begin{psmallmatrix}
+        A(\ccc,\ccc) & A(\ccc,\icb) & A(\ccc,\ics) & A(\ccc,\ctt) \\
+        A(\icb,\ccc) & A(\icb,\icb) & A(\icb,\ics) & A(\icb,\ctt) \\
+        A(\ics,\ccc) & A(\ics,\icb) & A(\ics,\ics) & A(\ics,\ctt) \\
+        A(\ctt,\ccc) & A(\ctt,\icb) & A(\ctt,\ics) & A(\ctt,\ctt)
+    \end{psmallmatrix}
+    =
+    \{A(\type,\type')\}_{\type,\type' \in \types} \in \mathbb{R}^{4 \times 4} \label{eq:matrix_A}
+\end{equation}
+a matrix with entries $A(\type,\type')$ indexed by types $\type, \type'$, similar to $S_{\bm{\tau}^{\pi}}^2$. Explicitly, they are
+\[
+   \t(\type) = \frac{1}{J_{\type}}\sum_{j\in \J_\type^\pi} [y_{ij}(\type)-\meanonefixedindex{\bullet}{\pi}(\type)] 
+   \qquad\text{and}\qquad
+    A = \begin{psmallmatrix}
+    I_1/I_0 & -1 & I_1/I_0 & -1 \\
+     -1 & I_0/I_1 & -1 & I_0/I_1  \\
+     I_1/I_0 & -1 & I_1/I_0 & -1 \\
+     -1 & I_0/I_1 & -1 & I_0/I_1 
+\end{psmallmatrix}.
+\]
+Our arguments will also make use of certain facts about Orlicz norms, which are collected in the following definition. We refer to \citet[Chapter 2]{vershynin2018high} for proofs.
+\begin{definition}\label{defn:orlicz}
+For a real random variable $X$, and $p \ge 1$, we define  $\|X\|_{\psi_p}$ as the smallest $t > 0$ such that $\mme[\exp\{(X/t)^p\}] \le 2$, provided that such a $t$ exists (otherwise, it is $\infty$). 
+For $X$, $Y$ real, Borel random variables:
+\ifarxiv
+\begin{enumerate}[label=(\roman*)]
+    \item $\|aX + bY\|_{\psi_k} \le a\|X\|_{\psi_k} + b\|Y\|_{\psi_k}$ for $k=1,2$;
+    \item $\|X - \mme[X]\|_{\psi_k} \le 2\|X\|_{\psi_k}$;
+    \item if $\mathbb{P}(|X|>t) \le 2e^{-t^2/s_0^2}$ then $\|X\|_{\psi_2} \le Cs_0$;
+    \item if $\|X\|_{\psi_2} \le s_1$ then  $\mathbb{P}(|X|>t) \le 2e^{-t^2/Cs_1^2}$, so $\bb{P}\{|X| \le s_1 \sqrt{C\log(2/\eta)}\} \ge 1-\eta$;
+    \item if $\|X\|_{\psi_1} \le s_2$ then  $\mathbb{P}(|X|>t) \le 2e^{-t/Cs_2}$, so $\mathbb{P}\{|X| \le C s_2 \log(2/\eta)\} \ge 1-\eta$;
+    \item $\|X^2\|_{\psi_1} \le \|X\|_{\psi_2}^2$.
+\end{enumerate}
+\else
+\begin{inumerate}
+    \item $\|aX + bY\|_{\psi_k} \le a\|X\|_{\psi_k} + b\|Y\|_{\psi_k}$ for $k=1,2$;
+    \item $\|X - \mme[X]\|_{\psi_k} \le 2\|X\|_{\psi_k}$;
+    \item if $\mathbb{P}(|X|>t) \le 2e^{-t^2/s_0^2}$ then $\|X\|_{\psi_2} \le Cs_0$
+    \item if $\|X\|_{\psi_2} \le s_1$ then  $\mathbb{P}(|X|>t) \le 2e^{-t^2/Cs_1^2}$, so $\bb{P}\{|X| \le s_1 \sqrt{C\log(2/\eta)}\} \ge 1-\eta$;
+    \item if $\|X\|_{\psi_1} \le s_2$ then  $\mathbb{P}(|X|>t) \le 2e^{-t/Cs_2}$, so $\mathbb{P}\{|X| \le C s_2 \log(2/\eta)\} \ge 1-\eta$,
+    \item $\|X^2\|_{\psi_1} \le \|X\|_{\psi_2}^2$.
+\end{inumerate}
+\fi
+\end{definition}
+\begin{lemma}\label{lemma-concentration-cov} Under \cref{ass:regularity}, for a sufficiently large universal constant $C$, we have with probability at least $1-\eta$
+    \begin{align*}
+    \bigg|\mmv\{\hattau(\coefvec)|\Pi\} - \mme \left[ \mmv\{\hattau(\coefvec)|\Pi\} \right] \bigg| &\le \frac{CC_1^4C_2^2\|\coefvec\|_2^2}{J(I-1)}\log(4/\eta) \\
+    & \qquad + \frac{CC_1^2C_2\|\coefvec\|_2}{\sqrt{J(I-1)}} 
+    \sqrt{\mme[\mmv\{\hattau(\coefvec)|\Pi\}]\log(4/\eta)}. \\
+\end{align*}
+\end{lemma}
+\begin{proof}
+Throughout the proof, let $C$ be a sufficiently large universal constant.
+Since $\meanonefixedindex{\bullet}{\Pi}(\type) = J_\type^{-1}\sum_{j\in \J_\type^\Pi} \bar y_{\bullet j}(\type)$, with $\bar y_{\bullet j}(\type) \coloneqq I^{-1}\sum_{i'=1}^I y_{i',j}(\type)$ a column mean that does not depend on $\Pi$, we have
+\[
+    \T(\type) = \frac{1}{J_{\type}}\sum_{j\in \J_\type^\Pi} [y_{ij}(\type)-\meanonefixedindex{\bullet}{\Pi}(\type)] = \frac{1}{J_{\type}}\sum_{j\in \J_\type^\Pi} [y_{ij}(\type)-\bar y_{\bullet j}(\type)].
+\]
+This is an average of the fixed numbers $y_{ij}(\type)-\bar y_{\bullet j}(\type)$, each bounded by $2C_2$ by \cref{eq:assumption_b} (b).
+Applying \Cref{lem:helpful-rewrite} to these numbers gives
+\[
+    \T(\type) = \frac{1}{J_{0}}\sum_{j=1}^{J_0} \tilde b_{i,\Pi(j)}(\type), \qquad |\tilde{b}_{i,j}(\type)| \le 4C_1C_2.
+\] 
+By using \cref{eq:linear-estimator-conditional-variance}, which allows us to express $\mmv\{\hattau(\coefvec)|\Pi=\pi\}$ as a sum over $\T(\type)$, the decomposition above leads us to
+\[
+   \mmv\{\hattau^\Pi(\coefvec)\} = \sum_{\type, \type' \in \types}  \beta_\type \beta_{\type' } \frac{A(\type,\type')}{I(I-1)} \sum_{i=1}^I\left(\frac{1}{J_{0}}\sum_{j=1}^{J_0} \tilde{b}_{i,\Pi(j)}(\type)\right)\left(\frac{1}{J_{0}}\sum_{j=1}^{J_0} \tilde{b}_{i,\Pi(j)}(\type') \right).
+\]
+To re-write this as a sum of squares, note that $A = \bm{w}\bm{w}^\top$ has rank one, with
+\[
+    \bm{w} := \left(\sqrt{I_1/I_0},\, -\sqrt{I_0/I_1},\, \sqrt{I_1/I_0},\, -\sqrt{I_0/I_1}\right)^\top,
+\]
+that is, $A(\type,\type') = w_\type w_{\type'}$; moreover $|w_\type| \le \sqrt{C_1}$, because $I_1/I_0 \le I/I_0 \le C_1$ and $I_0/I_1 \le C_1$ by \cref{eq:assumption_a}. 
+Hence, defining $b_{i,j} \coloneqq \sum_{\type} \beta_\type w_\type \tilde{b}_{i,j}(\type)$ and $X_{i} \coloneqq  J_0^{-1}\sum_{j=1}^{J_0} b_{i,\Pi(j)}$,
+\[
+    \mmv\{\hattau^\Pi(\coefvec)\} = \frac{1}{I(I-1)} \sum_{i=1}^I X_{i}^2.
+\]
+By H\"older's inequality and $\|\coefvec\|_1 \le 2\|\coefvec\|_2$, $|b_{i,j}| \le \|\coefvec\|_1\sqrt{C_1}\,4C_1C_2 \le 8C_1^{3/2}C_2\|\coefvec\|_2$, so $|X_i| \le 8C_1^{3/2}C_2\|\coefvec\|_2$ and
+\begin{equation}\label{eq:trivial-conditional-var-estimate}
+    \mmv\{\hattau(\coefvec)|\Pi\} \le \frac{64\|\coefvec\|_2^2C_1^{3}C_2^2}{I-1};
+\end{equation}
+clearly, the right-hand side of \cref{eq:trivial-conditional-var-estimate} also bounds $\mathbb{E}[\mmv\{\hattau(\coefvec)|\Pi\}]$.
+
+Applying \Cref{lemma:talagrand-sum} to the numbers $b_{i,1}, \ldots, b_{i,J}$, together with \cref{defn:orlicz} (iii), we find that for a large enough universal constant $C$, for all $i \in [I]$,
+\begin{equation}
+    \|X_{i}-\mme[X_{i}]\|_{\psi_2} \le CC_1^{3/2}C_2\|\coefvec\|_2 J_0^{-1/2}.
+    \label{eq:variance-concentration-basic}
+\end{equation}
+By the identity
+\[X^2 - \mme[X^2] = \{(X-\mme[X])^2 - \mme[(X-\mme[X])^2]\} + 2(X-\mme[X])\mme[X], \]
+which is seen by expanding $X^2 = \{\mme[X] + (X - \mme[X])\}^2$ and its expectation, we have $|\mmv\{\hattau^\Pi(\coefvec)\} - \mme[\mmv\{\hattau^\Pi(\coefvec)\}]| \le s_1 + s_2$, where
+\[
+    s_1 := \left|\frac{1}{I(I-1)}\sum_{i=1}^I \left\{(X_{i} - \mme[X_{i}])^2 - \mme[(X_{i} - \mme[X_{i}])^2]\right\} \right|,
+    \quad
+    s_2 := \left|\frac{2}{I(I-1)}\sum_{i=1}^I (X_{i}-\mme[X_{i}])\mme[X_{i}]\right|.
+\]
+By the triangle inequality, \cref{defn:orlicz} (ii) and (vi), and \cref{eq:variance-concentration-basic},
+\[
+    \|s_1\|_{\psi_1} \le \frac{2}{I(I-1)}\sum_{i=1}^I \|X_{i} - \mme[X_{i}]\|_{\psi_2}^2 \le \frac{C C_1^3 C_2^2\|\coefvec\|_2^2}{J_0(I-1)}.
+\]
+By the triangle inequality, \cref{eq:variance-concentration-basic}, and Jensen's inequality $I^{-1}\sum_{i}|\mme[X_i]| \le \{I^{-1}\sum_{i} \mme[X_i^2]\}^{1/2} = \{(I-1)\,\mme[\mmv\{\hattau^\Pi(\coefvec)\}]\}^{1/2}$,
+\[
+    \|s_2\|_{\psi_2} \le \frac{2}{I(I-1)}\sum_{i=1}^I \|X_{i}-\mme[X_{i}]\|_{\psi_2}\,|\mme[X_{i}]| 
+    \le \frac{2CC_1^{3/2}C_2\|\coefvec\|_2}{\sqrt{J_0(I-1)}}\sqrt{\mme[\mmv\{\hattau^\Pi(\coefvec)\}]}.
+\]
+It follows from \cref{defn:orlicz} (iv) and (v) that, for a universal constant $C'$ possibly larger than $C$, the following events each have probability at least $1-\eta$:
+\begin{align*}
+    s_1 &\le \frac{C'C_1^{3}C_2^2\|\coefvec\|_2^2}{J_0(I-1)}\log(2/\eta), \\
+    s_2 &\le \frac{C'C_1^{3/2}C_2\|\coefvec\|_2}{\sqrt{J_0(I-1)}} 
+    \sqrt{\mme[\mmv\{\hattau(\coefvec)|\Pi\}]\log(2/\eta)} .
+\end{align*}
+Replacing $\eta$ by $\eta/2$, taking a union bound, and noting $J_0 \ge J/C_1$ gives the claimed inequality. 
+\end{proof}
+
+\subsubsection{Simplifying the conditional CLT}\label{sec:simplifying-conditional-clt}
+
+We now simplify \Cref{lem:clt-bounded2}, which, as stated, involves normalization by the random conditional variance $\mmv\{\hattau(\coefvec)|\Pi\}$. In \Cref{lemma:simplified-conditional-clt}, we show that $\mmv\{\hattau(\coefvec)|\Pi\}$ can be replaced by the deterministic quantity $\mme[\mmv\{\hattau(\coefvec)|\Pi\}]$, which simplifies the analysis in \Cref{sec:tying} to follow. 
+We first state three helper lemmas, namely  \cref{lemma:coupling-to-kolmogorov,lemma:combine-coupling-with-kolmogorov,gaussian-continuity}.
+
+\begin{lemma}[Lemma 2.1 of \cite{chernozhukov2016empirical}]\label{lemma:coupling-to-kolmogorov} 
+Let $X$, $Y$ be real, Borel random variables.
+Suppose that $\mathbb{P}(|X-Y| > \nu) \le \eta$. Then 
+\[
+    \sup_{t \in \mathbb{R}}\left|\mathbb{P}(X \le t) - \mathbb{P}(Y \le t) \right| \le \eta + \sup_{t \in \mathbb{R}} \mathbb{P}(|Y - t| \le \nu). 
+\]
+If $Y \sim N(0,1)$ is standard normal then the RHS of the bound above simplifies to $\eta + 2\nu$.
+\end{lemma}
+\begin{proof} The first statement is exactly Lemma 2.1 in \cite{chernozhukov2016empirical}; the second claim follows as the density of a standard Gaussian random variable is bounded by $1$.
+\end{proof}
+
+\begin{lemma}\label{lemma:combine-coupling-with-kolmogorov} Let $X$, $Y$ be real, Borel random variables. Let $\Phi_\sigma(t) = \Phi(t/\sigma)$ be the CDF of a zero-mean Gaussian with variance $\sigma^2$. 
+
+If $\bb{P}(|X-Y| > \nu ) \le \eta$ and $\sup_{t \in \bb{R}}|\bb{P}(Y \le t) - \Phi_\sigma(t)| \le \epsilon$, then
+\[
+    \sup_{t \in \bb{R}}|\bb{P}(X \le t) - \Phi_\sigma(t)| \le \eta + 3\epsilon + 2\nu/\sigma.
+\]
+\end{lemma}
+\begin{proof}
+Given any $t \in \mathbb{R}$ our assumptions imply $\bb{P}(Y \le t) \le \Phi_\sigma(t) + \epsilon$. Using continuity of $\Phi_\sigma$, they also imply 
+ \(\bb{P}(Y < t) = \lim_{u \uparrow t} \bb{P}(Y \le u) \ge \lim_{u \uparrow t} \Phi_\sigma(u) - \epsilon = \Phi_\sigma(t) - \epsilon.\)
+Thus,
+\begin{align*}
+    \sup_{t \in \mathbb{R}} \mathbb{P}(|Y - t| \le \nu) 
+    &= \sup_{t \in \mathbb{R}} \left\{ \mathbb{P}(Y  \le t + \nu) -  \mathbb{P}(Y  < t - \nu) \right\} \\
+    &\le \sup_{t \in \mathbb{R}} \left\{\Phi_\sigma(t + \nu) + \epsilon - [\Phi_\sigma(t - \nu) - \epsilon]\right\}  \\
+    &= 2\epsilon + \sup_{t \in \bb{R} }\left\{ \int_{t-\nu}^{t+\nu} \Phi_\sigma'(u)\mathrm{d}u  \right\}\le  2\epsilon + 2\nu/\sigma,
+\end{align*}
+where we have used $|\Phi'_\sigma| \le 1/\sigma$ in the last step. 
+We then use Lemma \ref{lemma:coupling-to-kolmogorov} and the triangle inequality for the norm $\|F\|_\infty = \sup_{t \in \bb{R}}|F(t)|$ to conclude:
+\begin{align*}
+    \sup_{t \in \bb{R}}|\bb{P}(X \le t) - \Phi_\sigma(t)|
+    &\le \sup_{t \in \bb{R}}|\bb{P}(X \le t) - \bb{P}(Y \le t)| + \sup_{t \in \bb{R}}|\bb{P}(Y \le t) - \Phi_\sigma(t)| \\
+    &\le \eta + \sup_{t \in \mathbb{R}} \mathbb{P}(|Y - t| \le \nu) + \epsilon \le 3\epsilon + 2\nu/\sigma + \eta.
+\end{align*} 
+\end{proof}
+
+
+
+\begin{lemma}\label{gaussian-continuity}
+Let $\Phi$ be the standard Gaussian CDF. For any $\eta \in (0,1)$
+\begin{align}
+\sup_{s \in \mathbb{R}} \Big|\Phi\left(\frac{s-\mu_1}{\sigma_1}\right) - \Phi\left(\frac{s-\mu_2}{\sigma_2}\right) \Big| \le \eta + \frac{|\mu_1 - \mu_2|}{\sigma_2} + \frac{|\sigma_1-\sigma_2|}{\sigma_2}\sqrt{2\log(e/\eta)}. 
+\label{eq:thesis-gaus-cont} 
+\end{align}
+\end{lemma}
+\begin{proof}
+    Note that by making the substitution $t = \sigma_2 s + \mu_2$ we have 
+    \[\sup_{s \in \mathbb{R}} \Big|\Phi\left(\frac{s-\mu_1}{\sigma_1}\right) - \Phi\left(\frac{s-\mu_2}{\sigma_2}\right) \Big| = \sup_{t \in \mathbb{R}} \Big|\Phi\left(\frac{t - (\mu_1 - \mu_2)/\sigma_2}{\sigma_1/\sigma_2}\right) - \Phi\left(t\right) \Big|\]
+    Let $Y$ be standard normal. Define $X = (\sigma_1/\sigma_2)Y + (\mu_1 - \mu_2)/\sigma_2$.
+    By construction, then, 
+\begin{equation*}
+    |Y - X| \le \sigma_2^{-1}|\mu_1 - \mu_2| + |Y||\sigma_1/\sigma_2 - 1|.
+\end{equation*}
+By the Gaussian concentration inequality $\bb{P}(|Y| > t) = 2\Phi(-t) \le 2e^{-t^2/2}$ where the last inequality holds for $t \ge 1$, we can choose $t = \sqrt{2\log(e/\eta)} \ge 1$ to deduce that with probability at least $1-\eta$ we have $ |Y| \le \sqrt{2\log(e/\eta)}$. On this event, hence with probability $1-\eta$,
+\begin{equation}
+    |Y - X| \le \frac{|\mu_1 - \mu_2|}{\sigma_2} + \frac{|\sigma_1 - \sigma_2|}{\sigma_2}\sqrt{2\log(e/\eta)}. 
+\end{equation} 
+The proof then follows by applying \Cref{lemma:coupling-to-kolmogorov} with $\sup_{t}\bb{P}(|Y - t| \le \nu) \le 2\nu/\sqrt{2\pi} \le \nu$, since the standard Gaussian density is at most $1/\sqrt{2\pi}$.
+\end{proof}
+
+\begin{lemma}\label{lem:pi-measurable-substitution}
+Let $V$ be a discrete, real random variable. For a real, Borel random variable $X$, a cumulative distribution function $F$, and $\varepsilon: \bb{R} \to \bb{R}$, suppose that
+\[
+    \sup_{t \in \bb{R}}|\bb{P}(X \le t \mid V) - F(t)| \le \varepsilon(V).
+\]
+Then, if $U = u(V)$ is a $\sigma(V)$-measurable random variable, it also holds that
+\[
+    |\bb{P}(X \le U \mid V) - F(U)| \le \varepsilon(V).
+\]
+\end{lemma}
+\begin{proof}
+For any fixed $v$ in the support of $V$ and $u = u(v)$ we have 
+\[
+    |\bb{P}(X \le u \mid V = v) - F(u)| 
+    \le \sup_{t \in \bb{R}}|\bb{P}(X \le u \mid V = v) - F(t)| \le \varepsilon(v).
+\]
+\end{proof}
+
+\begin{lemma}\label{lemma:simplified-conditional-clt} Under assumptions (a) and (b), it holds with probability $1 - \eta$  that
+    \begin{equation}
+    \sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\frac{\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec)}{\sqrt{\mme[\mmv\{\hattau(\coefvec)|\Pi\}]}} \le t \middle|\Pi \right\} - \Phi(t)\right| 
+		\le \eta + 
+		\frac{CC_1^2C_2\|\coefvec\|_2(I^{-1} + J^{-1})}{\sqrt{\mme[\mmv\{\hattau(\coefvec)|\Pi\}]}}\log(C/\eta)
+    \end{equation}
+\end{lemma}
+\begin{proof}
+Put $\sigma_\Pi^2 = \mmv\{\hattau(\coefvec)|\Pi\}$ and $\sigma_2^2 = \mme[\mmv\{\hattau(\coefvec)|\Pi\}]$. \Cref{lem:clt-bounded2} states that 
+\[
+	\sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\sigma_\Pi^{-1}[\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec)] \le t \middle|\Pi \right\} - \Phi(t)\right| 
+		\le 
+		\frac{C C_2\|\coefvec\|_2}{\min\{I_0, I_1\}} 
+	\frac{1}{\sigma_{\Pi} } \eqqcolon \frac{B_1}{\sigma_\Pi}
+ \]
+$\Pi$ is discrete and $U_t = \sigma_{\Pi}^{-1}t$ is $\sigma(\Pi)$-measurable, and 
+ \(\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec) \le t \iff \sigma_\Pi^{-1}[\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec)] \le U_t
+ \).
+ Thus, combining the previous display with \Cref{lem:pi-measurable-substitution} gives 
+\[  \left|\mathbb{P}\left\{\sigma_\Pi^{-1}[\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec)] \le U_t \middle|\Pi \right\} - \Phi(U_t)\right| = \left|\mathbb{P}\left\{\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec) \le t \middle|\Pi \right\} - \Phi(U_t)\right| 
+\le 
+		 \sigma_{\Pi}^{-1}B_1.
+\]
+for any $t \in \mathbb{R}$.
+ By the triangle inequality for $\|f\|_\infty = \sup_{t \in \mathbb{R}}|f(t)|$, the above, and using \cref{gaussian-continuity} to bound 
+ \(\sup_{t \in \mathbb{R}}\left|\Phi(\sigma_{\Pi}^{-1}t) - \Phi (\sigma_2^{-1}t)\right|\),
+ it holds for $\eta \in (0,1)$ that
+ \begin{align*}
+ & \sup_{t\in\mathbb{R}} \left|\mathbb{P}\left\{[\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec)] \le t \middle|\Pi \right\} - \Phi(\sigma_2^{-1}t)\right| \\
+ & \qquad \qquad \le \sup_{t\in\mathbb{R}} \left|\mathbb{P}\left\{[\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec)] \le t \middle|\Pi \right\} - \Phi(\sigma_\Pi^{-1}t)\right| + \sup_{t \in \mathbb{R}}\left|\Phi(\sigma_{\Pi}^{-1}t) - \Phi (\sigma_2^{-1}t)\right| \\
+ & \qquad \qquad \le  \sigma_{\Pi}^{-1}B_1 + \sup_{t \in \mathbb{R}}\left|\Phi(\sigma_{\Pi}^{-1}t) - \Phi (\sigma_2^{-1}t)\right|  \\
+ & \qquad \qquad \le \sigma_{\Pi}^{-1}B_1 + \eta + \left|\frac{\sigma_\Pi - \sigma_2}{\sigma_2}\right|\sqrt{2\log(e/\eta)}.
+ \end{align*}
+ We now manipulate the bound above to remove its dependence on the random quantity $\sigma_{\Pi}$.
+  We start by considering the first term, $\sigma_{\Pi}^{-1}B_1$.
+ 
+ \paragraph{First term, case $\sigma_{\Pi} \ge \frac{1}{2}\sigma_2$:}
+ If $\sigma_{\Pi} \ge \frac{1}{2}\sigma_2$ then $\sigma_{\Pi}^{-1}B_1 \le 2\sigma_2^{-1}B_1$, implying the bound
+ \begin{equation}
+ \sup_{t\in\mathbb{R}} \left|\mathbb{P}\left\{\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec) \le t \middle|\Pi \right\} - \Phi(\sigma_2^{-1}t)\right|
+ \le \frac{2B_1}{\sigma_2} + \eta + 2\left|\frac{\sigma_\Pi - \sigma_2}{\sigma_2}\right|\sqrt{2\log(e/\eta)}.\label{eq:intermediate-simplify-cov}
+ \end{equation}
+ 
+\paragraph{First term, case $\sigma_{\Pi} < \frac{1}{2}\sigma_2$:} 
+On the other hand, if $\sigma_{\Pi} < \frac{1}{2}\sigma_2$, then $|\sigma_2 - \sigma_\Pi| \ge \frac{1}{2}\sigma_2$, so  the third term satisfies $2\sigma_2^{-1}|\sigma_{\Pi} - \sigma_2|\sqrt{2\log(e/\eta)} \ge 1$ and the above becomes trivial. We conclude that \cref{eq:intermediate-simplify-cov} holds.
+
+\paragraph{Third term:}
+Next, we handle the third term $\sigma_2^{-1}|\sigma_{\Pi} - \sigma_2|$. Combining the inequality $|x-1| \le |x-1||x+1| = |x^2 - 1|$ for $x = \sigma_\Pi/\sigma_2 > 0$ with \Cref{lemma-concentration-cov} gives us that with probability ~$1-\eta'$,
+ \[\left|\frac{\sigma_\Pi - \sigma_2}{\sigma_2}\right|  \le \left|\frac{\sigma_\Pi^2 - \sigma_2^2}{\sigma_2^2} \right| \le \frac{B_2^2\log(4/\eta')}{\sigma_2^2} + \frac{B_2\sigma_2\sqrt{\log(4/\eta')}}{\sigma_2^2}; \quad B_2 \coloneqq \frac{CC_1^2C_2\|\coefvec\|_2}{\sqrt{J(I-1)}}\]
+The first term is the square of the second term, and the bound becomes trivial if either exceeds $1$, so we may assume that the second term is larger and deduce that with probability $1-\eta'$
+ \[\sup_{t\in\mathbb{R}} \left|\mathbb{P}\left\{\widehat{{\tau}}^{\Pi}(\coefvec) -  {\tau}^{\Pi}(\coefvec) \le t \middle|\Pi \right\} - \Phi(\sigma_2^{-1}t)\right|
+ \le \frac{2B_1}{\sigma_2} + \eta + \frac{B_2\sqrt{8\log(e/\eta)\log(4/\eta')}}{\sigma_2}.\]
+ Finally, we make the substitution $t' = \sigma_2 t$ above, rearrange, simplify $\min\{I_0,I_1\} \ge I/C_1 \ge I/C_1^3$ in the definition of $B_1$ and $(IJ)^{-1/2} \le (I^{-1} + J^{-1})/2$ in $B_2$, and finally take $\eta' = \eta$
+ to deduce the claimed inequality.
+\end{proof}
+
+
+\subsection{Final result} \label{sec:tying}
+In this subsection we combine the results of \cref{sec:proof_clt_conditional} and \cref{sec:concentration} and  finally state and prove the CLT presented in \Cref{thm:clt}.
+
+\subsubsection{Combining CLTs}
+For any permutation $\Pi$, we have the decomposition
+\begin{equation}
+    \hattau(\coefvec) - \tau(\coefvec) = \{\hattau(\coefvec) - \tau^\Pi(\coefvec)\} + \{\tau^\Pi(\coefvec)- \tau(\coefvec)\}. \label{eq:decomposition}
+\end{equation}
+\Cref{lem:clt-conditional-mean,lemma:simplified-conditional-clt} yield the two following Gaussian approximations
+\begin{align*}
+    \frac{\{\hattau(\coefvec) - \tau^\Pi(\coefvec)\}}{\mme[\mmv\{\hattau(\coefvec)|\Pi\}]^{1/2}} \overset{\mathrm{d}} \approx N(0,1), 
+    \quad\text{and}\quad
+    \frac{\{\tau^\Pi(\coefvec)- \tau(\coefvec) \}}{\mmv\{\tau^\Pi(\coefvec)\}^{1/2}} \overset{\mathrm{d}} \approx N(0,1).
+\end{align*}
+The rate of convergence in both cases is a function of sample sizes $I$ and $J$ and was characterized in \cref{lem:clt-conditional-mean,lemma:simplified-conditional-clt}. 
+We use the decomposition in \cref{eq:decomposition} to combine these approximations to recover a Gaussian approximation of $\hattau(\coefvec) - \tau(\coefvec)$ (the left-hand side of \cref{eq:decomposition}). 
+This is accomplished with the following technical lemma.
+
+\begin{lemma}\label{lem:tensorize-kolmogorov}
+Let $V$ be a discrete random variable, and let $X$ be a $\sigma(V)$-measurable random variable. 
+Let $Y$ be a real valued random variable.
+For $F, G$ conditional distribution functions with bounded densities $F'$ and $G'$, 
+if for $\eta \in (0,1)$ and some numbers $\Delta(\eta), \Delta' > 0$, 
+\begin{equation}
+    \mathbb{P}\left\{\sup_{t \in \bb{R}} \left|\bb{P}(Y \le t \mid V) - F(t)\right| \le \Delta(\eta) \right\} \ge 1-\eta,
+    \quad\text{and}\;
+    \sup_{t \in \bb{R}} \left|\bb{P}(X \le t) - G(t)\right| \le \Delta'       \label{eq:condition_tensorize_kolmogorov}
+\end{equation}
+then, for $Z \sim F$ and $W \sim G$ independent of each other and of $(X, Y, V)$, we have
+\begin{align}
+     \sup_{t \in \bb{R}}\left| \bb{P}\{X + Y \le t\} - \bb{P}\{X + Z \le t\}\right| &\le \eta + \Delta(\eta) \label{eq:tensorize-conditional}\\
+     \sup_{t \in \bb{R}}\left| \bb{P}\{X + Z \le t\} - \bb{P}\{W + Z \le t\}\right| &\le \Delta' \label{eq:tensorize-unconditional}\\
+    \sup_{t \in \bb{R}}\left| \bb{P}\{X + Y \le t\} - \bb{P}\{W + Z \le t\}\right| &\le \eta + \Delta(\eta) + \Delta'. \label{eq:tensorize-combined}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $t \in \bb{R}$ be given. We have 
+\begin{align}
+    |\bb{P}\{X + Y \le t\} - \bb{E}[F(t-X)]|
+    &= \bigg|\bb{E}\left[\bb{P}(Y \le t - X\mid V) - F(t-X)\right]\bigg| \nonumber\\
+    &\le \bb{E}\left[ \big|\bb{P}(Y \le t - X\mid V) - F(t-X) \big|\right] \nonumber\\
+    &\le \bb{E}\left[\sup_{u \in \bb{R}}\big|\bb{P}(Y \le u\mid V) - F(u)\big|\right],\label{eq:kolmogorov_proof_exp}
+    \end{align}
+where we have used Jensen's inequality and then \Cref{lem:pi-measurable-substitution} (as $X$ is $\sigma(V)$-measurable). 
+Define now the event $\mathcal{E}_\eta:= \left\{ \left|\bb{P}(Y \le u\mid V) - F(u)\right| \le \Delta(\eta)\right\}$.  
+We use $\mathcal{E}_\eta$ to bound the argument of the expectation in \cref{eq:kolmogorov_proof_exp} as follows: 
+(i) on $\mathcal{E}_\eta$, by its definition, \[\sup_{u \in \bb{R}}\big|\bb{P}(Y \le u\mid V) - F(u)\big| \le \Delta(\eta);\]
+(ii) on $\mathcal{E}_\eta^c$, $\sup_{u \in \bb{R}}\big|\bb{P}(Y \le u\mid V) - F(u)\big| \le 1$, since it is an absolute difference of probabilities.
+Hence, we conclude that
+\begin{equation}
+|\bb{P}\{X + Y \le t\} - \bb{E}[F(t-X)]|\le \bb{E}\left[\mathbbm{1}\{\mathcal{E}_\eta^c\} +\mathbbm{1}\{\mathcal{E}_\eta\}\Delta(\eta) \right] \le \eta + \Delta(\eta), \label{eq:conditional-tensorization-bound}
+\end{equation}
+where the very last inequality follows from  noting that by \cref{eq:condition_tensorize_kolmogorov}, $\bb{P}(\mathcal{E}_\eta^c) \le \eta$.
+
+
+Next, we can simplify $\mme[F(t-X)]$ using the fundamental theorem of calculus, Fubini's theorem, and the convolution formula for sums of independent random variables as follows:
+\begin{align}
+    \mme[F(t-X)] = \mme\left[\int_{-\infty}^{t-X} F'(u)\mathrm{d}u\right] \nonumber 
+    &= \mme\left[\int_{-\infty}^\infty F'(u)\mathbbm{1}\{u \le t-X\}\mathrm{d}u \right] \nonumber \\
+    &=  \int_{-\infty}^\infty F'(u) \bb{P}\{X \le t - u\} \mathrm{d}u  \label{eq:rewrite_proba} \\
+    &= \bb{P}(X + Z \le t) \label{eq:proba_equiv}.
+\end{align} 
+Since $t \in \bb{R}$ was arbitrary, substituting \cref{eq:proba_equiv} in \cref{eq:conditional-tensorization-bound} proves \cref{eq:tensorize-conditional}.
+
+Further, expanding from \cref{eq:rewrite_proba} allows us to write:
+\begin{align*}
+    \mme[F(t-X)] &= \int_{-\infty}^\infty F'(u) \bb{P}\{X \le t - u\} \mathrm{d}u 
+    \\
+    &= \int_{-\infty}^\infty F'(u)G(t-u)\mathrm{d}u + \int_{-\infty}^\infty F'(u)[\bb{P}\{X \le t - u\} - G(t-u)]\mathrm{d}u \\
+    &= \bb{P}(Z + W \le t) + \int_{-\infty}^\infty F'(u)[\bb{P}\{X \le t - u\} - G(t-u)]\mathrm{d}u. 
+\end{align*}
+It follows that we may bound
+\begin{align}
+    \bigg|\mme[F(t-X)]  - \bb{P}(Z + W \le t) \bigg| &= \left| \int_{-\infty}^\infty F'(u)[\bb{P}\{X \le t - u\} - G(t-u)]\mathrm{d}u \right| \nonumber \\
+    &\le \int_{-\infty}^\infty 
+  F'(u)\left|\bb{P}\{X \le t - u\} - G(t-u)\right|\mathrm{d}u \nonumber \\
+  \bigg|\bb{P}(X + Z \le t)  - \bb{P}(Z + W \le t) \bigg|&\le\int_{-\infty}^\infty 
+  F'(u) \Delta' \mathrm{d}u = \Delta',\label{eq:unconditional-tensorization-bound}
+\end{align}
+where we have plugged in the equality $\mme[F(t-X)] = \bb{P}(X + Z \le t)$ from \cref{eq:proba_equiv}. Because $t \in \bb{R}$ was arbitrary, this proves \cref{eq:tensorize-unconditional}. 
+
+
+Finally, we use the triangle inequality and \cref{eq:conditional-tensorization-bound,eq:unconditional-tensorization-bound} to deduce:
+\begin{align*}
+    \left| \bb{P}\{X + Y \le t\} - \bb{P}\{Z + W  \le t\}\right| 
+    &\le \left| \bb{P}\{X + Y \le t\} - \mme[F(t-X)]\right|  \\
+    & \;\;+ \left|\mme[F(t-X)]- \bb{P}\{Z + W \le t\}\right| \\
+    &\le \eta + \Delta(\eta) + \Delta'
+\end{align*}
+After noting that $t \in \bb{R}$ was arbitrary, this proves \cref{eq:tensorize-combined}.  
+\end{proof}
+
+
+\subsubsection{Final bound}
+
+Finally we prove \Cref{thm:clt}.
+Next, we give the main result, which shows how we combine the normal approximations in \Cref{lem:clt-conditional-mean,lemma:simplified-conditional-clt} with \Cref{lem:tensorize-kolmogorov}.
+\begin{lemma}\label{lemma:tying-together}
+    For some $\Delta_1, \Delta_2>0$, suppose that
+    \begin{align}
+        \sup_{t \in \mathbb{R}} 
+		\left|\mathbb{P}\left\{\frac{{{\tau}}^{\Pi}(\coefvec) -  {\tau}(\coefvec)}{\sqrt{\mmv\{{\tau}^{\Pi}(\coefvec)\}}} \le  t  \right\} - \Phi(t)\right| &\le \frac{\Delta_1}{\sqrt{\mmv\{{\tau}^{\Pi}(\coefvec)\}}} \label{eq:ks-unconditional}
+  \intertext{and that with probability at least $1-\eta$,}
+       \ \sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\frac{\widehat{{\tau}}(\coefvec) -  {\tau}^{\Pi}(\coefvec)}{\sqrt{\mme[\mmv\{\hat{\tau}(\coefvec)|\Pi\}]}} \le  t  \middle| \Pi \right\} - \Phi(t)\right| &\le \eta + \frac{\Delta_2\log(C/\eta)}{\sqrt{\mme[\mmv\{\hat{\tau}(\coefvec)|\Pi\}]}} . \label{eq:ks-conditional}
+ \intertext{Then, with $x \coloneqq (\Delta_1 + \Delta_2)/\sqrt{\mmv\{\hat{\tau}(\coefvec)\}}$, we have}
+  \sup_{u \in \mathbb{R}} \left|\mathbb{P}\left\{\frac{\widehat{{\tau}}(\coefvec) -  \tau(\coefvec)}{\sqrt{\mmv\{\hat{\tau}(\coefvec)\}}} \le  u \right\} - \Phi(u)\right| &\le C x^{1/3} \log(C + 1/x).  \label{eq:generic-clt}
+    \end{align} 
+    \end{lemma}
+Before we prove \Cref{lemma:tying-together}, we show how it implies \Cref{thm:clt}.
+
+\begin{corollary}[\Cref{thm:clt} in the main paper]\label{cor:clt-appendix}
+Under Assumptions (a) and (b), it holds for universal constants $C, C' > 0$ that
+\[\sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\frac{\widehat{{\tau}}(\coefvec) -  \tau(\coefvec)}{\sqrt{\mmv\{\hat{\tau}(\coefvec)\}}} \le  t \right\} - \Phi(t)\right| \le C'\Delta^{1/3}\log(C' + 1/\Delta); \quad \Delta = \left(\frac{C C_1^2C_2\|\coefvec\|_2(I^{-1}+J^{-1})}{\sqrt{\mmv\{\hat{\tau}(\coefvec)\}}}\right).\]
+\end{corollary}
+\begin{proof}[Proof of \Cref{cor:clt-appendix}]
+By \Cref{lem:clt-conditional-mean} and \Cref{lemma:simplified-conditional-clt}, \cref{eq:ks-unconditional,eq:ks-conditional} hold with
+\[\Delta_1 = CC_1C_2\|\coefvec\|_2J^{-1}; \quad \Delta_2 = CC_1^2C_2\|\coefvec\|_2(I^{-1} + J^{-1})\]
+Thus, using $C_1^2 \ge C_1$ since $C_1 \ge 1$ by definition, \cref{eq:generic-clt} holds with $(\Delta_1 + \Delta_2) = CC_1^2C_2\|\coefvec\|_2(I^{-1} + J^{-1})$. Thus, by \Cref{lemma:tying-together}
+\[
+    \sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\frac{\widehat{{\tau}}(\coefvec) -  \tau(\coefvec)}{\sqrt{\mmv\{\hat{\tau}(\coefvec)\}}} \le  t \right\} - \Phi(t)\right| \le C\Delta^{1/3}\log(C + 1/\Delta).
+\]
+\end{proof}
+
+\begin{proof}[Proof of \Cref{lemma:tying-together}]
+We introduce the shorthand $\sigma_1^2 = \mmv\{{\tau}^{\Pi}(\coefvec)\}$, $\sigma_2^2 = \mathbb{E}[\mmv\{\hattau(\coefvec)|\Pi\}]$, and $\sigma^2 = \mmv{\hattau(\coefvec)}$, so in particular $\sigma_1^2 + \sigma_2^2 = \sigma^2$, and we write $\Phi_s(t) = \Phi(t/s)$ for the Gaussian CDF with scale $s$. Finally, note that we may assume $x = (\Delta_1 + \Delta_2)/\sigma \le 1$. For $x > 1$ and $C \ge e$, the right side of \cref{eq:generic-clt} is at least $C\log C \ge 1$, and the bound holds trivially. For $x \le 1$ and $C \ge 1$, $\log(C/x) = \log C + \log(1/x) \le 2\log(C + 1/x)$. It therefore suffices to prove \cref{eq:generic-clt} with $\log(C/x)$ in place of $\log(C + 1/x)$, up to the value of the universal constant.
+
+After substituting $u = (\sigma/\sigma_2)t$ and rearranging, \cref{eq:ks-conditional} gives that
+\begin{equation}\label{eq:ks-conditional-scaled}
+\sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\hattau(\coefvec) - \tau^{\Pi}(\coefvec) \le  t  |\Pi \right\} - \Phi_{\sigma_2}(t)\right| \le \eta + (\Delta_2/\sigma_2)\log(1/\eta)
+\end{equation}
+with probability $1-\eta$.
+Substituting $u = (\sigma/\sigma_1)t$ in \cref{eq:ks-unconditional} similarly gives 
+\begin{equation}\label{eq:ks-unconditional-scaled}
+    \sup_{t \in \mathbb{R}} \left|\mathbb{P}\left\{\tau^{\Pi}(\coefvec) - {\tau}(\coefvec) \le  t \right\} - \Phi_{\sigma_1}(t)\right| \le \Delta_1/\sigma_1.
+\end{equation}
+Now, let $g_1 \sim N(0, \sigma_1^2)$ and $g_2 \sim N(0,\sigma_2^2)$ be independent Gaussian random variables, which are also independent of the random assignment. Applying \Cref{lem:tensorize-kolmogorov} with $X = \tau^{\Pi}(\coefvec) - \tau(\coefvec)$, $Y = \hattau(\coefvec) - \tau^{\Pi}(\coefvec)$, $V = \Pi$, $W = g_1$ and $Z = g_2$ gives the bounds
+\begin{align}
+    \sup_{t \in \bb{R}}\left|\bb{P}\left\{\hattau(\coefvec) - {\tau}(\coefvec)  \le t\right\} - \bb{P}\{\tau^\Pi(\coefvec) - \tau(\coefvec) + g_2 \le t\}\right| \le 2\eta +  \frac{\Delta_2\log(C/\eta)}{\sigma_2}, \label{eq:conditional-bound}\\
+    \sup_{t \in \bb{R}}\left|\bb{P}\left\{\tau^\Pi(\coefvec) - \tau(\coefvec) + g_2 \le t\right\} -\Phi_\sigma(t) \right| \le \Delta_1/\sigma_1 \label{eq:unconditional-bound},\\
+    \sup_{t \in \bb{R}}\left|\bb{P}\left\{\hattau(\coefvec) - {\tau}(\coefvec) \le t\right\} - \Phi_\sigma(t)\right| 
+    \le 2\eta + (\Delta_1/\sigma_1) + \frac{\Delta_2\log(C/\eta)}{\sigma_2}, \label{eq:both-bound}
+\end{align}
+where we used $W + Z = g_1 + g_2 \sim N(0,\sigma^2)$ since $g_1, g_2$ are independent and $\sigma_1^2 + \sigma_2^2 = \sigma^2$.  We then consider cases, first assuming that $\Delta_1/\sigma_1 \le \sigma_1/\sigma$ and $\Delta_2/\sigma_2 \le \sigma_2/\sigma$; otherwise we will show that the proof simplifies. 
+
+\paragraph{Case 1, $\Delta_1/\sigma_1 \le \sigma_1/\sigma$ and $\Delta_2/\sigma_2 \le \sigma_2/\sigma$.} 
+In this case, we start from \cref{eq:both-bound}. Our assumption that $\Delta_1/\sigma_1 \le \sigma_1/\sigma$ and $\Delta_2/\sigma_2 \le \sigma_2/\sigma$ implies
+\(\frac{\Delta_1}{\sigma} = \frac{\Delta_1}{\sigma_1} \frac{\sigma_1}{\sigma} \ge \frac{\Delta_1^2}{\sigma_1^2}\) and \(\frac{\Delta_2}{\sigma} = \frac{\Delta_2}{\sigma_2} \frac{\sigma_2}{\sigma} \ge \frac{\Delta_2^2}{\sigma_2^2}\).
+Plugging this into the above, putting $\Delta_{1+2} \coloneqq \Delta_1 + \Delta_2$, and using $\sqrt a + \sqrt b \le 2\sqrt{a+b}$, we get
+\[ \sup_{t \in \bb{R}}\left|\bb{P}\left\{\hattau(\coefvec) - {\tau}(\coefvec) \le t\right\} - \Phi_\sigma(t) \right| \le  2\eta + \frac{\sqrt{\Delta_1} + \sqrt{\Delta_2}\log(C/\eta)}{\sqrt{\sigma}} \le 2 \eta + 2\sqrt{\frac{\Delta_{1+2}}{\sigma}} \log(C/\eta).\]
+Since we may assume $\Delta_{1+2}/\sigma \le 1$ or else the final bound is trivial, we may plug in $\eta = \Delta_{1+2}/\sigma$ to obtain the simplified bound
+\begin{align*}
+    \sup_{t \in \bb{R}}\left|\bb{P}\left\{\hattau(\coefvec) - {\tau}(\coefvec) \le t\right\} - \Phi_\sigma(t) \right| 
+    & \le  C'(\Delta_{1+2}/\sigma)^{1/2}\log\{C'/(\Delta_{1+2}/\sigma)\} \\
+    & \le C'(\Delta_{1+2}/\sigma)^{1/3}\log\{C'/(\Delta_{1+2}/\sigma)\}.
+\end{align*} 
+This is precisely our claim, after taking $u = \sigma t$.
+\paragraph{Case 2: $\Delta_2/\sigma_2 > \sigma_2/\sigma$.} 
+ Multiplying both sides by $\sigma_2/\sigma$ gives $\Delta_2/\sigma > \sigma_2^2/\sigma^2$. 
+Moreover, we may assume that $\Delta_1 / \sigma_1 \le \sigma_1/\sigma$, since otherwise the same reasoning gives $\Delta_1/\sigma > \sigma_1^2 / \sigma^2$, implying
+\(\Delta_{1+2}/\sigma = (\Delta_1 + \Delta_2)/\sigma > (\sigma_1^2 + \sigma_2^2)/\sigma^2 = 1,\)
+in which case the bound is trivial. 
+Multiplying both sides of the inequality $\Delta_1 / \sigma_1 \le \sigma_1/\sigma$ by $\Delta_1 / \sigma_1$ gives $(\Delta_1/\sigma_1)^2 \le \Delta_1/\sigma$. To summarize, we may assume
+\begin{equation}\label{eq:case-analysis-sigma2}
+    \sigma_2/\sigma < \sqrt{\Delta_2/\sigma}; \quad \Delta_1/\sigma_1 \le  \sqrt{\Delta_1/\sigma}.
+\end{equation}
+
+By definition, 
+\(\mme\{[\hattau(\coefvec) - \tau^\Pi(\coefvec)]^2\} = \mme[\mme\{[\hattau(\coefvec) - \tau^\Pi(\coefvec)]^2| \Pi\}] = \mme[\mmv\{\hattau(\coefvec)|\Pi\}] = \sigma_2^2.\) By Chebyshev's inequality, using $\mmv\{\hattau(\coefvec) - \tau^\Pi(\coefvec) - g_2\} = \mmv\{\hattau(\coefvec) - \tau^\Pi(\coefvec)\} + \mmv\{g_2\} = 2\sigma_2^2$ due to independence of $g_2$, it holds with probability at least $1-\eta$ that
+\begin{align*}
+    |\{\tau^\Pi(\coefvec) - \tau(\coefvec) + g_2\} - \{\hattau(\coefvec) - \tau(\coefvec)\}| = |\hattau(\coefvec) - \tau^\Pi(\coefvec) - g_2| \le \sigma_2\sqrt{\frac{2}{\eta}}.
+\end{align*}
+Applying \Cref{lemma:combine-coupling-with-kolmogorov} with the above bound and \cref{eq:unconditional-bound}, we have
+\begin{align*}
+    \sup_{t \in \bb{R}}\left|\bb{P}\left\{\hattau(\coefvec) - \tau(\coefvec)\le t\right\} -\Phi_\sigma(t) \right| 
+    &\le C\left\{\eta + (\Delta_1/\sigma_1) + \frac{\sigma_2}{\sigma}\sqrt{\frac{2}{\eta}}\right\}
+\intertext{By \cref{eq:case-analysis-sigma2} and $\Delta_1, \Delta_2 \le \Delta_{1+2}$, this simplifies to}
+  &\le C\left\{\eta + \sqrt{\Delta_{1+2}/\sigma} + \sqrt{\Delta_{1+2}/\sigma}\sqrt{\frac{2}{\eta}}\right\}.
+    \intertext{Plugging in $\eta = (\Delta_{1+2}/\sigma)^{1/3}$, which we may assume is at most $1$, this is}
+    &\le C'(\Delta_{1+2}/\sigma)^{1/3} \\
+    &\le C''(\Delta_{1+2}/\sigma)^{1/3}\log\{C''/(\Delta_{1+2}/\sigma)\}.
+\end{align*}
+
+\paragraph{Case 3: $\Delta_1/\sigma_1 > \sigma_1/\sigma$.} 
+This is completely analogous to Case 2, with $(\Delta_1, \sigma_1)$ swapped with $(\Delta_2, \sigma_2)$, and \cref{eq:ks-unconditional} replaced by \cref{eq:ks-conditional}. By a symmetric argument, we may assume
+\begin{equation}\label{eq:case-analysis-sigma1}
+    \sigma_1/\sigma < \sqrt{\Delta_1/\sigma}; \quad \Delta_2/\sigma_2 \le  \sqrt{\Delta_2/\sigma}.
+\end{equation}
+By definition, \(\mmv\{\tau^{\Pi}(\coefvec) - \tau(\coefvec)\} = \mmv\{\tau^{\Pi}(\coefvec)\} = \sigma_1^2\), and $\mmv\{\tau^{\Pi}(\coefvec) - \tau(\coefvec) - g_1\} = 2\sigma_1^2$ by independence of $g_1$, so by Chebyshev's inequality,
+\begin{align*}
+    |\{\tau^\Pi(\coefvec) - \tau(\coefvec) + g_2\} - \{g_1 + g_2\}| = |\tau^\Pi(\coefvec) - \tau(\coefvec) - g_1| \le \sigma_1\sqrt{\frac{2}{\eta}}.
+\end{align*}
+Applying \Cref{lemma:combine-coupling-with-kolmogorov} with $X = \tau^\Pi(\coefvec) - \tau(\coefvec) + g_2$, $Y = g_1 + g_2 \sim N(0,\sigma^2)$ and $\epsilon = 0$, and then the triangle inequality with \cref{eq:conditional-bound}, we have
+\begin{align*}
+    \sup_{t \in \bb{R}}\left|\bb{P}\left\{\hattau(\coefvec) - \tau(\coefvec) \le t\right\} -\Phi_\sigma(t) \right| 
+    &\le C\left\{\eta + (\Delta_2/\sigma_2)\log(C/\eta) + \frac{\sigma_1}{\sigma}\sqrt{\frac{2}{\eta}}\right\}.
+    \intertext{By \cref{eq:case-analysis-sigma1} and $\Delta_1, \Delta_2 \le \Delta_{1+2}$, this simplifies to}
+    &\le C\left\{\eta + \sqrt{\Delta_{1+2}/\sigma}\log(C/\eta) + \sqrt{\Delta_{1+2}/\sigma}\sqrt{\frac{2}{\eta}}\right\}.
+    \intertext{Plugging in $\eta = (\Delta_{1+2}/\sigma)^{1/3}$, which we may assume is at most $1$, this is}
+    &\le C'(\Delta_{1+2}/\sigma)^{1/3}\log\{C'/(\Delta_{1+2}/\sigma)\}.
+\end{align*}
+\end{proof}

@@ -1,0 +1,676 @@
+\subsection{Variance estimation in SMRDs: proofs}\label{sec:proofs_variance_estimation}
+
+Here we provide unbiased estimators of the variances of the type estimators, and conservative upper bounds on the variance of causal effects, in SMRDs (\cref{thm:sample_variance_avg_effs,thm:sample_variance_spillover}). 
+For an SMRD in which local interference holds, given an assignment matrix $\bww$, denote by $\II_{\type} \subseteq \{1,\ldots,I\}$ the subset of {\buyer}s' indices for which there exists at least one {\seller} $j$ such that unit $(i,j)$ has type $\type$: $\II_{\type}:=\{i \in \{1,\ldots,I\}\;:\; \type_{ij} = \type\;\text{for some }j\}$. 
+Symmetrically, let $\JJ_{\type} \subseteq \{1,\ldots,J\}$ be the subset of {\seller}s' indices for which there exists at least one {\buyer} $i$ such that unit $(i,j)$ has type $\type$.
+Consistent with \cref{app-sec-def}, $I_{\type} = |\II_{\type}|$ and $J_{\type} = |\JJ_{\type}|$ denote the sizes of these index sets. 
+Exactly $I_{\type}J_{\type}$ units are assigned type $\type$. 
+Define now, the (nonrandom) row and column \emph{partial} mean of the matrix of potential outcomes: for a given row $i$, the average over a fixed index set of columns $\JJ_{\type} \subseteq \mmj$ --- symmetrically, for a given column $j$, the average over a fixed set of rows $\II_{\type} \subseteq \mmi$:
+\[
+    \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) = \frac{1}{J_{\type}}\sum_{j \in \JJ_{\type}} y_{ij}(\type)
+    \quad\text{and}\quad 
+    \axismeanfixedindex{\II_{\type}}{j}{\rs}(\type) = \frac{1}{I_{\type}}\sum_{i \in \II_{\type}} y_{ij}(\type).
+\]
+
+For a given SMRD, with (random) assignment matrix $\bw$ and characterized by (random) index sets $\II_{\type}, \JJ_{\type}$ for each $\type \in \types$, $i\in \II_{\type}, j \in \JJ_{\type}$, define the random average over the columns selected by the set $\JJ_{\type}$ (or the rows selected by $\II_{\type}$):
+\[
+    \axismeanestimate{i}{\rb}(\type):=\frac{1}{J_{\type}}\sum_{j \in \JJ_{\type}} y_{ij}(\type), 
+    \quad \text{and} \quad \axismeanestimate{j}{\rs}(\type):=\frac{1}{I_{\type}}\sum_{i \in \II_{\type}} y_{ij}(\type).
+\]
+\ifarxiv
+\paragraph{Remark} The quantities $\axismeanestimate{i}{\rb}(\type)$ and $\axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type)$ are \emph{both} averages over $J_{\type}$ elements of the $i$-th row of the matrix of potential outcomes $Y(\type)$. However, $\axismeanestimate{i}{\rb}(\type)$ is random: it is an estimator resulting from the random selection of $J_{\type}$ distinct columns, whereas $\axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type)$ is a fixed population value, obtained by averaging over the fixed $J_{\type}$ distinct indices $\{j_1,\ldots,j_{J_{\type}} \} = \JJ_{\type}$.
+\else 
+\fi
+Define the sample ``plug-in'' counterparts of the population quantities $\axisvariancepopulationscaled{\type}{\rb}, \axisvariancepopulationscaled{\type}{\rs}$ and $\axisvariancepopulationscaled{\type}{\rb\rs}$:
+\begin{equation*}
+    \axisvarianceestimatescaled{\type}{\rb}= \frac{1}{I_{\type}}\sum_{i\in\II_{\type}} \left(\axismeanestimate{i}{\rb}(\type) - \meanestimate{\type} \right)^2,
+    \quad 
+    \axisvarianceestimatescaled{\type}{\rs} = \frac{1}{J_{\type}}\sum_{j\in \JJ_{\type}} \left(\axismeanestimate{j}{\rs}(\type) - \meanestimate{\type} \right)^2,
+\end{equation*}
+and
+\begin{equation*}
+    \axisvarianceestimatescaled{\type}{\rb\rs}
+    :=
+    \frac{1}{I_{\type}J_{\type}}\sum_{i \in \II_{\type}} 
+    \sum_{ j \in \JJ_{\type}} 
+    \left(y_{ij}(\type) - \axismeanestimate{i}{\rb}(\type) - \axismeanestimate{j}{\rs}(\type) + \meanestimate{\type} \right)^2.
+\end{equation*}
+$\axisvarianceestimatescaled{\type}{\rb}, \axisvarianceestimatescaled{\type}{\rs}, \axisvarianceestimatescaled{\type}{\rb\rs}$ are stochastic and depend on the (random) assignment $\bw$ through the index sets $\II_{\type}, \JJ_{\type}$. Last, define the variances of partial averages over subsets $\JJ_\type$ and $\II_\type$
+    \begin{align}
+        \axisbias{\type}{\rb}:=
+        \frac{
+            \sum_{\JJ_{\type}} \sum_i \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type) \right\}^2
+            }{
+            I \binom{J}{J_{\type}}
+            }, 
+        \quad
+        \axisbias{\type}{\rs}:=
+        \frac{
+            \sum_{\II_{\type}} \sum_j \left\{ \axismeanfixedindex{\II_{\type}}{j}{\rs}(\type) - \axismeanpopulation{j}{\rs}(\type)\right\}^2
+            }{
+            {J \binom{I}{I_{\type}}}}. 
+        \label{eq:bsMV}
+    \end{align}
+Notice that the sums in \cref{eq:bsMV} are over all subsets of $J_\type$ disjoint indices in $[J]$ ($\axisbias{\type}{\rb}$) or $I_\type$ disjoint indices in $[I]$ ($\axisbias{\type}{\rs}$).
+In \cref{lemma:rows,lemma:columns,lemma:cross}, we analyze the expectation of each term $\axisvarianceestimatescaled{\type}{\rb},\axisvarianceestimatescaled{\type}{\rs}, \axisvarianceestimatescaled{\type}{\rb\rs}$ separately. First, we state a useful result in \cref{lemma:chi_variance}.
+
+\begin{lemma} \label{lemma:chi_variance}
+    Let 
+    \begin{align}
+        \chi^{2,\rb}_{\type}:=\mme\left[\sum_{i \in \II_{\type}} \left(\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type} \right)^2\right]. \label{eq:chi_2M}
+    \end{align}
+    It holds
+        $\chi^{2,\rb}_{\type}= I_{\type} \left( \axisvariancepopulationscaled{\type}{\rb} +  \axisbias{\type}{\rb} \right)$,
+    where $\axisbias{\type}{\rb}$ was defined in \cref{eq:bsMV}.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lemma:chi_variance}]
+    Consider $\chi^{2,\rb}_{\type}$ as defined in \cref{eq:chi_2M}, where the expectation is taken with respect to the random assignment matrices $\bw$. 
+    Under (simple) double randomization, every assignment matrix $\bw$ supported on $\mmw$ is equivalently characterized by the index sets $\II_{\type}, \JJ_{\type}$, for $\type \in \types$. 
+    \ifarxiv 
+    That is, to each $\bw$, there is one and only one collection of index sets $\II_{\type}, \JJ_{\type}$ for $\type \in \types$, and vice versa. Notice that there are exactly $\binom{I}{I_{\type}}\binom{J}{J_{\type}}$ such assignments. Each assignment can be determined by forming index set $\II_{\type}$ by selecting at random $I_{\type}$ rows and index set $\JJ_{\type}$ by selecting at random $J_{\type}$ columns. Every row $i \in \{1,\ldots, I\}$ appears in exactly $\binom{I-1}{I_{\type}-1}$ index sets $\II_{\type}$. 
+    \else 
+    \fi 
+    Hence,
+\begin{align} \label{eq:var_dMRD_M0}
+    \chi^{2,\rb}_{\type} &=  \frac{\binom{I-1}{I_{\type}-1}}{\binom{I}{I_{\type}}\binom{J}{J_{\type}}}  \sum_{i=1}^I  \sum_{\JJ_{\type}} \left\{    \left( \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \meanpopulation{\type}\right)^2\right\} 
+    = \frac{I_{\type}}{I\binom{J}{J_{\type}}}  \sum_{i=1}^I  \sum_{\JJ_{\type}} \left\{    \left( \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \meanpopulation{\type}\right)^2\right\},
+\end{align}
+where the second sum is over all $\binom{J}{J_{\type}}$ subsets $\JJ_{\type}$ of $J_{\type}$ distinct indices in $\{1,\ldots,J\}$.
+
+We further decompose $\chi^{2,\rb}_{\type}$: fix a row $i$ and disjoint indices $\JJ_{\type} = \{j_1,\ldots,j_{J_{\type}}\} \subseteq [J]$:
+\begin{align*}
+  \{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \meanpopulation{\type} \}^2 &= \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)  + \axismeanpopulation{i}{\rb}(\type) - \meanpopulation{\type}  \right\}^2 \\
+    &= \left\{\axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)\right\}^2 + \left\{\axismeanpopulation{i}{\rb}(\type) - \meanpopulation{\type}\right\}^2 
+    +2 \left\{\axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)\right\} \left\{\axismeanpopulation{i}{\rb}(\type) - \meanpopulation{\type} \right\}.
+\end{align*}
+Summing over all choices  $\JJ_{\type}$ of $J_{\type}$ disjoint indices in the set $\{1,\ldots,J\}$,
+\begin{align*}
+    \sum_{\JJ_{\type}} \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \meanpopulation{\type} \right\}^2 &= \sum_{\JJ_{\type}}  \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)\right\}^2 
+    + \binom{J}{J_{\type}}  \left\{ \axismeanpopulation{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2 ,
+\end{align*}
+using
+    $\sum_{\JJ_{\type}}  \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type) \right\} = 0,
+    \;\text{since} \quad \axismeanpopulation{i}{\rb}(\type) = \frac{\sum_{\JJ_{\type}}\axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type)}{\binom{J}{J_{\type}}}$.
+Summing over {\buyers}:
+\begin{align*}
+    \sum_{i=1}^I \sum_{\JJ_{\type}} \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \meanpopulation{\type} \right\}^2 &= \sum_{\JJ_{\type}} \sum_{i=1}^I \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)\right\}^2 
+    + \binom{J}{J_{\type}} \sum_i \left\{ \axismeanpopulation{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2 \\
+    &= I \binom{J}{J_{\type}} \left( \axisbias{\type}{\rb} + \axisvariancepopulationscaled{\type}{\rb} \right),
+\end{align*}
+where $\axisbias{\type}{\rb}:=\frac{1}{I}\binom{J}{J_{\type}}^{-1}\sum_{\JJ_{\type}} \sum_i \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type) \right\}^2$.
+Hence, plugging this in \cref{eq:var_dMRD_M0},
+\begin{align}
+    \chi^{2,\rb}_{\type} &= 
+    \sum_{i=1}^I  \sum_{\JJ_{\type}} 
+    \frac{\left\{    \left( \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \meanpopulation{\type}\right)^2\right\}}{{\frac{I}{I_\type} \binom{J}{J_{\type}}}}
+    =\frac{\left[ I \binom{J}{J_{\type}} \left( \axisbias{\type}{\rb} + \axisvariancepopulationscaled{\type}{\rb} \right) \right]}{\frac{I}{I_\type} \binom{J}{J_{\type}}}  
+    = I_{\type} \left( \axisvariancepopulationscaled{\type}{\rb} +  \axisbias{\type}{\rb} \right). \label{eq:variance_row} 
+\end{align} 
+\end{proof}
+
+\begin{lemma} \label{lemma:rows}
+    It holds
+    \begin{align}
+        \mme\left[\axisvarianceestimatescaled{\type}{\rb}\right]= \axisvariancepopulationscaled{\type}{\rb} - \mmv\left(\meanestimate{\type}\right) + \axisbias{\type}{\rb}. \label{eq:var_dMRD_M}
+    \end{align}
+\end{lemma}
+\begin{proof}[Proof of \cref{lemma:rows}]
+\ifarxiv 
+\begin{align}
+    \mme\left[\axisvarianceestimatescaled{\type}{\rb}\right]&=\mme\left[\frac{1}{I_{\type}}\sum_{ i \in \II_{\type}} \left(\axismeanestimate{i}{\rb}(\type) - \meanestimate{\type} \right)^2\right] 
+    = \frac{1}{I_{\type}}\mme\left[\sum_{i \in \II_{\type}} \left\{ \left[\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right] - \left[\meanestimate{\type} - \meanpopulation{\type}\right]  \right\}^2\right] 
+    \nonumber  \\
+    &=\frac{1}{I_{\type}}
+    \mme
+    \left[
+        \sum_{i \in \II_{\type}} \left[\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right]^2 
+        +
+        \sum_{i \in \II_{\type}} \left[\meanestimate{\type} - \meanpopulation{\type}\right]^2
+        -2 
+        \sum_{i \in \II_{\type}} \left(\meanestimate{\type} - \meanpopulation{\type}\right) \left(\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)\right] 
+        \nonumber.
+\end{align}
+\begin{align}
+    \mme\left[\axisvarianceestimatescaled{\type}{\rb}\right]
+    &= 
+    \frac{1}{I_{\type}} 
+    \left\{
+        \mme\left[
+            \sum_{i \in \II_{\type}} \left\{ \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2
+            + 
+            I_{\type} \left\{\meanestimate{\type} - \meanpopulation{\type}\right\}^2 
+            - 2 
+            \left\{\meanestimate{\type} - \meanpopulation{\type}\right\}I_{\type}\left\{\meanestimate{\type} - \meanpopulation{\type}\right\} 
+            \right] 
+    \right\} \nonumber 
+    \\
+    &= \frac{1}{I_{\type}}\mme\left[\sum_{i \in \II_{\type}} \left\{\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2\right] \nonumber 
+    - \mme\left[\left\{\meanestimate{\type} - \meanpopulation{\type} \right\}^2\right] \nonumber.
+\end{align}
+\else 
+\begin{align*}
+    \mme\left[\axisvarianceestimatescaled{\type}{\rb}\right]
+    &=
+    \mme\left[\frac{1}{I_{\type}}\sum_{ i \in \II_{\type}} \left(\axismeanestimate{i}{\rb}(\type) - \meanestimate{\type} \right)^2\right] \\
+    &= 
+    \frac{1}{I_{\type}} 
+    \left\{
+        \mme\left[
+            \sum_{i \in \II_{\type}} \left\{ \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2
+            + 
+            I_{\type} \left\{\meanestimate{\type} - \meanpopulation{\type}\right\}^2 
+            - 2
+            \left\{\meanestimate{\type} 
+            -  \meanpopulation{\type}\right\}I_{\type}\left\{\meanestimate{\type} - \meanpopulation{\type}\right\} 
+            \right] 
+    \right\} \nonumber 
+    \\
+    &= \frac{1}{I_{\type}}\mme\left[\sum_{i \in \II_{\type}} \left\{\axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2\right] \nonumber 
+    - \mme\left[\left\{\meanestimate{\type} - \meanpopulation{\type} \right\}^2\right] \nonumber.
+\end{align*}
+\fi 
+Hence, we write
+\begin{align}
+    \mme\left[\axisvarianceestimatescaled{\type}{\rb}\right]= \frac{1}{I_{\type}} \chi_{\type}^{2,\rb} - \mmv\left(\meanestimate{\type}\right), \label{eq:variance_step_1}
+\end{align}
+where we used the definition of $\chi^{2,\rb}_{\type}$ given in \cref{eq:chi_2M}. 
+Now plugging in \cref{eq:variance_row} in \cref{eq:variance_step_1} it follows
+\ifarxiv
+\begin{align*} 
+    \mme\left[\axisvarianceestimate{\type}{\rb}\right]&= \frac{1}{I_{\type}}\chi^{2,\rb}_{\type} - \mmv\left(\meanestimate{\type}\right) = \axisvariancepopulationscaled{\type}{\rb} - \mmv\left(\meanestimate{\type}\right) + \axisbias{\type}{\rb}.
+\end{align*}
+\else 
+\(
+    \mme\left[\axisvarianceestimate{\type}{\rb}\right] 
+    = 
+    \frac{1}{I_{\type}}\chi^{2,\rb}_{\type} - \mmv\left(\meanestimate{\type}\right) = \axisvariancepopulationscaled{\type}{\rb} - \mmv\left(\meanestimate{\type}\right) + \axisbias{\type}{\rb}.
+\)
+\fi 
+\end{proof}
+
+\begin{lemma} \label{lemma:columns}
+    Recall $\axisbias{\type}{\rs}$ defined in \cref{eq:bsMV}. It holds
+    \begin{align}
+        \mme\left[\axisvarianceestimatescaled{\type}{\rs}\right]=\axisvariancepopulationscaled{\type}{\rs} - \mmv\left(\meanestimate{\type}\right) + \axisbias{\type}{\rs}, \label{eq:var_dMRD_V}
+    \end{align}
+\begin{proof}[Proof of \cref{lemma:columns}]
+\ifarxiv
+    The proof is identical to \cref{lemma:rows}, where we let $\chi^{2,\rs}_{\type}$ be the column counterpart to \cref{eq:variance_row},
+        $\chi^{2,\rs}_{\type}:=\mme\left[\sum_{j \in \JJ_{\type}} \left(\axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type} \right)^2\right]$,
+    where, by the same argument of \cref{lemma:chi_variance}, it holds
+    \begin{align}
+        \chi^{2,\rs}_{\type} &= J_{\type} \axisvariancepopulationscaled{\type}{\rs} + \frac{J_{\type}}{J}\binom{I}{I_{\type}}^{-1}\sum_{\II_{\type}} \sum_{j=1}^J (\axismeanfixedindex{\II_{\type}}{j}{\rs}(\type) - \axismeanpopulation{j}{\rs}(\type))^2 
+        = J_{\type} \left( \axisvariancepopulationscaled{\type}{\rs} + \axisbias{\type}{\rs} \right) \label{eq:variance_col},
+    \end{align}
+    in which we sum over all $\binom{I}{I_{\type}}$ index sets $\II_{\type}$ of $I_{\type}$ disjoint indices in $\{1,\ldots,I\}$.
+\else
+    The proof is identical to \cref{lemma:rows}, and omitted.
+\fi
+\end{proof}
+\end{lemma}
+
+We now characterize 
+$\axisvarianceestimatescaled{\type}{\rb\rs}$. We first state a useful decomposition for matrices. 
+\begin{lemma} \label{lemma:square}
+    Let $\bm{x} \in \mmr^{I \times J}$ be a matrix, and 
+        $\bar{\bar{x}}:=(IJ)^{-1}\sum_{i,j} x_{i,j}$
+    be the grand  mean of the matrix, where averaging is uniform across entries. Let 
+        $\bar{x}_i^\rb:=J^{-1}\sum_j x_{i,j}$
+        and
+        $\bar{x}_j^\rs:=I^{-1}\sum_i x_{i,j}$
+    be the average of the $i$-th row and of the $j$-th column respectively.
+    It holds
+    \begin{align*}
+        \sum_{i,j}\left(x_{i,j} - \bar{\bar{x}}\right)^2 &= J \sum_{i} \left(\bar{x}_i^\rb - \bar{\bar{x}}\right)^2 + I \sum_{j} \left(\bar{x}_j^\rs - \bar{\bar{x}}\right)^2 
+        + \sum_{i,j}\left(x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right)^2.
+    \end{align*}
+\end{lemma}
+
+    \begin{proof}[Proof of \cref{lemma:square}]
+    \ifarxiv
+        \begin{align*}
+            \sum_{i,j}\left(x_{i,j} - \bar{\bar{x}}\right)^2 &= \sum_{i,j}\left( x_{i,j} \pm \bar{x}_i^\rb \pm \bar{\bar{x}} \pm \bar{x}_j^\rs \pm \bar{\bar{x}} + \bar{\bar{x}}\right)^2  \\
+            &= \sum_{i,j}\left\{\left( \bar{x}_i^\rb - \bar{\bar{x}}\right) + \left( \bar{x}_j^\rs - \bar{\bar{x}}\right) + \left( x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right) \right\}^2 \\
+            &= \sum_{i,j} \left( \bar{x}_i^\rb - \bar{\bar{x}}\right)^2 + \sum_{i,j} \left( \bar{x}_j^\rs - \bar{\bar{x}}\right)^2 + \sum_{i,j} \left( x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right)^2,
+        \end{align*}
+        where we have noted that all the cross terms in the square cancel since
+        \[
+            \sum_{i} \left( \bar{x}_i^\rb - \bar{\bar{x}}\right) = 0, \quad 
+            \sum_{j} \left( \bar{x}_j^\rs - \bar{\bar{x}}\right) = 0, \quad \sum_{i} \left( x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right) = \sum_{j} \left( x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right) = 0
+        \]
+        for every $j$ and every $i$: each cross term factors into a sum over $i$ or over $j$ of one of these quantities.
+        Hence,
+        \begin{align*}
+            \sum_{i,j}\left(x_{i,j} - \bar{\bar{x}}\right)^2 &= J \sum_{i} \left(\bar{x}_i^\rb - \bar{\bar{x}}\right)^2 + I \sum_{j} \left(\bar{x}_j^\rs - \bar{\bar{x}}\right)^2 + \sum_{i,j}\left(x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right)^2.
+    \end{align*} 
+    \else
+    Since
+        \(
+            \sum_{i} \left( \bar{x}_i^\rb - \bar{\bar{x}}\right) =  
+            \sum_{j} \left( \bar{x}_j^\rs - \bar{\bar{x}}\right) = 0
+        \)
+    and the interaction terms $x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}$ sum to zero over $i$ for every $j$ and over $j$ for every $i$, the cross terms vanish and it holds
+        \(
+            \sum_{i,j}\left(x_{i,j} - \bar{\bar{x}}\right)^2 = 
+            \sum_{i,j} 
+            \left\{ 
+                \left( \bar{x}_i^\rb - \bar{\bar{x}}\right)^2 
+                + \left( \bar{x}_j^\rs - \bar{\bar{x}}\right)^2 
+                + \left( x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right)^2
+            \right\}.
+        \)
+        Hence,
+        \begin{align*}
+            \sum_{i,j}\left(x_{i,j} - \bar{\bar{x}}\right)^2 &= J \sum_{i} \left(\bar{x}_i^\rb - \bar{\bar{x}}\right)^2 + I \sum_{j} \left(\bar{x}_j^\rs - \bar{\bar{x}}\right)^2 + \sum_{i,j}\left(x_{i,j} - \bar{x}_i^\rb - \bar{x}_j^\rs + \bar{\bar{x}}\right)^2.
+    \end{align*}     
+    \fi
+    \end{proof}
+
+For our matrix of potential outcomes $\bm{y}(\type)$, direct application of \cref{lemma:square} gives us
+\begin{align}
+    \frac{1}{IJ}\sum_{i,j} \left[y_{ij}(\type) - \meanpopulation{\type}\right]^2 &= \frac{1}{I}\sum_i \left\{  \axismeanpopulation{i}{\rb}(\type) - \meanpopulation{\type} \right\}^2 + \frac{1}{J}\sum_j \left\{\axismeanpopulation{j}{\rs}(\type) - \meanpopulation{\type} \right\}^2  \nonumber \\
+    &+ \frac{1}{IJ}\sum_{i,j}  \left\{ y_{ij}(\type) - \axismeanpopulation{i}{\rb}(\type) - \axismeanpopulation{j}{\rs}(\type) + \meanpopulation{\type} \right\}^2  
+    = \axisvariancepopulationscaled{\type}{\rb} + \axisvariancepopulationscaled{\type}{\rs} + \axisvariancepopulationscaled{\type}{\rb\rs}. \label{eq:sum_squares}
+\end{align}
+\ifarxiv
+We now analyze the expectation of the crossed term $\axisvarianceestimatescaled{\type}{\rb\rs}$.
+\else 
+\fi 
+\begin{lemma} \label{lemma:cross}
+\ifarxiv
+    It holds
+    \[
+        \mme\left[\axisvarianceestimatescaled{\type}{\rb\rs}\right] = \axisvariancepopulationscaled{\type}{\rb\rs} + \mmv\left(\meanestimate{\type}\right) - \axisbias{\type}{\rb} - \axisbias{\type}{\rs}.
+    \]
+\else 
+    It holds
+    \(
+        \mme\left[\axisvarianceestimatescaled{\type}{\rb\rs}\right] = \axisvariancepopulationscaled{\type}{\rb\rs} + \mmv\left(\meanestimate{\type}\right) - \axisbias{\type}{\rb} - \axisbias{\type}{\rs}.
+    \)
+\fi 
+\end{lemma}
+
+
+\begin{proof}[Proof of \cref{lemma:cross}]
+\begin{align*}
+    \axisvarianceestimatescaled{\type}{\rb\rs}&= \frac{1}{I_{\type}J_{\type}}\sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}}\left\{y_{ij}(\type) - \axismeanestimate{i}{\rb}(\type) - \axismeanestimate{j}{\rs}(\type) + \meanestimate{\type}\right\}^2.
+\end{align*}
+Expanding the square,
+\ifarxiv
+\begin{align*}
+    \axisvarianceestimatescaled{\type}{\rb\rs}&=\frac{1}{I_{\type}J_{\type}}\sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \left\{ \left(y_{ij}(\type) - \meanpopulation{\type}\right) - \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right) - \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type} \right) + \left( \meanestimate{\type} - \meanpopulation{\type} \right) \right\}^2 \\
+    &= \frac{1}{I_{\type}J_{\type}} \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \left(y_{ij}(\type) - \meanpopulation{\type}\right)^2 + \frac{1}{I_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 
+    \\
+    &
+    + \frac{1}{J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2 + \left(\meanestimate{\type} - \meanpopulation{\type}\right)^2\\
+    &-\frac{2}{I_{\type}J_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right) \sum_{j \in \JJ_{\type}} \left(y_{ij}(\type) - \meanpopulation{\type}\right) -  \frac{2}{I_{\type}J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right) \sum_{i \in \II_{\type}} \left(y_{ij}(\type) - \meanpopulation{\type}\right) \\
+    & + \frac{2}{I_{\type}J_{\type}} \left(\meanestimate{\type} - \meanpopulation{\type}\right)\sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}}  \left( y_{ij}(\type) - \meanpopulation{\type}\right) + \frac{2}{I_{\type}J_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)\sum_{j \in \JJ_{\type}}\left(\axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right) \\
+    &- \frac{2}{I_{\type}J_{\type}} \left(\meanestimate{\type} - \meanpopulation{\type}\right)J_{\type}\sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right) - \frac{2}{I_{\type}J_{\type}} \left(\meanestimate{\type} - \meanpopulation{\type}\right)I_{\type}\sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)\\
+    &= \frac{1}{I_{\type}J_{\type}} \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \left(y_{ij}(\type) - \meanpopulation{\type}\right)^2 + \frac{1}{I_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 \\
+    &+ \frac{1}{J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2 +  \left(\meanestimate{\type} - \meanpopulation{\type}\right)^2 
+    -  \frac{2}{I_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 - \frac{2}{J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2,
+\end{align*}
+so
+\begin{align*}
+    \axisvarianceestimatescaled{\type}{\rb\rs}
+    &= \frac{1}{I_{\type}J_{\type}} \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \left(y_{ij}(\type) - \meanpopulation{\type}\right)^2 - \frac{1}{I_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 
+    \\
+    &
+    - \frac{1}{J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2 + \left(\meanestimate{\type} - \meanpopulation{\type}\right)^2. 
+\end{align*}
+\else 
+\begin{align*}
+    \axisvarianceestimatescaled{\type}{\rb\rs}
+    &= \frac{1}{I_{\type}J_{\type}} \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \left(y_{ij}(\type) - \meanpopulation{\type}\right)^2 + \frac{1}{I_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 \\
+    &+ \frac{1}{J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2 +  \left(\meanestimate{\type} - \meanpopulation{\type}\right)^2 
+    -  \frac{2}{I_{\type}} \sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 - \frac{2}{J_{\type}} \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2,
+\end{align*}
+so
+\begin{align*}
+    \axisvarianceestimatescaled{\type}{\rb\rs}
+    &= 
+    \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \frac{\left(y_{ij}(\type) - \meanpopulation{\type}\right)^2}{I_{\type}J_{\type}}    
+    - \sum_{i \in \II_{\type}} \frac{ \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2 }{I_{\type}} 
+    - \sum_{j \in \JJ_{\type}} \frac{\left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2}{J_{\type}}   
+    + \left(\meanestimate{\type} - \meanpopulation{\type}\right)^2. 
+\end{align*}
+\fi 
+
+Under the expectation operator,
+\ifarxiv
+\begin{align*}
+    \mme \left[ \axisvarianceestimatescaled{\type}{\rb\rs} \right] &
+    = 
+    \frac{1}{I_{\type}J_{\type}}\mme\left[\sum_{i \in \II_{\type}} \sum_{j \in \JJ_{\type}} \left\{y_{ij}(\type) - \meanpopulation{\type}\right\}^2\right] - \frac{1}{I_{\type}} \mme\left[\sum_{i \in \II_{\type}} \left( \axismeanestimate{i}{\rb}(\type) - \meanpopulation{\type}\right)^2\right] \\ & - \frac{1}{J_{\type}} \mme\left[ \sum_{j \in \JJ_{\type}} \left( \axismeanestimate{j}{\rs}(\type) - \meanpopulation{\type}\right)^2 \right] + \mmv\left(\meanestimate{\type}\right)  \\
+    &=  \frac{1}{IJ} \sum_{i=1}^I\sum_{j=1}^J \left\{y_{ij}(\type) - \meanpopulation{\type}\right\}^2  - \frac{1}{I_{\type}} \chi^{2,\rb}(\type) - \frac{1}{J_{\type}} \chi^{2,\rs}(\type) + \mmv\left(\meanestimate{\type}\right).
+\end{align*}
+\else
+\begin{align*}
+    \mme \left[ \axisvarianceestimatescaled{\type}{\rb\rs} \right] 
+    &
+     =  \frac{1}{IJ} \sum_{i=1}^I\sum_{j=1}^J \left\{y_{ij}(\type) - \meanpopulation{\type}\right\}^2  - \frac{1}{I_{\type}} \chi^{2,\rb}(\type) - \frac{1}{J_{\type}} \chi^{2,\rs}(\type) + \mmv\left(\meanestimate{\type}\right).
+\end{align*}
+\fi
+\ifarxiv
+Now, leveraging \cref{eq:sum_squares} for the first summation, \cref{eq:variance_row} for the second summation, and \cref{eq:variance_col} for the third summation,
+\begin{align}
+    \mme \left[ \axisvarianceestimatescaled{\type}{\rb\rs} \right]  
+    &= 
+    \axisvariancepopulationscaled{\type}{\rb}+\axisvariancepopulationscaled{\type}{\rs}+\axisvariancepopulationscaled{\type}{\rb\rs}  -  \left[\axisvariancepopulationscaled{\type}{\rb} + \axisbias{\type}{\rb}\right] -  \left[ \axisvariancepopulationscaled{\type}{\rs} + \axisbias{\type}{\rs}\right] +  \mmv\left(\meanestimate{\type}\right) \nonumber 
+    \\
+    &
+    =  \axisvariancepopulationscaled{\type}{\rb\rs} + \mmv\left(\meanestimate{\type}\right) - \axisbias{\type}{\rb} - \axisbias{\type}{\rs}. \label{eq:var_dMRD_MV}
+\end{align}
+\else 
+Leveraging \cref{eq:sum_squares} for the first summation, \cref{eq:variance_row} for the second summation (and its ``column'' counterpart for the third summation)
+\begin{align}
+    \mme \left[ \axisvarianceestimatescaled{\type}{\rb\rs} \right]  &= 
+    \pm \axisvariancepopulationscaled{\type}{\rb}
+    \pm \axisvariancepopulationscaled{\type}{\rs}
+    + \axisvariancepopulationscaled{\type}{\rb\rs}  
+    - \axisbias{\type}{\rb} 
+    - \axisbias{\type}{\rs}
+    +  \mmv\left(\meanestimate{\type}\right) 
+    =  \axisvariancepopulationscaled{\type}{\rb\rs} + \mmv_\type - \axisbias{\type}{\rb} - \axisbias{\type}{\rs}. \label{eq:var_dMRD_MV}
+\end{align}
+\fi 
+\end{proof}
+\ifarxiv
+We now use the characterizations \cref{eq:var_dMRD_M,eq:var_dMRD_V,eq:var_dMRD_MV}, to define an unbiased estimator for $\mmv\left(\meanestimate{\type}\right)$, as stated in \cref{thm:sample_variance_avg_effs}.
+\else 
+\fi 
+\begin{theorem}[Already  \cref{thm:sample_variance_avg_effs} in the main paper]  \label{lemma:sample_variance_avg_effs_long}
+For an SMRD where \cref{sutva_local} holds, for all $\type\in \types$,
+\ifarxiv
+    \[
+        \mme\left[\widehat{\Sigma}_{\type}\right]= \mmv\left(\meanestimate{\type}\right), 
+    \]
+\else 
+    \(
+        \mme\left[\widehat{\Sigma}_{\type}\right]= \mmv\left(\meanestimate{\type}\right), 
+    \)
+\fi 
+where
+\ifarxiv
+    \begin{align*}
+        \hat{\Sigma}_{\type}&:= \frac{\alpha^{\rb}_{\type}\axisvarianceestimatescaled{\type}{\rb}
+        +\alpha^{\rs}_{\type}\axisvarianceestimatescaled{\type}{\rs}
+        +(\alpha^{\rb}_{\type}\alpha^{\rs}_{\type})\axisvarianceestimatescaled{\type}{\rb\rs}}{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}} \\
+        &-\frac{\alpha^\rb_{\type}}{1-\alpha^\rb_{\type}} \frac{J-J_\type}{J(J_{\type}-1)}\frac{1}{ J_\type I_{\type}} \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} \left(y_{ij}(\type) - \axismeanestimate{i}{\rb}(\type)\right)^2 \\
+        & - \frac{\alpha^\rs_{\type}}{1-\alpha^\rs_{\type}} \frac{I - I_{\type}}{I(I_{\type}-1)}\frac{1}{I_{\type}J_{\type}} \sum_{j \in \JJ_{\type}} \sum_{i \in \II_{\type}} \left(y_{ij}(\type) - \axismeanestimate{j}{\rs}(\type)\right)^2,
+    \end{align*}
+    and where we have used the previously defined (non-random) coefficients $\alpha^\rb_{\type}$ and $\alpha^\rs_{\type}$.
+\else 
+    \begin{align*}
+        \hat{\Sigma}_{\type}&:= 
+        \frac{\alpha^{\rb}_{\type}\axisvarianceestimatescaled{\type}{\rb}
+        +\alpha^{\rs}_{\type}\axisvarianceestimatescaled{\type}{\rs}
+        +(\alpha^{\rb}_{\type}\alpha^{\rs}_{\type})\axisvarianceestimatescaled{\type}{\rb\rs}}{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}} 
+        - \sum_{i \in \II_{\type}}\sum_{j \in \JJ_{\type}} 
+        \left\{
+        \frac{\left(y_{ij}(\type) - \axismeanestimate{i}{\rb}(\type)\right)^2}
+        {\left( \frac{1-\alpha^\rb_{\type}}{\alpha^\rb_{\type}} \frac{J(J_{\type}-1)}{J-J_\type} ({ J_\type I_{\type}}) \right)} 
+        +  
+        \frac{ \left(y_{ij}(\type) - \axismeanestimate{j}{\rs}(\type)\right)^2}{\frac{1-\alpha^\rs_{\type}}{\alpha^\rs_{\type}} 
+        \frac{I(I_{\type}-1)}{I - I_{\type}} ({I_{\type}J_{\type}})}
+        \right\}.
+    \end{align*}
+\fi 
+\begin{proof}[Proof of \cref{thm:sample_variance_avg_effs} and \cref{lemma:sample_variance_avg_effs_long}]
+Given $\alpha^\rb_{\type}, \alpha^\rs_{\type}$, \cref{lemma_appendix2} allows us to write
+\ifarxiv 
+\[    \mmv\left( \meanestimate{\type} \right) = \alpha_{\type}^\rb \axisvariancepopulationscaled{\type}{\rb} +\alpha_{\type}^\rs \axisvariancepopulationscaled{\type}{\rs} +  \alpha_{\type}^\rb \alpha_{\type}^\rs \axisvariancepopulationscaled{\type}{\rb\rs}.
+\]
+Define
+\[
+    \hat{G}_{\type} = \alpha^\rb_{\type}\axisvarianceestimatescaled{\type}{\rb} + \alpha^\rs_{\type}\axisvarianceestimatescaled{\type}{\rs} + \alpha^\rb_{\type}\alpha^\rs_{\type}\axisvarianceestimatescaled{\type}{\rb\rs},
+\]
+\else 
+\(
+    \mmv\left( \meanestimate{\type} \right) = \alpha_{\type}^\rb \axisvariancepopulationscaled{\type}{\rb} +\alpha_{\type}^\rs \axisvariancepopulationscaled{\type}{\rs} +  \alpha_{\type}^\rb \alpha_{\type}^\rs \axisvariancepopulationscaled{\type}{\rb\rs}.
+\)
+Define
+\(
+    \hat{G}_{\type} = \alpha^\rb_{\type}\axisvarianceestimatescaled{\type}{\rb} + \alpha^\rs_{\type}\axisvarianceestimatescaled{\type}{\rs} + \alpha^\rb_{\type}\alpha^\rs_{\type}\axisvarianceestimatescaled{\type}{\rb\rs},
+\)
+\fi
+and apply the expectation operator, leveraging the results in \cref{lemma:rows,lemma:columns,lemma:cross},
+    \begin{align*}
+    \mme\left[ \hat{G}_{\type} \right] &=  \alpha^\rb_{\type}\mme\left[\axisvarianceestimatescaled{\type}{\rb}\right] + \alpha^\rs_{\type} \mme\left[\axisvarianceestimatescaled{\type}{\rs}\right] + \alpha^\rb_{\type}\alpha^\rs_{\type} \mme\left[\axisvarianceestimatescaled{\type}{\rb\rs}\right] \\
+    &= \alpha^\rb_{\type} \left(\axisvariancepopulationscaled{\type}{\rb} - \mmv\left(\meanestimate{\type}\right) + \axisbias{\type}{\rb} \right) + \alpha^\rs_{\type} \left(\axisvariancepopulationscaled{\type}{\rs} - \mmv\left(\meanestimate{\type}\right) + \axisbias{\type}{\rs} \right) \\
+    &+ \alpha^\rb_{\type}\alpha^\rs_{\type} \left( \axisvariancepopulationscaled{\type}{\rb\rs} + \mmv(\meanestimate{\type}) - \axisbias{\type}{\rb} - \axisbias{\type}{\rs} \right).
+\end{align*}
+\ifarxiv
+Rearranging,
+\begin{align*}
+    \mme\left[ \hat{G}_{\type} \right] = \mmv\left(\meanestimate{\type}\right)\left\{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}\right\}
+    + \alpha^\rb_{\type}\{1-\alpha^\rs_{\type}\} {\axisbias{\type}{\rb}} +  \alpha^\rs_{\type} \left\{1-\alpha^\rb_{\type}\right\}{\axisbias{\type}{\rs}}.
+\end{align*}
+and, observing that
+\[
+    \frac{x(1-y)}{1-x-y+xy} = \frac{x(1-y)}{(1-x)(1-y)} = \frac{x}{1-x},
+\]
+and rescaling the quantity above,
+\else 
+Rearranging,
+\(
+    \mme\left[ \hat{G}_{\type} \right] = \mmv\left(\meanestimate{\type}\right)\left\{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}\right\}
+    + \alpha^\rb_{\type}\{1-\alpha^\rs_{\type}\} {\axisbias{\type}{\rb}} +  \alpha^\rs_{\type} \left\{1-\alpha^\rb_{\type}\right\}{\axisbias{\type}{\rs}},
+\)
+and, observing that
+\(
+    \frac{x(1-y)}{1-x-y+xy} = \frac{x(1-y)}{(1-x)(1-y)} = \frac{x}{1-x},
+\)
+and rescaling the quantity above,
+\fi 
+\begin{align*}
+    \frac{ \mme\left[ \hat{G}_{\type} \right] }{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type} } 
+    &= 
+    \mmv\left(\meanestimate{\type}\right) + \frac{\alpha^\rb_{\type}}{1-\alpha^\rb_{\type}}{\axisbias{\type}{\rb}} + \frac{\alpha^\rs_{\type}}{1- \alpha_{\type}^\rs}{\axisbias{\type}{\rs}}.
+\end{align*}
+We now leverage standard results to obtain unbiased estimates for $\axisbias{\type}{\rb}, \axisbias{\type}{\rs}$.
+\ifarxiv
+First, the variance of the row-mean estimate follows from \cref{lemma:pure_experiments}:
+\else
+By standard results on single randomized experiments \citep[Theorems 2.1, 2.2, 2.4]{cochran1977sampling1}:
+\fi
+\begin{align}
+    \mmv\left(\axismeanestimate{i}{\rb}(\type)\right) 
+    &= \mme\left[\left(\axismeanestimate{i}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)\right)^2\right] 
+    = \frac{\left[\frac{1}{J-1} \sum_{j=1}^J \left\{ y_{ij}(\type) - \axismeanpopulation{i}{\rb}(\type) \right\}^2\right]}{\frac{J_{\type}J}{J-J_{\type}}}, \label{eq:variance2_row}
+\end{align}
+where \cref{eq:variance2_row} is implied by standard results in sampling theory: in an SMRD we can see each row $i$ as its own population with mean $\axismeanpopulation{i}{\rb}$ and corresponding estimate  $\axismeanestimate{i}{\rb}$. Then, for those rows which feature at least two columns of type $\type$, we can provide an unbiased estimate of the variance term in \cref{eq:variance2_row}. Define the sample estimate
+\[
+    \widehat{\mmv}\left(\axismeanestimate{i}{\rb}(\type)\right):= \frac{J-J_{\type}}{J_{\type}}\frac{1}{J} \left[ \frac{1}{J_{\type}-1} \sum_{j \in \JJ_{\type}} \left\{ y_{ij}(\type) - \axismeanestimate{i}{\rb}(\type)\right\}^2 \right].
+\]
+\ifarxiv
+From \cref{eq:expectations_single_axis},
+\else
+From \citep[Theorem 2.4]{cochran1977sampling1}
+\fi
+\[
+    \mme\left[ \frac{1}{J_{\type}-1} \sum_{j \in \JJ_{\type}} \left\{ y_{ij}(\type) - \axismeanestimate{i}{\rb}(\type)\right\}^2 \right] = \frac{1}{J-1} \sum_{j=1}^J \left\{ y_{ij}(\type) - \axismeanpopulation{i}{\rb}(\type) \right\}^2,
+\]
+which directly implies that
+\ifarxiv
+\[
+    \mme\left[ \widehat{\mmv}\left(\axismeanestimate{i}{\rb}(\type)\right) \right] = \mmv\left(\axismeanestimate{i}{\rb}(\type)\right).
+\]
+Averaging these estimates over the rows, 
+\[
+    \axisbiasestimate{\type}{\rb} = \frac{1}{I_{\type}} \sum_{i \in \II_{\type}}  \widehat{\mmv}\left(\axismeanestimate{i}{\rb}(\type)\right),
+\]
+\else 
+\(
+    \mme\left[ \widehat{\mmv}\left(\axismeanestimate{i}{\rb}(\type)\right) \right] = \mmv\left(\axismeanestimate{i}{\rb}(\type)\right).
+\)
+Averaging these estimates over the rows, 
+\(
+    \axisbiasestimate{\type}{\rb} = \frac{1}{I_{\type}} \sum_{i \in \II_{\type}}  \widehat{\mmv}\left(\axismeanestimate{i}{\rb}(\type)\right),
+\)
+\fi
+satisfying
+\[
+    \mme\left[ \axisbiasestimate{\type}{\rb} \right] = \mme\left[ \frac{1}{I_{\type}}\sum_{i \in \II_{\type}}  \widehat{\mmv}\left(\axismeanestimate{i}{\rb}(\type)\right) \right] = \frac{1}{I} \binom{J}{J_{\type}}^{-1} \sum_{\JJ_{\type}} \sum_{i=1}^I \left\{ \axismeanfixedindex{i}{\JJ_{\type}}{\rb}(\type) - \axismeanpopulation{i}{\rb}(\type)\right\} ^2 =: \axisbias{\type}{\rb}.
+\]
+Symmetrically for the {\seller}s, 
+\ifarxiv
+\begin{align*}
+    \mmv\left(\axismeanestimate{j}{\rs}(\type)\right) &= \mme\left[\left(\axismeanestimate{j}{\rs}(\type) - \axismeanpopulation{j}{\rs}(\type)\right)^2\right] 
+    = \frac{I-I_{\type}}{I_{\type}} \frac{1}{I} \frac{1}{I-1} \sum_{i=1}^I(y_{ij}(\type) - \axismeanpopulation{j}{\rs}(\type))^2,
+\end{align*}
+then
+\[
+    \widehat{\mmv}\left(\axismeanestimate{j}{\rs}(\type)\right):= \frac{I-I_{\type}}{I_{\type}}\frac{1}{I_{\type}-1}\frac{1}{I} \sum_{i \in \II_{\type}} \left(y_{ij}(\type) - \axismeanestimate{j}{\rs}(\type)\right)^2.
+\]
+It holds
+\[
+    \mme\left[ \widehat{\mmv}\left(\axismeanestimate{j}{\rs}(\type)\right) \right] = \mmv\left(\axismeanestimate{j}{\rs}(\type)\right).
+\]
+Average these estimates over the columns, 
+\[
+    \axisbiasestimate{\type}{\rs} = \frac{1}{J_{\type}} \sum_{j \in \JJ_{\type}}  \widehat{\mmv}\left(\axismeanestimate{j}{\rs}(\type)\right),
+    \quad \text{satisfying} \quad 
+    \mme\left[ \axisbiasestimate{\type}{\rs} \right] = \axisbias{\type}{\rs}.
+\]
+Therefore,
+\[
+    \typevariance_{\type} = \frac{\hat{G}_{\type}}{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}} - \frac{\alpha^\rb_{\type}}{1-\alpha^\rb_{\type}} \axisbiasestimate{\type}{\rb} - \frac{\alpha^\rs_{\type}}{1-\alpha^\rs_{\type}} \axisbiasestimate{\type}{\rs}
+\quad\text{satisfies}\quad
+    \mme\left[ \typevariance_{\type} \right] = \mmv\left( \meanestimate{\type} \right).
+\]
+\else 
+define 
+\(
+    \axisbiasestimate{\type}{\rs} = 
+    \frac{1}{J_{\type}} \sum_{j \in \JJ_{\type}}  \widehat{\mmv}\left(\axismeanestimate{j}{\rs}(\type)\right).
+\)
+It satisfies
+\(
+    \mme\left[ \axisbiasestimate{\type}{\rs} \right] = \axisbias{\type}{\rs}.
+\)
+Therefore,
+\(
+    \typevariance_{\type} = \frac{\hat{G}_{\type}}{1 - \alpha^\rb_{\type} - \alpha^\rs_{\type} + \alpha^\rb_{\type} \alpha^\rs_{\type}} - \frac{\alpha^\rb_{\type}}{1-\alpha^\rb_{\type}} \axisbiasestimate{\type}{\rb} - \frac{\alpha^\rs_{\type}}{1-\alpha^\rs_{\type}} \axisbiasestimate{\type}{\rs}
+\quad\text{satisfies}\quad
+    \mme\left[ \typevariance_{\type} \right] = \mmv\left( \meanestimate{\type} \right).
+\)
+\fi 
+\end{proof}
+\end{theorem}
+\begin{theorem}[Already \cref{thm:variance_bounds} in the main paper] \label{proof_thm:variance_bounds}
+    Under the assumptions of \cref{thm:sample_variance_avg_effs} a conservative estimator for $ \mmv({{\hattauspillb}})$ is:
+    \ifarxiv
+    \[
+        \widehat{\mmv}^{\rm hi}(\hattauspillb) 
+        := 
+        2 
+        \left\{ 
+            \widehat{\Sigma}_{\icb} + \widehat{\Sigma}_{\ccc} 
+        \right\}
+        .
+    \] 
+    \else 
+    \(
+        \widehat{\mmv}^{\rm hi}(\hattauspillb) 
+        := 
+        2 
+        \left\{ 
+            \widehat{\Sigma}_{\icb} + \widehat{\Sigma}_{\ccc} 
+        \right\}
+        .
+    \)
+    \fi 
+\end{theorem}
+\begin{proof}[Proof of \cref{thm:variance_bounds}]
+    Recall that $\hattauspillb:=\meanestimate{\icb}-\meanestimate{\ccc}$, so that 
+    \begin{equation}
+        \mmv\left[{{\hattauspillb}}\right]=
+        \mmv\left[\meanestimate{\icb}\right] 
+        + \mmv\left[\meanestimate{\ccc}\right] 
+        - 2 \mmc(\icb, \ccc). \label{eq:exp_var}
+    \end{equation}
+    We have unbiased estimators $\hat{\Sigma}_{\icb}$ for $\mmv(\meanestimate{\icb})$ and 
+    $\hat{\Sigma}_{\ccc}$ for $\mmv(\meanestimate{\ccc})$.
+    To obtain a conservative variance estimator for $\hattauspillb$, it remains for us to find a conservative estimator for the covariance term 
+    $\mmc(\icb, \ccc)$. Letting $\hat{\Delta}_\type:=\meanestimate{\type} - \meanpopulation{\type}$, we use Young's (AM-GM) inequality as follows:
+    \begin{equation}
+        \mmc(\icb, \ccc) 
+        \le 
+        |\mme[\hat{\Delta}_\icb\hat{\Delta}_\ccc]|
+        \le 
+        \mme[|\hat{\Delta}_\icb| |\hat{\Delta}_\ccc|] 
+        \le \frac{\mme[\hat{\Delta}_\icb^2]}{2} + \frac{\mme[\hat{\Delta}_\ccc^2]}{2} 
+        = \frac{\Sigma_\icb}{2} + \frac{\Sigma_\ccc}{2}.
+    \end{equation}
+    Therefore, we can obtain from the sample a conservative estimator for the covariance via
+    \begin{equation}
+        \mme\left[\frac{\hat{\Sigma}_\icb}{2} + \frac{\hat{\Sigma}_\ccc}{2} \right] \ge | \mmc(\icb, \ccc) | . \label{eq:AMGM_conservative}
+    \end{equation}
+    Finally, defining 
+    \ifarxiv
+    \[
+        \widehat{\mmv}^{\rm hi}(\hattauspillb) := 
+        \widehat{\Sigma}({\icb}) + 
+        \widehat{\Sigma}({\ccc}) + 2 \left( \frac{\hat{\Sigma}_\icb}{2} + \frac{\hat{\Sigma}_\ccc}{2} \right)
+        =
+        2 \left( \widehat{\Sigma}({\icb}) + 
+        \widehat{\Sigma}({\ccc}) \right)
+    \]
+    \else 
+    \(
+        \widehat{\mmv}^{\rm hi}(\hattauspillb) := 
+        \widehat{\Sigma}({\icb}) + 
+        \widehat{\Sigma}({\ccc}) + 2 \left( \frac{\hat{\Sigma}_\icb}{2} + \frac{\hat{\Sigma}_\ccc}{2} \right)
+        =
+        2 \left( \widehat{\Sigma}({\icb}) + 
+        \widehat{\Sigma}({\ccc}) \right)
+    \)
+    \fi 
+    and applying the expectation operator to each term we prove our thesis:
+    \[
+        \mme\left[\widehat{\mmv}^{\rm hi}(\hattauspillb)\right] 
+        \ge 
+        \mmv\left[\meanestimate{\icb}\right] 
+        + \mmv\left[\meanestimate{\ccc}\right] 
+        - 2 \mmc(\icb, \ccc)
+        = 
+        \mmv({{\hattauspillb}}). 
+    \]
+\end{proof}
+
+\begin{lemma} \label{thm:general_variance_sample_causal}
+    Let ${\tau}(\coefvec)$ be as in \cref{eq:causal_estimands}, and $\hat{\tau}(\coefvec)$ be its estimator counterpart as per \cref{eq:linear_estimator}. 
+    It holds
+	\(
+        \mme\left[ \hat{\tau}(\coefvec) \right] = {\tau}(\coefvec). %\label{eq:unbiased_general}
+        \)
+    Extending \cref{thm:sample_variance_spillover} yields a conservative estimator  of 
+    $\mmv\left( \hat{\tau}(\coefvec)\right)$ via
+    \(
+    	\widehat{\mmv}^{\rm hi}\left( \hat{\tau}(\coefvec)\right) = 
+	\sum_{\type \in \types} \beta_\type^2 \hat{\Sigma}_\type + 
+	\sum_{\type < \type'}  |\beta_\type \beta_{\type'}| \left( { \hat{\Sigma}_\type} +  { \hat{\Sigma}_{\type'}} \right).
+    \)
+\end{lemma}
+\begin{proof}
+    Unbiasedness of $ \hat{\tau}(\coefvec) $ follows directly from linearity of the expectation and \cref{lemma:unbiasedness}.
+    The variance of $\hat{\tau}(\coefvec)$ is given by:
+    \begin{equation}
+        \mmv\left( \hat{\tau}(\coefvec) \right) 
+        = \sum_{\type \in \types} \beta_{\type}^2 
+        \mmv\left( \meanestimate{\type} \right) 
+        + 2  \sum_{\type < \type'}
+        \beta_{\type}  \beta_{\type'}
+         \mmc\left( 
+        \meanestimate{\type},
+        \meanestimate{\type'}
+        \right). \label{eq:general_variance}
+    \end{equation}
+    Plug-in estimates $\hat{\Sigma}_\type$ are unbiased for $ \mmv\left( \meanestimate{\type} \right)$  as per \cref{thm:sample_variance_avg_effs}.
+    The covariance terms can be bounded as in \cref{eq:AMGM_conservative} ---
+    \(
+    	| \mmc(\type, \type') | \le \frac{1}{2} \mme[\hat{\Sigma}_\type + \hat{\Sigma}_{\type'}]
+    \), yielding the result.
+\end{proof}

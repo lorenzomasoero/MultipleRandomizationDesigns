@@ -1,0 +1,184 @@
+\section{Experiments in Marketplaces: Interference} \label{sec:interference}
+
+We start by introducing a framework for randomized experiments in marketplaces with multiple populations of agents. 
+We use the two-population {\buyer}-{\seller} (or {customer}-{product}) case as our generic example, but we emphasize that the ideas we present apply to other settings and extend to higher-order unit tuples, {\eg,} subscriber-creator-advertiser, customer-restaurant-driver or passenger-airline-travel agent.
+Interference  or spillover effects arise naturally in these settings: treatment of one unit can impact the outcomes of other units, invalidating  assumptions that serve as the basis for analyzing standard experiments.
+An example of the treatment is  the presentation of additional information ({\it e.g.,} in the form of more detailed reviews) shown to {\buyer} $i$ when viewing products from
+{\seller} $j$.
+
+In our generic {\buyer}-{\seller} example, one of the populations consists of  $I$ {\buyer}s, indexed  by $i~\in~\mmi~:=~\{1,\ldots,I\}$. The {\buyer}s interact with members of the second population, consisting of $J$ {\seller}s indexed by $j\in\mmj:=\{1,\ldots,J\}$.
+Over a fixed period of time, say a week or a month, we measure for each {\buyer-\seller} pair an outcome metric of engagement $Y_{ij}$ (\eg, the amount of money paid by {\buyer} $i$  to {\seller} $j$). 
+The experimenter performs an intervention at the level of the {\buyer}-{\seller} pair $(i,j)$, via the randomized treatment assignment $W_{ij} \in \{\cc,\ct\}$. 
+Critically, the treatment might not be offered to all buyers who interact with a particular seller, nor to all sellers for any given buyer. Let $\bw \in \{\wc, \wt\}^{I \times J}$ denote a random $I\times J$ matrix of treatment assignments with typical element $W_{ij}\in\{\wc,\wt\}$, and $\bww$ a realization of this matrix. 
+
+We adopt the potential outcome framework \citep[see e.g.,][]{fisher1937design, neyman1923, imbens2015causal}: for each value ${\bww}$ of the $I \times J$ assignment matrix, $y_{ij}({\bf w})$ is the corresponding potential outcome for unit $(i,j)$, which is non-stochastic.
+An example assignment matrix is shown in \eqref{equilibrium110}, where rows identify five {\buyers} and columns identify six {\sellers}.
+Colors highlight four sets of experimental units ({\buyer}-{\seller} pairs), instead of the usual two. Three of these groups (\textcolor{magenta}{pink}, \textcolor{cyan}{blue}, and \textcolor{olive}{yellow}) are assigned to the control treatment,  and are differentiated by the fraction of ``neighboring'' {\buyer}-{\seller} pairs\textemdash units in the same row or column\textemdash which are assigned to treatment. For example, pairs $(i,j)$ colored in pink are exposed to control, with $4/4$ of units $(i',j)$, $i'\ne i$ in the same column also exposed to control, and $4/5$ of units $(i,j')$, $j' \ne j$ in the same row exposed to treatment. Similarly, yellow pairs are also exposed to control, again with $4/4$ of units in the same column also exposed to control, but only $2/5$ of units in the same row exposed to treatment.
+Prior to intervention, all four groups are comparable due to randomization. After the intervention, even the three groups of control units need not be comparable: their outcomes might differ systematically due to spillovers.
+
+\begin{equation}\label{equilibrium110}
+\begin{split}
+     \arraycolsep=14pt\def\arraystretch{0.65}
+  % \Scale[1.]{
+  \begin{NiceArray}{rl@{\hspace{.1em}}cccccc@{\hspace{1em}}c}[%
+ name=superwmat,%
+ create-extra-nodes,%
+ margin,%
+ extra-margin=0pt,%
+ cell-space-limits=3pt,%
+ baseline=7]
+  & & & & & & & & {\rm Buyers:}\ i \\
+  &{\rm Sellers:}\ j \rightarrow &1 & 2 & 3 & 4 & 5 & 6 & \rotate \leftarrow \\ %{\rotate  {{\rm (buyer)}\ i \leftarrow }} \\
+  & & \textcolor{cyan}{\cc} & \textcolor{cyan}{\cc} & \ct& \textcolor{olive}{\cc} &\ct&\textcolor{olive}{\cc} & 1 \\
+  & & \textcolor{cyan}{\cc} & \textcolor{cyan}{\cc} & \ct& \textcolor{olive}{\cc} &\ct& \textcolor{olive}{\cc} & 2 \\
+  & &\ct&\ct&\ct& \textcolor{magenta}{\cc} &\ct&\textcolor{magenta}{\cc} & 3 \\
+  & &\textcolor{cyan}{\cc} & \textcolor{cyan}{\cc}  & \ct&\textcolor{olive}{\cc} &\ct& \textcolor{olive}{\cc} & 4 \\
+  & &\ct&\ct&\ct& \textcolor{magenta}{\cc} &\ct&\textcolor{magenta}{\cc}  & 5
+ \CodeAfter
+    \SubMatrix({3-3}{7-8})[name=wmat]
+    \begin{tikzpicture}
+        \node[left] (W) at (wmat-left.west) {$\bw =$} ;
+    \end{tikzpicture}
+ \end{NiceArray}
+ % }
+ \begin{tikzpicture}[remember picture,overlay]
+ \end{tikzpicture}
+ \end{split}
+ \end{equation}
+
+
+
+Consider the {\buyer}-{\seller} example in which for pairs of {\buyer}s and {\seller}s assigned to the treatment group the {\buyer} gets to see more information about the {\seller} or product in the form of additional reviews. {\Buyer} 1 gets the additional information when interacting with {\seller}s 3 and 5, but not when interacting with {\seller}s 1, 2, 4 and 6. If the information is generally helpful, this may lead buyer 1 to switch engagement from {\seller}s 1, 2, 4 and 6 to {\seller}s 3 and 5, a common form of spillover. {\Seller}s 3 and 5 are in the treatment group for all buyers. If the information raises the engagement with those sellers relative to, say sellers 4 and 6 who are always in the control group, this may lead {\seller}s 3 and 5 to change other behaviors, such as their marketing strategy, leading to a different type of  spillover.
+
+
+Formally, spillovers are present whenever potential outcomes $y_{ij}(\bww)$ and $y_{ij}(\bww')$ differ for assignments $\bww$ and $\bww'$ where the treatment for the pair $(i,j)$ is identical, $w_{ij}=w'_{ij}$, but some other elements of the assignment matrices $\bww$ and $\bww'$ differ. Obtaining unbiased estimates of  causal effects in the presence of spillovers is challenging: classical causal analyses typically impose strong assumptions that rule out any form of cross-unit interference (\eg, the stable unit treatment value assumption or SUTVA, \citealp{rubin1974estimating}).
+
+We now introduce different assumptions on the potential outcomes, leading to different structures for the interference. We later discuss in \cref{sec:mrds} how alternative forms of interference can be effectively addressed using specific experimental designs. The simplest possibility is to rule out  \emph{any} type of interference (a version of SUTVA where the experimental unit is given by a {\buyer}-{\seller} pair).
+
+\begin{assumption}[Strong No-Interference]\label{sutva}
+    Potential outcomes satisfy the strong no-interference assumption if
+        $y_{ij}(\bww)=y_{ij}(\bww')$,
+    for all $(i,j)$ such that $w_{ij}=w'_{ij}$.
+\end{assumption}
+Under \cref{sutva}, a natural approach is to randomize all pairs, subject to treatment balance within {\buyer}s and {\seller}s.
+This generally allows for more efficient estimation than designs which randomize only buyers or only sellers.
+
+
+A natural way to weaken \cref{sutva} is to allow the outcome for a given {\buyer}-{\seller} pair to additionally depend on the treatment assignments involving the same {\buyer} but different {\seller}s (but not to depend on the assignments received by other {\buyer}s). Let $\bww,\bww'$ be assignment matrices where the treatment for the pair $(i,j)$ coincides, so $w_{ij}=w'_{ij}$, but there is a {\seller} $j'$ for which $w_{ij'}\neq w'_{ij'}$. Under this type of interference, it may be that $y_{ij}(\bww)\neq y_{ij}(\bww')$. However, for any assignment $\bww''$ with $w_{ij'}''=w_{ij'}, \forall j' \in \mmj$, $y_{ij}(\bww)=y_{ij}(\bww'')$. We formalize this form of interference in \cref{assp:no_buyer_interference}.
+
+\begin{assumption}[No-Interference for {\Buyer}s] \label{assp:no_buyer_interference}
+     Potential outcomes satisfy the no-interference for {\buyer}s assumption if
+        $y_{ij}(\bww)=y_{ij}(\bww')$
+    for all $(i,j)$ such that
+     $w_{ij'}=w'_{ij'}$ for all $j' \in \mmj$.
+\end{assumption}
+
+Under \cref{assp:no_buyer_interference}, changing one or more of the treatment assignments for a different {\buyer} $i'$ does not change the outcomes for {\buyer}-{\seller} pair $(i,j)$.
+But, changing one or more of the treatments for a different {\seller} $j'$ may affect the outcome $y_{ij}$. 
+Under this assumption a {\buyer}-randomized experiment\revision{, corresponding to the matrix assignment later introduced in \cref{eq:srd},} is a natural strategy. Similarly, a {\seller}-randomized experiment is natural if we expect the following ``no-interference for {\seller}s'' assumption to hold. 
+\begin{assumption}[No-Interference for {\Seller}s] \label{assp:no_seller_interference}
+     Potential outcomes satisfy the no-interference for {\seller}s assumption if
+        $y_{ij}(\bww)=y_{ij}(\bww')$
+    for all $(i,j)$ such that
+     $w_{i'j}=w'_{i'j}$ for all $i' \in \mmi$.
+\end{assumption}
+
+Next, we consider an assumption first introduced in \citet{bajari2023experimental} that allows for some forms of interference across both  buyers and sellers. 
+This is a key assumption in our paper. It attempts to balance competing interests: allowing for a substantial degree of interference and at the same time imposing enough structure so that questions of interest are answerable. 
+
+\begin{assumption}[Local Interference]\label{sutva_local}
+Potential outcomes satisfy the local interference assumption if
+$y_{ij}(\bww)=y_{ij}(\bww')$,
+     for any pair $(i,j)$,  such that (a) the assignments for the pair $(i,j)$ coincide, $w_{ij} = w'_{ij}$, (b) the fraction of  treated {\seller}s for  {\buyer} $i$ coincide under $\bww$ and $\bww'$,  
+    and (c) the fraction of treated {\buyer}s for  {\seller} $j$ coincide under  $\bww$ and $\bww'$.  
+\end{assumption}  
+Consider the following two assignment matrices $\bww, \bww'$:
+\begin{equation*}
+    \arraycolsep=10pt\def\arraystretch{0.65}
+    \bww =
+        \left({\begin{array}{ccccc}
+        \cc & \ct  & \textcolor{purple}{\cc} & \cc& \cc  \\
+        \ct & \cc   &\textcolor{purple}{\ct} & \cc& \ct \\
+        \textcolor{purple}{\ct} & \textcolor{purple}{\cc}  & \textcolor{purple}{\ct} &\textcolor{purple}{\ct}& \textcolor{purple}{\ct}\\
+        \cc& \cc   & \textcolor{purple}{\cc} &\cc& \cc
+        \end{array}}  \right),
+        \; 
+    \bww' = \left(
+        {\begin{array}{ccccc}
+         \cc & \ct  &  \textcolor{purple}{\ct} & \cc& \cc  \\
+        \cc & \ct   & \textcolor{purple}{\cc} & \cc& \cc \\
+         \textcolor{purple}{\ct} &  \textcolor{purple}{\cc}  & \textcolor{purple}{\ct} & \textcolor{purple}{\ct}&  \textcolor{purple}{\ct}\\
+        \cc& \cc   &  \textcolor{purple}{\cc} &\ct& \ct 
+        \end{array}}
+        \right).
+\end{equation*} 
+Under local interference, the outcome for {\buyer}-{\seller} pair $(3,3)$ must be identical for the assignment matrices $\bww$ and $\bww'$ (that is, $y_{33}(\bww)=y_{33}(\bww')$), because (a) the (3,3) elements of $\bww$ and $\bww'$  are identical, and (b) the third columns of the assignment matrices (given in purple) have the same fraction of treated pairs $(1/2)$, and
+(c) the third rows of the assignment matrices   (also given in purple) have the same fraction of treated pairs (4/5).
+
+Although obviously weaker than \cref{sutva} which rules out all interference, and neither weaker nor stronger than \cref{assp:no_buyer_interference}, which rules out interference between buyers while allowing for interference within sellers, local interference does still substantially restrict the possible forms of interference between units. In particular, for a given unit pair $(i,j)$ only $I+J-1$ of the total $IJ$ unit-level assignments defining $\bww$ are relevant to the realized outcome: those of pairs $(i,j')$ and $(i',j)$. Further, the unit-level outcome is a function of only three sufficient statistics: the unit's own treatment assignment ($w_{ij})$, and the averages of the (same) row and column to which the pair belongs ($\sum_{j'} w_{ij'}/J$ and $\sum_{i'} w_{i'j}/I$). 
+
+\revision{Similar forms of interference were previously proposed by \citet{manski2013identification} (cf.\ ``anonymous interactions'') and \citet{hudgens2008toward} (cf.\ ``stratified interference'').} Despite its simplicity, we believe that this assumption is a natural starting point for  approximating many types of interference that arise due to strategic behavior in a two-sided market. To illustrate, we now provide a simple example of a two-sided marketplace in which---at Nash equilibrium---potential outcomes exhibit both buyer and seller interference, and satisfy local interference. Later we show that under some designs, including the leading Simple MRD, local interference has no testable implications. 
+\revision{We also show in \cref{sec:extensions} that more complex MRDs do lead to testable implications on the conditional expectations (over treatment assignments) of the outcomes.}
+
+\begin{example}\label{example:strategic-local-interference} \normalfont
+    Consider a two-sided platform where content creators $i ~\in~ [I]$ and advertisers $j \in [J]$ interact. 
+    Each content creator $i$ produces corresponding content with score $q^c_i$, and each advertiser places ads with corresponding advertisement quality $q^a_j$. 
+    In this model, each creator-advertiser pair generates revenue $y_{ij}$. In the absence of any intervention, revenue generated by $(i,j)$ is given by 
+    \[
+        y_{ij} = m_{ij} \{q^c_i + q^a_j\},
+    \]
+    where the (fixed) scalar factor $m_{ij} \in \mathbb{R}$ reflects the compatibility between $i$ and $j$ (e.g., footwear ads might have higher compatibility with content produced by a creator focusing on sports). 
+    Creators and advertisers are compensated by the platform according to a contract: for each pair $(i,j)$, creator $i$ is compensated $r^c_i y_{ij}$ and advertiser $j$ is compensated $r^a_j y_{ij}$, and the platform keeps $(1 - r^c_i - r^a_j)y_{ij}$; the platform negotiates $r^c_i$, $r^a_j$ with each creator and advertiser. 
+    In practice, generating high-quality content requires costly effort. In particular, we suppose that both creators and advertisers maximize their total compensation minus the cost of effort:
+    \[
+        U^c_i =  
+        \left(
+            \sum_{j=1}^J r^c_i y_{ij}
+        \right) 
+        - 
+        \frac{(q^c_i)^2}{2},
+        \qquad\text{and}\qquad
+        U^a_j =  
+        \left(
+            \sum_{i=1}^I r^a_j y_{ij}
+        \right) 
+        - 
+        \frac{(q^a_j)^2}{2}.
+    \]
+    In the static Nash equilibrium, each creator and advertiser solves the maximization problem treating the other agents' inputs $q_{i}^c, q_j^a$ as fixed and known. This leads to the equilibrium actions
+    \[
+    q_i^c = r^c_i \sum_{j=1}^J m_{ij}, \quad\text{and}\quad q^a_j = r^a_j \sum_{i=1}^I m_{ij}.
+    \]
+        The platform hosting the content creators and advertisers tests the impact of a subsidy via a binary intervention $\bww$ affecting the revenue as follows:
+    \[
+        y_{ij}(\bww) = (m_{ij} + \eta w_{ij})\{q^c_i(\mathbf{w}) + q^a_j(\mathbf{w})\}.
+    \]
+    Here, for $\eta \in \mathbb{R}$, the factor $\eta w_{ij} \in\{0,\eta\}$ represents an extra incentive paid by the platform ($\eta$ is the incentive, and $w_{ij}$ is a binary treatment variable).
+    % The treatment $q_i$ denotes content quality (strategically chosen by the creator) and $q'_j$ denotes ad quality (strategically chosen by the advertiser). 
+    % This incentive structure leads to the equilibrium actions
+    % \[q_i^* = \sum_{j=1}^Jr_i(m_{ij}+w_{ij}); \qquad {q'_j}^* = \sum_{i=1}^Ir'_j(m_{ij}+w_{ij}).\]
+    Notice that each agent's incentives depend on the average treatment status of their interactions. This influences their action, which creates precisely a local interference structure. At Nash equilibrium, the revenue $y_{ij}$ and profit $\pi_{ij}$ both satisfy local interference; they are given by  
+    \begin{equation}
+    \begin{split}
+        y_{ij}(\bww)
+        &= (m_{ij} + \eta w_{ij})
+        \left[
+            Jr^c_i\left( \bar m^c_i+\eta\bar w^c_i \right)
+            +Ir^a_j\left( \bar m^a_j+\eta\bar w^a_j\right)
+        \right], \\
+        \pi_{ij}(\bww)
+        % &= (m_{ij} + \eta w_{ij})\left[r_i\left(\sum_{j'=1}^J m_{ij'}+w_{ij'})\right)+r'_j\left(\sum_{i'=1}^I m_{i'j}+w_{i'j})\right)\right] \nonumber \\
+        &= \{(1 - r_i^c - r_j^a)m_{ij} - ( r_i^c + r_j^a)\eta w_{ij}\}
+        \left[
+            Jr^c_i\left(\bar m^c_i+\eta\bar w^c_i\right)
+            +Ir^a_j\left(\bar m^a_j+\eta\bar w^a_j\right)
+        \right], 
+        \end{split}
+        \label{eq:potential-outcomes-local-interference}
+    \end{equation}
+    where $\bar w^c_i = \frac{1}{J}\sum_{j'=1}^J w_{ij'}$, and $\bar m^c_i ~=~ \frac{1}{J}\sum_{j'=1}^J m_{ij'}$  and $\bar m^a_j$, $\bar w^a_j$ are defined symmetrically. 
+\end{example}
+\Cref{example:strategic-local-interference} shows a two-sided-marketplace with strategic agents in which agents' equilibrium actions lead potential outcomes (revenue or profits) to satisfy local interference (as in \cref{eq:potential-outcomes-local-interference}). 
+Local interference arises somewhat naturally, as it assumes the outcome of an interaction between two agents will depend non-parametrically on the interaction-level treatment, as well as both agents' cumulative exposure to treatment. More generally, local interference may be viewed as a natural, tractable first approximation to the complex spillover effects arising in a two-sided marketplace. 
+In \cref{sec:experiment}, we simulate the above example to show that agents' strategic responses can lead to large spillover effects, which are neglected by traditional designs.
+In this way, our results are closely related to but distinct from the work of \cite{munro2021treatment} on treatment effects in market equilibrium: for example, the above Nash equilibrium in a finite marketplace is not captured by that work. It is also related to the works of \citet{harshaw2022design} and \citet{aronow2017estimating} in that potential outcomes depend on low-dimensional measures of ``exposure,'' though distinct in that we place agents on both sides\textemdash as opposed to one side \textemdash of the bipartite network.

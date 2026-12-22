@@ -1,0 +1,62 @@
+% !TEX root = ../JRSSBMain.tex
+
+\section{Introduction} \label{sec:introduction}
+
+Randomized experiments, introduced in the 1920s \citep{neyman1923applications, fisher1937design}, are an indispensable tool for estimating causal effects across many disciplines. 
+For example, the Food and Drug Administration in the United States requires such experiments as part of the drug approval process. 
+Recently, online experimentation has also become an integral part of  product development in the private sector.
+\citet{gupta2019top} list some online businesses that collectively run hundreds of thousands of experiments annually. 
+
+Modern experimental contexts differ markedly from those that inspired early experimental designs: experiments are carried out in marketplaces, often online, where multiple populations of units interact strategically (\eg, {\buyers} and {\sellers}; riders and drivers; renters and  property managers; viewers,  content creators  and advertisers). A challenge posed by these settings is that cross-unit interactions often lead to interference or spillovers. In our running example of buyers and sellers, the treatment assigned to one unit in a population ({\eg}, a {\seller}) might affect the outcome for a different unit of the same  population (another {\seller}). If present, this interference invalidates conventional analyses of standard experimental designs.
+
+We study the finite sample properties of tractable estimators for a new class of experimental designs, ``Multiple Randomization Designs'' (MRDs for short), which are tailored for experimentation in marketplaces \citep{bajari2023experimental, johari2022experimental}. The distinguishing feature of these designs is that they involve multiple populations of units:  treatment assignments and outcomes are measured at the level of a tuple of units, one from each population ({\it e.g.}, the impact of providing additional information on a buyer's past expenditure to a seller, measured at the {\buyer}-{\seller} level).
+The experimental designs correspond to distributions of assignments for these tuples of units, {\it e.g.,} over the {\buyer}-{\seller} pairs.
+
+
+In the leading case we consider, a ``Simple MRD'' or SMRD, a  subset of {\buyer}s is selected at random, and a subset of {\seller}s is selected at random, and only the {\buyer}-{\seller} pairs where both the {\buyer} and the {\seller} were selected are exposed to the binary treatment. 
+This two-level randomization serves to isolate and measure interference between units, thus distinguishing it from classical designs with multi-level randomization (\eg, Latin square and split-plot designs). 
+
+This paper provides the first formal analysis of MRDs, showing that they may be used to
+\begin{inumerate}
+    \item test for the presence of spillovers,  
+    \item estimate, in the presence of a large class of spillovers, the average outcomes of the four exposure types and their contrasts (direct, spillover and total effects under partial treatment), and
+    \item conduct finite-population inference for these contrasts, with exact variances, unbiased variance estimators for the type means and conservative ones for their contrasts, and a central limit theorem.
+\end{inumerate}
+
+Our work contributes to the rapidly growing literature on causal inference under interference \citep{hong2006evaluating, hong2008causal, hudgens2008toward, rosenbaum:2007, aronow2012general, vanderweele2014interference, ogburn2014causal, athey2018exact, ugander2013graph, blake2014marketplace, basse2019randomization}.  
+Recent research has focused on experimental design in settings with complex spillovers, differing mainly in the settings they consider and the corresponding assumptions placed on cross-unit interference. 
+Some work considers cases where spillovers between units are mediated by low-dimensional measures, such as prices in a marketplace or shares of treated units in a peer group
+\citep{wager2021experimenting, munro2021treatment, aronow2017estimating}. 
+Another line of work focuses on the role of clustering to mitigate interference, \eg, 
+\citet{viviano2023causal}.
+A separate approach models interference in terms of a bipartite graph between units and treatment sites  (\eg, advertisers bidding on the same keywords, as in \citealp{zigler2021bipartite}, and \citealp{ harshaw2022design}).
+Others consider crossover or switchback designs in dynamic contexts where treatments vary over time and have lasting effects \citep{cox2000theory, bojinov2020design, xiong2023optimal, shi2023behavioral}. 
+Finally, some work has modeled spatial or network spillovers in order to improve precision in survey experiments
+\citep{savitz2009exploiting}.
+
+Multiple Randomization Designs  were informally introduced by \citet{bajari2023experimental} and  \citet{johari2022experimental}.
+The key feature of MRDs is the presence of two or more populations, \eg 
+\ {\buyer}s and {\seller}s, where interventions can be assigned and outcomes measured at the level of the {\buyer-\seller} pair.
+We provide exact characterizations of the design-based variance, together with corresponding variance estimators, and central limit theorems that allow for inference under these designs.
+
+On the surface, MRDs share common features with Latin squares \citep{welch1937z} and split-plot designs \citep{fisher1928statistical,zhao2018randomization, zhao2022reconciling}, but they are fundamentally quite different.
+In all three cases, the experimental units are organized in a matrix or clustered structure.
+% However, they each differ in their goals: for example,
+\revision{However, they differ in important ways: for example, }
+Latin square designs are aimed at reducing variance through balance of the location of experimental units in a geographic space, whereas MRDs address interference and spillovers between experimental units. 
+% They also differ in the settings considered:  in the Latin square and split plot settings, groups of units are ordered and are not exchangeable, whereas in the MRD setting both columns and rows are exchangeable.
+%  This exchangeability is used to generate patterns in the assignment that facilitate the detection of cross-unit interference.
+\revision{Meanwhile, although split-plot designs have been used to study  spillovers (e.g., \citealt{hudgens2008toward, zhao2022reconciling}), they consider units grouped  into  clusters as opposed to a two-dimensional array.}
+% \revision{They also differ in precisely how units are organized: Latin square designs work with an array of ordered units, whereas in MRDs both columns and rows are exchangeable. This exchangeability allows for systematic variation in treatment assignments, making it possible to detect cross-unit interference patterns.}
+
+Multiple randomization allows us to account for interference in ways not possible with completely randomized experiments, but in doing so they complicate estimation and inference. 
+% 
+Challenges arise from the intrinsic dependence 
+structure in the assignment process across the two populations: {\buyer}s\  and {\seller}s in our generic example. 
+We address these using a randomization-based approach, where we take the potential outcomes under different treatment regimes as fixed. We exactly characterize the finite-sample variances of the proposed estimators with respect to the random design. 
+We also propose conservative variance estimators, similar to those available for conventional randomized experiments. 
+Finally, we prove design-based central limit theorems, extending the recent results of \citet{li2017general,shi2022berry} for single population experiments to our setting with multiple-population experiments, under appropriate side assumptions.
+
+Most similar to our work is   \citet{johari2022experimental}, who studied how spillover effects caused by interference can lead to bias in standard experimental designs, and analyzed a special case of the MRDs we consider in this paper. 
+\citet{johari2022experimental} produce a dynamic, stochastic model of a two-sided marketplace with cross-unit interference. Following a detailed analysis of the model, they use it to illustrate the favorable properties of SMRDs in comparison to standard experimental designs.
+Since the first version of this paper appeared, several works have studied the same designs. \citet{liu2025randomization} develop randomization tests, \citet{sudijono2025private} propose regression adjustments, and \citet{tian2026causal} give regression-based estimators with sharper variance bounds and a central limit theorem that also covers degenerate cases.
