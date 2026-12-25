@@ -1,0 +1,16 @@
+# Constants allowed in prose by tools/check_repro.py (rule R5): token<TAB>reason[<TAB>files it is allowed in]. Results never go here.
+# Not listed on purpose: 99.5\% and 0.5\% (Section 5 rejection rate and Type-II error) are results and must come from a script.
+10,000	design: number of SMRD re-randomizations (figures/appendix_c.py N_REP; Section 5)	content/5_simulations.tex,content/common_appendix/appendix_C_additional_experiment.tex
+2.5\%	design: lower quantile level of the empirical 95% band in Figs. 1 and 5	content/5_simulations.tex,content/common_appendix/appendix_C_additional_experiment.tex
+97.5\%	design: upper quantile level of the empirical 95% band in Figs. 1 and 5	content/5_simulations.tex,content/common_appendix/appendix_C_additional_experiment.tex
+50\%	design: share of creators treated in the single randomized design of Section 5 (Fig. 4)	content/5_simulations.tex
+3.14	constant: pi, Appendix B	content/common_appendix/appendix_B/B_1_proof_CLT.tex
+0.5	illustration: threshold kappa in the Section 6 example (eq. extension_score)	content/6_conclusions.tex
+0.2	illustration: scores in the Section 6 example matrix	content/6_conclusions.tex
+0.4	illustration: scores in the Section 6 example matrix	content/6_conclusions.tex
+0.6	illustration: scores in the Section 6 example matrix	content/6_conclusions.tex
+0.75	layout: TikZ/NiceArray spacing in the Section 6 figure	content/6_conclusions.tex
+1.5	layout: TikZ label offsets in the Section 6 figures	content/6_conclusions.tex
+2.2	layout: TikZ label offset in the Section 6 figure	content/6_conclusions.tex
+2.1	layout: TikZ node coordinates in the Section 3 figure	content/3_multiple_randomization_designs.tex
+10{,}000	design: number of SMRD re-randomizations, as typeset with {,} (figures/appendix_c.py N_REP; Section 5); same constant as the 10,000 line above	content/5_simulations.tex,content/common_appendix/appendix_C_additional_experiment.tex

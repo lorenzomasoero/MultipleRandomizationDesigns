@@ -1,0 +1,25 @@
+#!/bin/sh
+# Checks the reproducibility standard in every document listed in tools/repro_docs.txt.
+# Install once per clone, from the repository root: ln -sf ../../tools/pre-commit .git/hooks/pre-commit
+# Mode: when tools/repro_mode says "warn" (draft mode), the hook reports
+# open results and never blocks; otherwise it blocks a commit that breaks the standard.
+# Rerun every tagged command as well (slow): REPRO_RERUN=1 git commit ...
+top=$(git rev-parse --show-toplevel) || exit 1
+changed=$(git diff --cached --name-only)
+docs=""
+for d in $(grep -v '^#' "$top/tools/repro_docs.txt"); do
+  if [ "$d" = . ]; then [ -n "$changed" ] && docs="$docs $top"
+  else echo "$changed" | grep -q "^$d/" && docs="$docs $top/$d"; fi
+done
+[ -z "$docs" ] && exit 0
+flag=""
+[ -n "$REPRO_RERUN" ] && flag="--rerun"
+if [ "$(cat "$top/tools/repro_mode" 2>/dev/null)" = warn ]; then
+  python3 "$top/tools/check_repro.py" --warn $flag $docs
+  echo "(draft mode: nothing blocked.)"
+  exit 0
+fi
+python3 "$top/tools/check_repro.py" $flag $docs || {
+  echo "Commit blocked: fix the reproducibility violations above."
+  exit 1
+}
