@@ -15,6 +15,10 @@ This repository accompanies arXiv version 5. Tag [`v5.0`](../../tree/v5.0) is th
 | `paper/figures/`, `paper/generated/` | The committed outputs, as they appear in the paper |
 | `paper/ArXivMain.tex`, `paper/content/`, `paper/*.bib` | LaTeX source of arXiv v5. A `%!repro:` or `%!repro-fig:` comment above each figure and each block of numbers gives the command that produces it |
 | `paper/reproduce-external.sh`, `paper/REPRODUCE-external.md` | Reruns every tagged command and checks each output against the committed copy; the table of all 25 results, their inputs and seeds |
+| `tools/check_repro.py`, `paper/repro_allow.tsv` | Reproducibility checker: every figure and printed number in `paper/` must come from a tagged command (constants are listed with a reason in `repro_allow.tsv`); `--rerun` regenerates every output and compares it byte for byte |
+| `tools/pre-commit` | Git hook that runs the checker on every commit touching `paper/` (install: `ln -sf ../../tools/pre-commit .git/hooks/pre-commit`) |
+| `tools/make_arxiv.sh`, `paper/00README.json` | Builds the arXiv source tarball from one commit, with the `%!repro` tags stripped, and checks it gives the same text as the tagged source (needs Docker) |
+| `tools/make_diff.sh`, `tools/diff_markup.py` | latexdiff PDF of the paper against a base commit, default `v5.1` (needs Docker) |
 
 ## Reproduce
 
@@ -32,6 +36,13 @@ To rerun every result and check it against the committed copy (prints `PASS`), a
 ```bash
 bash paper/reproduce-external.sh
 cd paper && pdflatex ArXivMain && bibtex ArXivMain && pdflatex ArXivMain && pdflatex ArXivMain && pdflatex ArXivMain
+```
+
+The same check from the repository root, and the arXiv tarball of the current commit:
+
+```bash
+python3 tools/check_repro.py paper --rerun
+sh tools/make_arxiv.sh
 ```
 
 ## License
