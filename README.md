@@ -2,7 +2,7 @@
 
 Code for *Multiple Randomization Designs: Estimation and Inference with Interference* (Masoero, Vijaykumar, Richardson, McQueen, Rosen, Burdick, Bajari, Imbens), [arXiv:2112.13495](https://arxiv.org/abs/2112.13495).
 
-This repository accompanies arXiv version 5. Tag [`v5.0`](../../tree/v5.0) is the code cited in the paper; tag [`v5.1`](../../tree/v5.1) adds the LaTeX source of arXiv v5, with each figure and number tagged with the command that produces it, so the whole paper can be rebuilt and checked from this repository. The code is the same in both. The code for earlier versions, including the version published in JRSS-B, is at tag [`v4`](../../tree/v4).
+This repository accompanies arXiv version 5. Tag [`v5.0`](../../tree/v5.0), the version cited in the paper, holds the code and the LaTeX source of arXiv v5, with each figure and number tagged with the command that produces it, so the whole paper can be rebuilt and checked from this repository. The code for earlier versions, including the version published in JRSS-B, is at tag [`v4`](../../tree/v4).
 
 ## Contents
 
@@ -18,7 +18,7 @@ This repository accompanies arXiv version 5. Tag [`v5.0`](../../tree/v5.0) is th
 | `tools/check_repro.py`, `paper/repro_allow.tsv` | Reproducibility checker: every figure and printed number in `paper/` must come from a tagged command (constants are listed with a reason in `repro_allow.tsv`); `--rerun` regenerates every output and compares it byte for byte |
 | `tools/pre-commit` | Git hook that runs the checker on every commit touching `paper/` (install: `ln -sf ../../tools/pre-commit .git/hooks/pre-commit`) |
 | `tools/make_arxiv.sh`, `paper/00README.json` | Builds the arXiv source tarball from one commit, with the `%!repro` tags stripped, and checks it gives the same text as the tagged source (needs Docker) |
-| `tools/make_diff.sh`, `tools/diff_markup.py` | latexdiff PDF of the paper against a base commit, default `v5.1` (needs Docker) |
+| `tools/make_diff.sh`, `tools/diff_markup.py` | latexdiff PDF of the paper against a base commit, default `v5.0` (needs Docker) |
 
 ## Reproduce
 

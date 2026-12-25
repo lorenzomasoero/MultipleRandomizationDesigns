@@ -1,9 +1,9 @@
 #!/bin/sh
-# Build a latexdiff PDF of the paper between a base commit (default: tag v5.1, the arXiv v5 source) and the working tree.
+# Build a latexdiff PDF of the paper between a base commit (default: tag v5.0, the arXiv v5 source) and the working tree.
 # Usage (from the repository root): sh tools/make_diff.sh [base-commit]
 # Output: diff/ArXivMain_diff_<base>.pdf. Needs Docker (TeX Live 2023, the version arXiv uses).
 set -e
-base=${1:-v5.1}
+base=${1:-v5.0}
 top=$(git rev-parse --show-toplevel)
 work=$(mktemp -d)
 mkdir -p "$work/old" "$top/diff"
